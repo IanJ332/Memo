@@ -1,0 +1,246 @@
+{
+  "derived_only": true,
+  "raw_artifacts_unchanged": true,
+  "processes": [
+    {
+      "raw_artifact": "process-01.json",
+      "raw_sha256": "69078f8db306b3d60ba8c8685878b6090fc11c91045087560f037380b0db3c5c",
+      "protocol_id": "experiment-nlip-d-minimum-pilot-v1",
+      "attempt_id": "20261014T032736Z-c22da312a830",
+      "tested_commit": "20b73c9aa984885d8cda04103d62dfe123ef1841",
+      "configuration": {
+        "note_bytes": 256,
+        "arm": "OFF",
+        "replicate": 0,
+        "transport": "loopback plaintext HTTP/1.1",
+        "concurrency": 1,
+        "configured_policy_revision": 1,
+        "authentication": "prevalidated synthetic OIDC identity; cached session binding"
+      },
+      "warmup_n": 10,
+      "measured_n": 100,
+      "outcome": "ALL_110_SYNTHETIC_DELIVERIES_COMPLETE",
+      "model_calls": 0
+    },
+    {
+      "raw_artifact": "process-02.json",
+      "raw_sha256": "09fd81a17a640c536ccc1ac14df8936daf9adba57b19f7f22555c04009b91f6a",
+      "protocol_id": "experiment-nlip-d-minimum-pilot-v1",
+      "attempt_id": "20261014T032736Z-c22da312a830",
+      "tested_commit": "20b73c9aa984885d8cda04103d62dfe123ef1841",
+      "configuration": {
+        "note_bytes": 256,
+        "arm": "ON",
+        "replicate": 0,
+        "transport": "loopback plaintext HTTP/1.1",
+        "concurrency": 1,
+        "configured_policy_revision": 1,
+        "authentication": "prevalidated synthetic OIDC identity; cached session binding"
+      },
+      "warmup_n": 10,
+      "measured_n": 100,
+      "outcome": "ALL_110_SYNTHETIC_DELIVERIES_COMPLETE",
+      "model_calls": 0
+    },
+    {
+      "raw_artifact": "process-03.json",
+      "raw_sha256": "cfc735ca890c73b1d27f940eb93c41042abe075a761c6a2a05244efd704b4ead",
+      "protocol_id": "experiment-nlip-d-minimum-pilot-v1",
+      "attempt_id": "20261014T032736Z-c22da312a830",
+      "tested_commit": "20b73c9aa984885d8cda04103d62dfe123ef1841",
+      "configuration": {
+        "note_bytes": 4096,
+        "arm": "ON",
+        "replicate": 2,
+        "transport": "loopback plaintext HTTP/1.1",
+        "concurrency": 1,
+        "configured_policy_revision": 1,
+        "authentication": "prevalidated synthetic OIDC identity; cached session binding"
+      },
+      "warmup_n": 10,
+      "measured_n": 100,
+      "outcome": "ALL_110_SYNTHETIC_DELIVERIES_COMPLETE",
+      "model_calls": 0
+    },
+    {
+      "raw_artifact": "process-04.json",
+      "raw_sha256": "4ccd9ba308d35c88205a16749d4bfc8a8e441f11bc02c6152661e8732267aab7",
+      "protocol_id": "experiment-nlip-d-minimum-pilot-v1",
+      "attempt_id": "20261014T032736Z-c22da312a830",
+      "tested_commit": "20b73c9aa984885d8cda04103d62dfe123ef1841",
+      "configuration": {
+        "note_bytes": 4096,
+        "arm": "OFF",
+        "replicate": 2,
+        "transport": "loopback plaintext HTTP/1.1",
+        "concurrency": 1,
+        "configured_policy_revision": 1,
+        "authentication": "prevalidated synthetic OIDC identity; cached session binding"
+      },
+      "warmup_n": 10,
+      "measured_n": 100,
+      "outcome": "ALL_110_SYNTHETIC_DELIVERIES_COMPLETE",
+      "model_calls": 0
+    },
+    {
+      "raw_artifact": "process-05.json",
+      "raw_sha256": "0891142e6c67f08f2599ff8e3a63c76c2ae1e72864028799ee31d53e294d726f",
+      "protocol_id": "experiment-nlip-d-minimum-pilot-v1",
+      "attempt_id": "20261014T032736Z-c22da312a830",
+      "tested_commit": "20b73c9aa984885d8cda04103d62dfe123ef1841",
+      "configuration": {
+        "note_bytes": 256,
+        "arm": "OFF",
+        "replicate": 2,
+        "transport": "loopback plaintext HTTP/1.1",
+        "concurrency": 1,
+        "configured_policy_revision": 1,
+        "authentication": "prevalidated synthetic OIDC identity; cached session binding"
+      },
+      "warmup_n": 10,
+      "measured_n": 100,
+      "outcome": "ALL_110_SYNTHETIC_DELIVERIES_COMPLETE",
+      "model_calls": 0
+    },
+    {
+      "raw_artifact": "process-06.json",
+      "raw_sha256": "c964a15e95ed029be0a2c31cc0f1f49666a2ac8b8fb8393c06870a9f8e008f28",
+      "protocol_id": "experiment-nlip-d-minimum-pilot-v1",
+      "attempt_id": "20261014T032736Z-c22da312a830",
+      "tested_commit": "20b73c9aa984885d8cda04103d62dfe123ef1841",
+      "configuration": {
+        "note_bytes": 256,
+        "arm": "ON",
+        "replicate": 2,
+        "transport": "loopback plaintext HTTP/1.1",
+        "concurrency": 1,
+        "configured_policy_revision": 1,
+        "authentication": "prevalidated synthetic OIDC identity; cached session binding"
+      },
+      "warmup_n": 10,
+      "measured_n": 100,
+      "outcome": "ALL_110_SYNTHETIC_DELIVERIES_COMPLETE",
+      "model_calls": 0
+    },
+    {
+      "raw_artifact": "process-07.json",
+      "raw_sha256": "fe16a1642720aa22a6a230ff6a9f26719618dcfad14bb47e9d83b3b668402ae3",
+      "protocol_id": "experiment-nlip-d-minimum-pilot-v1",
+      "attempt_id": "20261014T032736Z-c22da312a830",
+      "tested_commit": "20b73c9aa984885d8cda04103d62dfe123ef1841",
+      "configuration": {
+        "note_bytes": 256,
+        "arm": "ON",
+        "replicate": 1,
+        "transport": "loopback plaintext HTTP/1.1",
+        "concurrency": 1,
+        "configured_policy_revision": 1,
+        "authentication": "prevalidated synthetic OIDC identity; cached session binding"
+      },
+      "warmup_n": 10,
+      "measured_n": 100,
+      "outcome": "ALL_110_SYNTHETIC_DELIVERIES_COMPLETE",
+      "model_calls": 0
+    },
+    {
+      "raw_artifact": "process-08.json",
+      "raw_sha256": "99ed44d18f92a79c7cbe3892af3f100afcbba7be120844c6d2b15945c4b925bc",
+      "protocol_id": "experiment-nlip-d-minimum-pilot-v1",
+      "attempt_id": "20261014T032736Z-c22da312a830",
+      "tested_commit": "20b73c9aa984885d8cda04103d62dfe123ef1841",
+      "configuration": {
+        "note_bytes": 256,
+        "arm": "OFF",
+        "replicate": 1,
+        "transport": "loopback plaintext HTTP/1.1",
+        "concurrency": 1,
+        "configured_policy_revision": 1,
+        "authentication": "prevalidated synthetic OIDC identity; cached session binding"
+      },
+      "warmup_n": 10,
+      "measured_n": 100,
+      "outcome": "ALL_110_SYNTHETIC_DELIVERIES_COMPLETE",
+      "model_calls": 0
+    },
+    {
+      "raw_artifact": "process-09.json",
+      "raw_sha256": "6e97383c9fb09b72e27952a91324342d6139c636c49a66377380810243f33cc9",
+      "protocol_id": "experiment-nlip-d-minimum-pilot-v1",
+      "attempt_id": "20261014T032736Z-c22da312a830",
+      "tested_commit": "20b73c9aa984885d8cda04103d62dfe123ef1841",
+      "configuration": {
+        "note_bytes": 4096,
+        "arm": "ON",
+        "replicate": 0,
+        "transport": "loopback plaintext HTTP/1.1",
+        "concurrency": 1,
+        "configured_policy_revision": 1,
+        "authentication": "prevalidated synthetic OIDC identity; cached session binding"
+      },
+      "warmup_n": 10,
+      "measured_n": 100,
+      "outcome": "ALL_110_SYNTHETIC_DELIVERIES_COMPLETE",
+      "model_calls": 0
+    },
+    {
+      "raw_artifact": "process-10.json",
+      "raw_sha256": "37865086e0a3d2e481b6cffb26cf20b62b09368c70ef4530dbad910f7fe47572",
+      "protocol_id": "experiment-nlip-d-minimum-pilot-v1",
+      "attempt_id": "20261014T032736Z-c22da312a830",
+      "tested_commit": "20b73c9aa984885d8cda04103d62dfe123ef1841",
+      "configuration": {
+        "note_bytes": 4096,
+        "arm": "OFF",
+        "replicate": 0,
+        "transport": "loopback plaintext HTTP/1.1",
+        "concurrency": 1,
+        "configured_policy_revision": 1,
+        "authentication": "prevalidated synthetic OIDC identity; cached session binding"
+      },
+      "warmup_n": 10,
+      "measured_n": 100,
+      "outcome": "ALL_110_SYNTHETIC_DELIVERIES_COMPLETE",
+      "model_calls": 0
+    },
+    {
+      "raw_artifact": "process-11.json",
+      "raw_sha256": "3cf56f03fd4288b7cc90c4fe9a88e2ecae566e6a92e1dbcf80e74d8d8b0848c5",
+      "protocol_id": "experiment-nlip-d-minimum-pilot-v1",
+      "attempt_id": "20261014T032736Z-c22da312a830",
+      "tested_commit": "20b73c9aa984885d8cda04103d62dfe123ef1841",
+      "configuration": {
+        "note_bytes": 4096,
+        "arm": "ON",
+        "replicate": 1,
+        "transport": "loopback plaintext HTTP/1.1",
+        "concurrency": 1,
+        "configured_policy_revision": 1,
+        "authentication": "prevalidated synthetic OIDC identity; cached session binding"
+      },
+      "warmup_n": 10,
+      "measured_n": 100,
+      "outcome": "ALL_110_SYNTHETIC_DELIVERIES_COMPLETE",
+      "model_calls": 0
+    },
+    {
+      "raw_artifact": "process-12.json",
+      "raw_sha256": "38f9963266f34be4f035e6b02cd53e8285341bde0cd08bc47588e9ce01b05e4b",
+      "protocol_id": "experiment-nlip-d-minimum-pilot-v1",
+      "attempt_id": "20261014T032736Z-c22da312a830",
+      "tested_commit": "20b73c9aa984885d8cda04103d62dfe123ef1841",
+      "configuration": {
+        "note_bytes": 4096,
+        "arm": "OFF",
+        "replicate": 1,
+        "transport": "loopback plaintext HTTP/1.1",
+        "concurrency": 1,
+        "configured_policy_revision": 1,
+        "authentication": "prevalidated synthetic OIDC identity; cached session binding"
+      },
+      "warmup_n": 10,
+      "measured_n": 100,
+      "outcome": "ALL_110_SYNTHETIC_DELIVERIES_COMPLETE",
+      "model_calls": 0
+    }
+  ]
+}

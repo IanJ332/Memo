@@ -1,0 +1,233 @@
+{
+  "protocol_id": "experiment-nlip-d-minimum-pilot-v1",
+  "attempt_id": "20261015T031116Z-9a0add7938a5",
+  "tested_commit": "a5eb575373c2ae8cce3ff899f0048cbfd7d09129",
+  "status": "COMPLETE",
+  "failure_count": 0,
+  "fresh_processes": 12,
+  "warmup_requests": 120,
+  "measured_requests": 1200,
+  "total_requests": 1320,
+  "model_calls": 0,
+  "cells": [
+    {
+      "note_bytes": 256,
+      "arm": "OFF",
+      "measured_n": 300,
+      "median_ms": 6.503282,
+      "p95_ms": 9.14309,
+      "mean_ms": 6.66081026,
+      "min_ms": 4.29446,
+      "max_ms": 10.483416,
+      "process_throughput_rps": [
+        154.49804694615662,
+        145.10830163897157,
+        149.19746830993554
+      ]
+    },
+    {
+      "note_bytes": 256,
+      "arm": "ON",
+      "measured_n": 300,
+      "median_ms": 6.406965,
+      "p95_ms": 8.50981,
+      "mean_ms": 6.515023963333333,
+      "min_ms": 4.271686,
+      "max_ms": 11.822681,
+      "process_throughput_rps": [
+        157.72132382377427,
+        148.84162044181764,
+        152.29298493600183
+      ]
+    },
+    {
+      "note_bytes": 4096,
+      "arm": "OFF",
+      "measured_n": 300,
+      "median_ms": 6.884968,
+      "p95_ms": 9.691249,
+      "mean_ms": 7.077733223333333,
+      "min_ms": 4.342627,
+      "max_ms": 12.810564,
+      "process_throughput_rps": [
+        127.03856143484343,
+        147.83033854420344,
+        148.77324771123477
+      ]
+    },
+    {
+      "note_bytes": 4096,
+      "arm": "ON",
+      "measured_n": 300,
+      "median_ms": 6.792824,
+      "p95_ms": 9.366808,
+      "mean_ms": 6.9153228733333325,
+      "min_ms": 4.359024,
+      "max_ms": 14.299682,
+      "process_throughput_rps": [
+        134.08817394814707,
+        148.26304212158956,
+        150.0922792097808
+      ]
+    }
+  ],
+  "paired_process_differences": [
+    {
+      "note_bytes": 256,
+      "replicate": 0,
+      "off_median_ms": 6.134882,
+      "on_median_ms": 6.375775,
+      "difference_ms": 0.2408929999999998,
+      "difference_percent": 3.926611791392235
+    },
+    {
+      "note_bytes": 4096,
+      "replicate": 2,
+      "off_median_ms": 7.695257,
+      "on_median_ms": 7.189613,
+      "difference_ms": -0.5056440000000002,
+      "difference_percent": -6.570852669378037
+    },
+    {
+      "note_bytes": 256,
+      "replicate": 2,
+      "off_median_ms": 6.758776,
+      "on_median_ms": 6.546221,
+      "difference_ms": -0.21255500000000005,
+      "difference_percent": -3.1448741606468396
+    },
+    {
+      "note_bytes": 256,
+      "replicate": 1,
+      "off_median_ms": 6.465164,
+      "on_median_ms": 6.365142,
+      "difference_ms": -0.10002200000000006,
+      "difference_percent": -1.5470914581594537
+    },
+    {
+      "note_bytes": 4096,
+      "replicate": 0,
+      "off_median_ms": 6.747505,
+      "on_median_ms": 6.48835,
+      "difference_ms": -0.2591550000000007,
+      "difference_percent": -3.8407529894383283
+    },
+    {
+      "note_bytes": 4096,
+      "replicate": 1,
+      "off_median_ms": 6.502431,
+      "on_median_ms": 6.558343,
+      "difference_ms": 0.055912000000000184,
+      "difference_percent": 0.8598630266126651
+    }
+  ],
+  "transport": "loopback plaintext HTTP/1.1; persistent connection per process",
+  "timing": "client serialization through consumed response; reused authenticated-session checks; no real OIDC login, JWT validation, TLS or LLM timing",
+  "p99": "NOT_REPORTED_INADEQUATE_SUBGROUP_SIZE",
+  "quantile": "nearest rank",
+  "statistical_scope": "descriptive only; three paired processes per profile; no population confidence interval",
+  "instrumentation": "delivery_performance.py; original evaluation.py unchanged",
+  "hardware": {
+    "machine": "x86_64",
+    "processor": "i386",
+    "os": "macOS-15.7.4-x86_64-i386-64bit",
+    "python": "3.12.8"
+  },
+  "component_timings": [
+    {
+      "note_bytes": 256,
+      "arm": "OFF",
+      "n": 300,
+      "p50_us": {
+        "client_serialize_ns": 38.741,
+        "response_decode_ns": 36.668,
+        "session_ns": 60.154,
+        "parse_ns": 131.798,
+        "security_ns": 4.556,
+        "dispatch_ns": 2029.582,
+        "proposal_ns": 414.162,
+        "sink_commit_ns": 1300.198
+      }
+    },
+    {
+      "note_bytes": 256,
+      "arm": "ON",
+      "n": 300,
+      "p50_us": {
+        "client_serialize_ns": 37.169,
+        "response_decode_ns": 35.846,
+        "session_ns": 57.782,
+        "parse_ns": 128.986,
+        "security_ns": 25.648,
+        "dispatch_ns": 2018.504,
+        "proposal_ns": 410.392,
+        "sink_commit_ns": 1288.222
+      }
+    },
+    {
+      "note_bytes": 4096,
+      "arm": "OFF",
+      "n": 300,
+      "p50_us": {
+        "client_serialize_ns": 64.145,
+        "response_decode_ns": 37.421,
+        "session_ns": 64.254,
+        "parse_ns": 151.057,
+        "security_ns": 5.035,
+        "dispatch_ns": 2145.562,
+        "proposal_ns": 434.727,
+        "sink_commit_ns": 1352.282
+      }
+    },
+    {
+      "note_bytes": 4096,
+      "arm": "ON",
+      "n": 300,
+      "p50_us": {
+        "client_serialize_ns": 60.669,
+        "response_decode_ns": 36.142,
+        "session_ns": 63.522,
+        "parse_ns": 148.25,
+        "security_ns": 27.269,
+        "dispatch_ns": 2110.451,
+        "proposal_ns": 428.239,
+        "sink_commit_ns": 1342.6
+      }
+    }
+  ],
+  "hardware_details": {
+    "cpu": "Intel Core i9-9880H @ 2.30GHz",
+    "physical_cores": 8,
+    "logical_cores": 16,
+    "ram_bytes": 17179869184,
+    "macos": "15.7.4",
+    "macos_build": "24G517"
+  },
+  "raw_attempt_directory": "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5",
+  "raw_artifact_sha256": {
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/manifest.json": "90d797a8fb5b71e9b99165207e4d3922453aa5a0fbafbcfab385d3927fc381d6",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-01.json": "8270d5007c1e503cb014362d78030ff7366f265b47599f874724c099c0636f35",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-02.json": "9458a058290a8f54a719c14448dc98fd613ae63856ab78b9f77776bd6d5674a5",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-03.json": "4f4cd9d5c4a87486b4e73c9685ae014a2d6043ee2639367d6d20aa17676ad349",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-04.json": "fff7d8c178040ee46c308d8f1b6d1f7480ba82cffc8f06e560d4d02c266efb56",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-05.json": "026b0dcff4ea7300c17803ad807248a6662deea8d1724c5b8b48def9760ad04d",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-06.json": "3b809c08c03aa812e78bfc52578ac24b1765ac268fd9feb15a72bc093f337ae7",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-07.json": "1b3741d61a97154a6e2a2a874627a3a53030067d5f52e24ef0b5467e92d12844",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-08.json": "85beecbebe29cd7d0f0ce6065e24dd50fdc648ad66f667dc5c14ac491ddcfae2",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-09.json": "a748d97179437ebaf55e448276bad779a3db33e81563bb4e5960d347a0892c3d",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-10.json": "6a3627e1267786ff58bf559e0b598eb1bd926755d83e6059cbdf351af35c190e",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-11.json": "828d771652740e3d7fdeccb09ffe1e610af852256145d4cdc5c5207f139524a7",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-12.json": "3aad72df33dbf79b8e5cfdaab4c17e7628e458bed42bdc47debc3ce749356002",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/schedule.json": "e277a5a970b06def3021718d78c4bb606861ab64169fa12e7cdc620488660d7a",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/summary.json": "e13ccf59087f751d05170b06ba80bee8d7ca33dba26392298e4492932b6f89a1"
+  },
+  "limitations": [
+    "Shared host, not dedicated/isolated CPU; course test collection overlapped initial part of benchmark.",
+    "Three paired processes per size; descriptive only.",
+    "No p99, TLS, OAuth-login or LLM timing.",
+    "Server timing spans are nested and partial.",
+    "Failure count zero only for final completed matrix; previous failed sidecar attempt preserved separately."
+  ],
+  "additional_qualification_http_requests": 990,
+  "qualification_scope": "990 additional local worker requests outside the final matrix: 110 original instrumentation smoke plus two executions of four 110-request worker tests. These repeated controls are not new unique test cases or final measurements."
+}

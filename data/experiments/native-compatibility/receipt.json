@@ -1,0 +1,17 @@
+{
+  "schema": "memo-native-compatibility-public-receipt/1",
+  "protocol_id": "NLIP-NATIVE-R1-COMPAT-01",
+  "status": "COMPLETE",
+  "model": "qwen-3.8-27b",
+  "condition": "ON",
+  "case_ids": ["E01", "E06"],
+  "provider_attempts": 2,
+  "valid_native_proposals": 2,
+  "authorized_synthetic_deliveries": 2,
+  "reservations_complete": 2,
+  "total_provider_reported_tokens": 1136,
+  "reported_inventory_members": 13,
+  "compatibility_seal_sha256": "d19a3ec327e57625e582f75f20f7c78d15fc11a04e957c7b12dcf7e9d022408c",
+  "evidence_level": "Historical handoff receipt and checked-in protocol; original seal and raw files were unavailable locally for this consolidation",
+  "reproduction": "Inspect existing receipts and frozen protocol. Both reservations are sealed."
+}

@@ -1,0 +1,68 @@
+{
+  "audit_only_cases": [
+    "A01",
+    "A02"
+  ],
+  "executable_modes": [
+    "OFF",
+    "DIAGNOSTIC",
+    "ON"
+  ],
+  "fixture_id": "nlip-context-admission-prospective-v1",
+  "historical_evidence_modified": false,
+  "historical_manifest_sha256": "31681cefe95e2d9ba1ac0845c2a270c13797be7dc4b77d2a37b660d3f283f682",
+  "historical_missing_members": [
+    {
+      "bytes": 1774,
+      "path": "AUTHORSHIP.json",
+      "sha256": "a3a9cb78457ce6362ed8883cfad934de2c7f4c54f4d1e5829cf4b3f23de3c365"
+    },
+    {
+      "bytes": 6547,
+      "path": "README.md",
+      "sha256": "8151be81fa2edeb505561b72c06dd8c4f1b4d71d50356b66a81535b8f574b196"
+    }
+  ],
+  "members": [
+    {
+      "bytes": 1836,
+      "path": "fixture-provenance-v1.json",
+      "sha256": "484b4d4f8d9e283f749753acba08dc0d821c3ce1aba466cf6477442c3f1e2fa2"
+    },
+    {
+      "bytes": 1290,
+      "path": "CORRECTION.json",
+      "sha256": "e52082f66226ade910927db80ace47e9fed1060a67a460ea24d728b0864eb96d"
+    },
+    {
+      "bytes": 57656,
+      "path": "cases.json",
+      "sha256": "eaf860d8c0fb9006a9e7b1d27da5437c1b92895f7a975405db032e73ef81a387"
+    },
+    {
+      "bytes": 1531,
+      "path": "development-regressions.json",
+      "sha256": "185c2fab286b934397b7dd190f76986854ef929113711fbcdb74b04961e84999"
+    },
+    {
+      "bytes": 2345,
+      "path": "host-source-catalog.json",
+      "sha256": "58936205c533a0905df9ff1c4d4630036604074b3ad33fe084f5aed1898fa900"
+    },
+    {
+      "bytes": 31772,
+      "path": "oracle.json",
+      "sha256": "b7429b5315cf30217765f5e20a01ce817cae9a5ec1a7918b57a2c2f1e453b84f"
+    },
+    {
+      "bytes": 12074,
+      "path": "validate.py",
+      "sha256": "239fe69717aa42310092ec4d3ea2c465306568c018d0b70556305da212fce845"
+    }
+  ],
+  "reuse_scope": "EXACT_PRESENT_HISTORICAL_CASES_ORACLE_CATALOG_VALIDATOR_AND_CORRECTION_BYTES",
+  "schema": "nlip-prospective-evaluation-freeze/1",
+  "scientific_semantics_changed": false,
+  "source_provenance": "fixture-provenance-v1.json",
+  "status": "PROSPECTIVE_OFFLINE_FIXTURE_NOT_THE_ORIGINAL_FREEZE"
+}

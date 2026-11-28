@@ -1,0 +1,13 @@
+{
+  "kind": "FRESH_LOCAL_CLONE_REPRODUCTION",
+  "source_commit": "20b73c9aa984885d8cda04103d62dfe123ef1841",
+  "network_acquisition": false,
+  "installed_verified_wheels": 19,
+  "original_environment_modified": false,
+  "setup_command": "MEMLIFE_BOOTSTRAP_PYTHON=<existing repository venv> MEMLIFE_WHEELHOUSE=<verified local cache> sh scripts/demo_nlip_offline.sh",
+  "result_attempt_id": "20261014T032942Z-43badde8e026",
+  "complete_pairs": 48,
+  "observations": 96,
+  "primary_cohort": false,
+  "summary_sha256": "7397d5208d85531466629bcafcb4984c62dd550ede2762b8c12a7d5eb5d6ef4a"
+}

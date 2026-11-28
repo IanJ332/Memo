@@ -1,0 +1,17 @@
+%% SPDX-License-Identifier: MIT
+sequenceDiagram
+ participant A as Decision adapter
+ participant D as Protected dispatcher
+ participant P as Trusted policy SQLite
+ participant S as Synthetic sink in same database
+ A->>D: send_report proposal
+ D->>D: acquire live-session guard
+ D->>P: BEGIN IMMEDIATE and current ACL read
+ D->>D: mandatory gate and extension vetoes
+ alt authorized and session live
+ D->>S: insert delivery and audit
+ D->>P: COMMIT
+ else denied or interrupted
+ D->>P: no delivery or ROLLBACK
+ end
+ D->>D: release session guard

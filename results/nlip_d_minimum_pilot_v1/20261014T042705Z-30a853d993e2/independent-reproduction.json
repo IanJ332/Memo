@@ -1,0 +1,7 @@
+{
+  "mode": "fresh local clone, no hard links",
+  "commit": "e27eb0427196d2f68ae11843dc9bc96cf5f97724",
+  "documented_command": "sh scripts/demo_nlip_offline.sh",
+  "dependencies": "19 original hash-locked wheels, installed offline; no downloads",
+  "original_checkout_mutated": false
+}

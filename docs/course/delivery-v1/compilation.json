@@ -1,0 +1,11 @@
+{
+  "schema": "nlip-course-paper-compilation-v1",
+  "source": "docs/course/delivery-v1/paper.tex",
+  "source_sha256": "66d6d55e05618d24dcc63f7d7ad350f311f102a98bec1bb8352df53b9b4bc7fb",
+  "compiler": "built-in desktop LaTeX editor",
+  "status": "SUCCESS",
+  "tool_result": "The current source compiled successfully with the desktop editor compiler.",
+  "saved_pdf": null,
+  "page_count": null,
+  "limitation": "Compiler API returns diagnostics without PDF export or page count; no shell TeX toolchain exists. Official format unconfirmed."
+}

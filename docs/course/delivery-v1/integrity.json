@@ -1,0 +1,28 @@
+{
+  "schema": "nlip-delivery-integrity-v1",
+  "initial_commit": "b179e2dfdbf0d00d118f4a1c320a53530ff1a3cc",
+  "verified_historical_scientific_files": 92,
+  "changed_historical_files": [],
+  "checkout_eol_details": [
+    {
+      "path": "experiments/freeze/experiment-freeze-v1.json",
+      "working_bytes_identical_to_initial_integration": true,
+      "git_blob_is_lf_working_tree_is_crlf": true
+    }
+  ],
+  "pinned_scientific_evaluation_source_unchanged": true,
+  "canonical_freeze_sha256": "0e02a86deb1864ecfc0627d4f313642454101b73fa02acdbe6bbc34479fd349b",
+  "freeze_validator": "PASS",
+  "source_integration_head": "b179e2dfdbf0d00d118f4a1c320a53530ff1a3cc",
+  "source_integration_clean": true,
+  "source_diagnostic_ledger_read_only_sha256": "dd13ccde6cc1d2b4884447de511a2b5026d1b51cc8bb6117234d8b12c518e4e4",
+  "source_ledger_scope": "Only hashed; never opened for mutation. No before-task hash is claimed. Source worktrees were read only.",
+  "model_calls": 0,
+  "heldout_execution": false,
+  "jetstream_actions": 0,
+  "git_push": false,
+  "merge_into_main": false,
+  "candidate10_decision": "NO_GO_UNCHANGED",
+  "strategy_d_plus": "FUTURE_RESEARCH_ONLY",
+  "publication": "LOCAL_ONLY"
+}

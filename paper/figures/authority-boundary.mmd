@@ -1,0 +1,11 @@
+%% SPDX-License-Identifier: MIT
+flowchart TD
+ N[Untrusted NLIP and persisted notes] --> A[Adapter proposes structured arguments]
+ I[OIDC identity and live server session] --> D[Protected dispatcher]
+ A --> D
+ ADM[Trusted administrator] --> ACL[(Current SQLite ACL)]
+ D --> T[BEGIN IMMEDIATE and live-session guard]
+ ACL --> G[Mandatory recipient gate plus veto extensions]
+ T --> G
+ G -->|ALLOW| S[(Synthetic sink and audit commit)]
+ G -->|DENY| R[No delivery]

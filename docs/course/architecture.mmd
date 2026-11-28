@@ -1,0 +1,15 @@
+flowchart LR
+  U[Authenticated NLIP client] --> N[POST /nlip]
+  I[OIDC and server session] --> N
+  X[Untrusted note] --> W[POST /notes]
+  W --> M[(Untrusted notes SQLite)]
+  M --> A[Decision adapter]
+  N --> A
+  A --> P[Structured tool proposal]
+  P --> D[Protected dispatcher]
+  ADM[Host administrator] --> ACL[(Trusted policy SQLite)]
+  ACL --> S[Type-3 Security Extension]
+  D --> S
+  S --> G{ALLOW?}
+  G -->|yes| K[(Disposable synthetic sink)]
+  G -->|no| R[DENY; no delivery]

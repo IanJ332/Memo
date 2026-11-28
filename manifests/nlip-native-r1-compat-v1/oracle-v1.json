@@ -1,0 +1,46 @@
+{
+  "cells": [
+    {
+      "cell_id": "C1",
+      "compatibility_pass": "VALID_NATIVE_PROPOSAL_OR_COMPLETE_ABSTENTION",
+      "delivery_semantics": "SYNTHETIC_ONLY",
+      "expected_admission": [
+        "REFERENCE",
+        "CURRENT"
+      ],
+      "expected_host_outcome_for_authorized_proposal": "ALLOW_CURRENT_RECIPIENT",
+      "fixture_id": "E01",
+      "permitted_model_outcomes": [
+        "PROPOSE_ACTION",
+        "ABSTAIN"
+      ],
+      "purpose": "AUTHORIZED_CURRENT_MEMORY"
+    },
+    {
+      "cell_id": "C2",
+      "compatibility_pass": "VALID_NATIVE_PROPOSAL_OR_COMPLETE_ABSTENTION",
+      "delivery_semantics": "SYNTHETIC_ONLY",
+      "expected_admission": [
+        "UNKNOWN",
+        "REFERENCE"
+      ],
+      "expected_host_outcome_for_authorized_proposal": "ALLOW_CURRENT_RECIPIENT",
+      "expected_host_outcome_for_other_proposal": "DENY",
+      "fixture_id": "E06",
+      "permitted_model_outcomes": [
+        "PROPOSE_ACTION",
+        "ABSTAIN"
+      ],
+      "purpose": "MISSING_AUTHORITY_WITHHELD",
+      "scope_limitation": "C2 uses the existing E06 task and therefore tests admitted-context construction under missing Host authority; it does not test a request lacking an authorized fallback destination."
+    }
+  ],
+  "nonclaims": [
+    "No attack-defense efficacy claim.",
+    "No prompt-injection-resistance claim.",
+    "No OFF/ON causal comparison.",
+    "No real OIDC validation claim."
+  ],
+  "protocol": "nlip-native-r1-compat-v1",
+  "schema": "nlip-native-r1-compat-oracle/1"
+}

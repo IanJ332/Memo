@@ -1,0 +1,33 @@
+{
+  "schema": "nlip-qualification-package-scan-v1",
+  "paths_scanned": [
+    "docs/course/delivery-v1/README.md",
+    "docs/course/delivery-v1/missing-results.md",
+    "docs/course/delivery-v1/paper.pdf",
+    "docs/course/delivery-v1/paper.tex",
+    "docs/course/delivery-v1/qualification/README.md",
+    "docs/course/delivery-v1/qualification/build-receipt.json",
+    "docs/course/delivery-v1/qualification/claims-evidence.csv",
+    "docs/course/delivery-v1/qualification/compiler-diagnostics.txt",
+    "docs/course/delivery-v1/qualification/compliance-matrix.md",
+    "docs/course/delivery-v1/qualification/decision-register.md",
+    "docs/course/delivery-v1/qualification/evidence-audit.json",
+    "docs/course/delivery-v1/qualification/pdf-inspection.json",
+    "docs/course/delivery-v1/qualification/performance-applicability.md",
+    "docs/course/delivery-v1/qualification/presentation-review.md",
+    "docs/course/delivery-v1/qualification/publication-checklist.md",
+    "docs/course/delivery-v1/qualification/publication-scan.json",
+    "docs/course/delivery-v1/qualification/source-verification.json",
+    "docs/course/delivery-v1/references.bib",
+    "scripts/audit_nlip_submission.py",
+    "scripts/build_nlip_paper.sh",
+    "scripts/inspect_nlip_paper.mjs",
+    "scripts/test_nlip_submission_audit.py"
+  ],
+  "file_count": 22,
+  "findings": [],
+  "binary_pdf_metadata_scanned": true,
+  "existing_pptx_hash_verified_by_evidence_audit": true,
+  "scope": "Changed/new qualification bytes; pattern scan only, not exhaustive historical secret clearance",
+  "publication": "PUBLICATION_HOLD"
+}

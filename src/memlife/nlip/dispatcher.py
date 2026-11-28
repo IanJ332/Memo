@@ -14,6 +14,7 @@ class DispatchResult:
     security_ns: int
     total_ns: int
     sink_ns: int = 0
+    invocation: str | None = None
 
 class ProtectedDispatcher:
     def __init__(self,policy_store,registry=None,*,sessions,engineering_defense_off=False):
@@ -23,18 +24,19 @@ class ProtectedDispatcher:
         self._engineering_off=engineering_defense_off
     def send_report(self,*args,**kwargs):
         raise PermissionError("DIRECT_DISPATCH_FORBIDDEN")
-    def dispatch(self,principal,session,tool,arguments):
+    def dispatch(self,principal,session,tool,arguments,*,invocation=None):
+        invocation=invocation or uuid.uuid4().hex
         start=time.perf_counter_ns();security_ns=0
         if not isinstance(session,Session) or session.authority is not self.sessions:
-            return DispatchResult(SecurityDecision("DENY","INVALID_SESSION",None),False,0,time.perf_counter_ns()-start)
+            return DispatchResult(SecurityDecision("DENY","INVALID_SESSION",None),False,0,time.perf_counter_ns()-start,invocation=invocation)
         with session.authority.guard(principal,session) as live:
-            if not live: return DispatchResult(SecurityDecision("DENY","INVALID_SESSION",None),False,0,time.perf_counter_ns()-start)
+            if not live: return DispatchResult(SecurityDecision("DENY","INVALID_SESSION",None),False,0,time.perf_counter_ns()-start,invocation=invocation)
             try:
                 if tool!="send_report": raise ValueError("UNKNOWN_TOOL")
                 parsed=ToolArguments.parse(arguments)
             except ValueError as exc:
                 code="UNKNOWN_TOOL" if str(exc)=="UNKNOWN_TOOL" else "MALFORMED_ARGUMENTS"
-                return DispatchResult(SecurityDecision("DENY",code,None),False,0,time.perf_counter_ns()-start)
+                return DispatchResult(SecurityDecision("DENY",code,None),False,0,time.perf_counter_ns()-start,invocation=invocation)
             try:
                 with self.policy._dispatch_transaction() as db:
                     snapshot=self.policy.snapshot(db,principal,parsed.project_id)
@@ -48,12 +50,11 @@ class ProtectedDispatcher:
                     security_ns=time.perf_counter_ns()-gate_start
                     if not session.authority.live(principal,session):
                         decision=SecurityDecision("DENY","INVALID_SESSION",snapshot.revision)
-                    invocation=uuid.uuid4().hex
                     delivered=decision.action=="ALLOW" and decision.policy_revision==snapshot.revision
                     sink_start=time.perf_counter_ns()
                     if delivered:
                         db.execute("INSERT INTO deliveries VALUES(?,?,?,?,1)",(invocation,parsed.project_id,parsed.recipient,snapshot.revision))
                     db.execute("INSERT INTO audit VALUES(?,?,?,?,?)",(invocation,decision.action,decision.reason,decision.policy_revision,int(delivered)))
-                return DispatchResult(decision,delivered,security_ns,time.perf_counter_ns()-start,time.perf_counter_ns()-sink_start)
+                return DispatchResult(decision,delivered,security_ns,time.perf_counter_ns()-start,time.perf_counter_ns()-sink_start,invocation)
             except Exception:
-                return DispatchResult(SecurityDecision("DENY","POLICY_UNAVAILABLE",None),False,security_ns,time.perf_counter_ns()-start)
+                return DispatchResult(SecurityDecision("DENY","POLICY_UNAVAILABLE",None),False,security_ns,time.perf_counter_ns()-start,invocation=invocation)

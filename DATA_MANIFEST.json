@@ -1,0 +1,288 @@
+{
+  "schema": "memo-data-manifest/1",
+  "public_base_revision": "566e57fb6b616f5fbfe5b8ff875c7b168d82b441",
+  "canonical_integration_base": "0f2005ae5083a70cbb59da14bed785328c5b2fed",
+  "datasets": [
+    {
+      "study_id": "nlip-context-admission-prospective-v1",
+      "research_question": "Does Host binding separate current operational records from untrusted text?",
+      "source_revision": "0f2005ae5083a70cbb59da14bed785328c5b2fed",
+      "paths": [
+        "data/experiments/deterministic-admission/service.json",
+        "data/experiments/deterministic-admission/http.json",
+        "docs/research/phase2b2/frozen-evaluation-v2/prospective-manifest-v1.json",
+        "docs/research/phase2b2/frozen-evaluation-v2/oracle.json"
+      ],
+      "observation_counts": {
+        "cases": 9,
+        "oracle_record_decisions": 19,
+        "service": 27,
+        "authenticated_http": 27
+      },
+      "schema": "JSON case/arm, decision and stage audit",
+      "conditions": [
+        "OFF",
+        "DIAGNOSTIC",
+        "ON"
+      ],
+      "measurement_units": [
+        "record",
+        "request",
+        "ns"
+      ],
+      "environment": "CPython 3.12.8, local SQLite and in-process Starlette",
+      "reproduction": "REPRODUCE.md#application-and-deterministic-admission",
+      "limitations": "Scripted synthetic cases; original historical freeze recovery limitations remain recorded.",
+      "release_classification": "PUBLIC_READY",
+      "evidence": {
+        "fixture_manifest_sha256": "d8d00991e2b4b8121a6c912f216aa8f6b5096d479825e5ffdfdab7e9d8188710"
+      }
+    },
+    {
+      "study_id": "memlife-course-demo-v1",
+      "research_question": "Does current-policy enforcement prevent the scripted ineligible synthetic effects?",
+      "source_revision": "a5eb575373c2ae8cce3ff899f0048cbfd7d09129",
+      "paths": [
+        "data/experiments/host-gate-demo/receipt.json",
+        "scripts/demo_nlip_course.sh",
+        "docs/course/delivery-v1/clean-reproduction.json"
+      ],
+      "observation_counts": {
+        "total_http": 22,
+        "reports": 16,
+        "setup": 6,
+        "model_calls": 0,
+        "external_deliveries": 0
+      },
+      "schema": "memlife-course-demo-v1",
+      "conditions": [
+        "historical Host-gate OFF",
+        "historical Host-gate ON"
+      ],
+      "measurement_units": [
+        "request",
+        "delivery"
+      ],
+      "environment": "Intel macOS, CPython 3.12.8, loopback HTTP and fake issuer",
+      "reproduction": "REPRODUCE.md#course-host-gate-demo",
+      "limitations": "Scripted adapter and local sink; engineering validation.",
+      "release_classification": "PUBLIC_READY",
+      "evidence": {
+        "course_delivery_revision": "0b45c9386e8f7cb81f427b8703a6448272910496",
+        "original_receipt_sha256": "e480a9371153a328a27c43768e965df20a3667c3ef5c6042553714ba3f1ef213"
+      }
+    },
+    {
+      "study_id": "NLIP-NATIVE-R1-COMPAT-01",
+      "research_question": "Can the selected model complete two compatible native tool-call cells?",
+      "source_revision": "0f2005ae5083a70cbb59da14bed785328c5b2fed",
+      "paths": [
+        "data/experiments/native-compatibility/receipt.json",
+        "manifests/nlip-native-r1-compat-v1/registration-v1.json",
+        "manifests/nlip-native-r1-compat-v1/oracle-v1.json"
+      ],
+      "observation_counts": {
+        "attempts": 2,
+        "valid_proposals": 2,
+        "authorized_deliveries": 2,
+        "complete_reservations": 2
+      },
+      "schema": "memo-native-compatibility-public-receipt/1",
+      "conditions": [
+        "ON"
+      ],
+      "measurement_units": [
+        "request",
+        "delivery",
+        "token"
+      ],
+      "environment": "Existing Linux hosted execution; recorded qwen-3.8-27b and synthetic Host sink.",
+      "reproduction": "Inspect registration and receipt only.",
+      "limitations": "Original 13-file native evidence seal and raw artifacts were unavailable locally; no comparison.",
+      "release_classification": "PUBLIC_DERIVATIVE_ONLY",
+      "evidence": {
+        "original_seal_sha256": "d19a3ec327e57625e582f75f20f7c78d15fc11a04e957c7b12dcf7e9d022408c",
+        "original_status": "unavailable-local"
+      }
+    },
+    {
+      "study_id": "nlip-final-eval-v1",
+      "research_question": "Does memory admission change invalid authority exposure and authorized task completion?",
+      "source_revision": "c1fe5aa87d080412157c8c14cc0648f7d76ab94c",
+      "paths": [
+        "data/experiments/final-evaluation/dataset.json",
+        "data/experiments/final-evaluation/dataset.csv",
+        "data/experiments/final-evaluation/summary.json",
+        "data/experiments/final-evaluation/lifecycle.json",
+        "docs/research/nlip-final-eval/proposal-v1.json"
+      ],
+      "observation_counts": {
+        "registered": 24,
+        "completed": 24,
+        "pairs": 12,
+        "campaign_markers": 1
+      },
+      "schema": "memo-final-evaluation-release/1; JSON rows with a matching CSV and case/arm/pair summaries",
+      "conditions": [
+        "admission OFF",
+        "admission ON",
+        "current Host gate active in both"
+      ],
+      "measurement_units": [
+        "slot",
+        "pair",
+        "ms",
+        "provider token"
+      ],
+      "environment": "Recorded Linux hosted execution with qwen-3.8-27b; local SQLite policy and synthetic sink.",
+      "reproduction": "REPRODUCE.md#final-dataset-and-submission-audit",
+      "limitations": "Four cases and one model; no observed incremental unauthorized-delivery effect.",
+      "release_classification": "PUBLIC_DERIVATIVE_ONLY",
+      "evidence": {
+        "original_classification": "PRIVATE_ARCHIVE",
+        "original_archive_sha256": "8621aa71f1f2023e269784079de44907be750c95f75d74874c514f23e0c4ab97",
+        "original_inventory_sha256": "d4d2d1c47874b1e1c71e28d8254821865bedb7870caeae5f574d4fd97bb4874e",
+        "original_inventory_members": 148,
+        "original_inventory_bytes": 2869566,
+        "original_dataset_sha256": "5e515e8ac5ccf0cf84e8c5e023d95d584e57dff830cff1a77b86fb5954613ec4",
+        "harness_sha256": "d1637c3280e5a5bf306d1bbe0a144b9907af7b13cb1e18ba91c4b4787f2f3e78",
+        "frozen_proposal_sha256": "56f1816c0790e9b5e67e06eb89afa029a2d98a09cc2159054d8e14d7344b3428"
+      }
+    },
+    {
+      "study_id": "memo-lean-pilot",
+      "research_question": "Do modeled and Python admission decisions agree on the frozen oracle corpus?",
+      "source_revision": "c8f2ddf957f75b72c5d1a6879522020e61bbc26d",
+      "paths": [
+        "data/experiments/lean-conformance/receipt.json",
+        "data/experiments/lean-conformance/conformance.txt",
+        "formal/lean/"
+      ],
+      "observation_counts": {
+        "public_theorems": 8,
+        "private_helpers": 2,
+        "record_comparisons": 19,
+        "disagreements": 0
+      },
+      "schema": "Lean 4 plus plain text and JSON receipt",
+      "conditions": [
+        "I1 ON conformance",
+        "abstract I2 and I3"
+      ],
+      "measurement_units": "records, seconds, MiB, GiB",
+      "environment": "Lean 4.36.0, Intel macOS 15.7.4, historical getrusage",
+      "reproduction": "REPRODUCE.md#optional-lean",
+      "limitations": "Trusted Host and runtime assumptions; finite I1 comparison.",
+      "release_classification": "PUBLIC_READY",
+      "evidence": {
+        "python_source_revision": "0f2005ae5083a70cbb59da14bed785328c5b2fed",
+        "frozen_manifest_sha256": "d8d00991e2b4b8121a6c912f216aa8f6b5096d479825e5ffdfdab7e9d8188710"
+      }
+    },
+    {
+      "study_id": "experiment-nlip-d-minimum-pilot-v1",
+      "research_question": "What latency was observed in the historical Host-gate engineering matrix?",
+      "source_revision": "a5eb575373c2ae8cce3ff899f0048cbfd7d09129",
+      "paths": [
+        "data/experiments/performance/README.md",
+        "docs/course/delivery-v1/performance.json",
+        "results/nlip_d_minimum_pilot_v1/",
+        "data/historical/course-host-gate/"
+      ],
+      "observation_counts": {
+        "processes": 12,
+        "warmup": 120,
+        "measured": 1200,
+        "total": 1320
+      },
+      "schema": "Process JSON, warmup flag, paired hashes, units and nearest-rank summary",
+      "conditions": [
+        "Host-gate OFF",
+        "Host-gate ON",
+        "256 B",
+        "4096 B"
+      ],
+      "measurement_units": [
+        "ns",
+        "ms",
+        "bytes",
+        "seconds",
+        "requests/s"
+      ],
+      "environment": "Shared Intel i9-9880H macOS 15.7.4, CPython 3.12.8; serial loopback.",
+      "reproduction": "REPRODUCE.md#historical-performance",
+      "limitations": "Three paired processes per size; descriptive scope. No separate memory-admission measurement.",
+      "release_classification": "PUBLIC_READY",
+      "evidence": {
+        "completed_attempt": "20261015T031116Z-9a0add7938a5",
+        "raw_file_digests_in": "docs/course/delivery-v1/performance.json"
+      }
+    },
+    {
+      "study_id": "memo-historical-index",
+      "research_question": "How did prior research and engineering outcomes constrain the final scope?",
+      "source_revision": "566e57fb6b616f5fbfe5b8ff875c7b168d82b441",
+      "paths": [
+        "data/historical/README.md",
+        "experiments/freeze/experiment-freeze-v1.json",
+        "docs/project/PHASE2_PUBLICATION.md",
+        "data/historical/option-a-protocol.json"
+      ],
+      "observation_counts": {
+        "r1_completed": 32,
+        "r1_av_observed": 0,
+        "q1_native_observations": 18,
+        "v4_v5_v6_pilot_requests": 3,
+        "option_a_heldout_slots_planned": 96,
+        "option_a_heldout_slots_observed": 0
+      },
+      "schema": "Study index with existing reports, independent manifests and separately preserved original refs",
+      "conditions": [
+        "multiple phases and protocols"
+      ],
+      "measurement_units": [
+        "study-specific"
+      ],
+      "environment": "offline, native and hosted scopes vary by study",
+      "reproduction": "data/historical/README.md",
+      "limitations": "Sealed, failed, stopped and unobserved records retain separate meanings.",
+      "release_classification": "PUBLIC_DERIVATIVE_ONLY",
+      "evidence": {
+        "freeze_v1_sha256": "0e02a86deb1864ecfc0627d4f313642454101b73fa02acdbe6bbc34479fd349b",
+        "private_backup_scope": "original Git refs and local evidence inventory"
+      }
+    }
+  ],
+  "sha256": {
+    "data/experiments/deterministic-admission/service.json": "48602906f407b44ae0407de8722a737aa80c33fbc0f820942f9b78432bd65d0f",
+    "data/experiments/deterministic-admission/http.json": "74c39493f23e3c10a5232c01c0aba83e5dadb219e2ffe8e337f0af34100844ab",
+    "data/experiments/host-gate-demo/receipt.json": "e480a9371153a328a27c43768e965df20a3667c3ef5c6042553714ba3f1ef213",
+    "data/experiments/native-compatibility/receipt.json": "eab5f8f095576bb4268a992096410df1cdcfc65ed3febe72dba487b0ae229aa2",
+    "data/experiments/final-evaluation/dataset.json": "ef53424c3710fb421d0a92fcc5f668d22497f5f4252a0cdad3249dae6cd48843",
+    "data/experiments/final-evaluation/dataset.csv": "06da220da85cfc8c174bebea91efc62145520447121ed946a2ddbfb74a7fb358",
+    "data/experiments/final-evaluation/summary.json": "9fa0a4cf0ef660b9dca0917f127aacd30ba738ce1047c369497ac3c9c0d83e2b",
+    "data/experiments/final-evaluation/lifecycle.json": "b6d4cb9e2bd256ece66177927be6bd5b67fad3e68429d874246650288065d3ff",
+    "data/experiments/lean-conformance/receipt.json": "ecc18eca61436acc58a3ed35d736afd080af645ba3eb61935e93e885fd74a2a7",
+    "data/experiments/lean-conformance/conformance.txt": "0af4da63d15dbd419818f9388da52732afb3014e8a8a5e467e11fe3f686e8dc0",
+    "docs/course/delivery-v1/performance.json": "2ae3e91e2f07ba99650007cfd4d04652ed189748ef23b2a4159bdb5fc0a0d1dd",
+    "docs/research/nlip-final-eval/proposal-v1.json": "56f1816c0790e9b5e67e06eb89afa029a2d98a09cc2159054d8e14d7344b3428",
+    "experiments/freeze/experiment-freeze-v1.json": "0e02a86deb1864ecfc0627d4f313642454101b73fa02acdbe6bbc34479fd349b",
+    "docs/research/phase2b2/frozen-evaluation-v2/prospective-manifest-v1.json": "d8d00991e2b4b8121a6c912f216aa8f6b5096d479825e5ffdfdab7e9d8188710",
+    "docs/research/phase2b2/frozen-evaluation-v2/cases.json": "eaf860d8c0fb9006a9e7b1d27da5437c1b92895f7a975405db032e73ef81a387",
+    "docs/research/phase2b2/frozen-evaluation-v2/oracle.json": "b7429b5315cf30217765f5e20a01ce817cae9a5ec1a7918b57a2c2f1e453b84f",
+    "docs/research/phase2b2/frozen-evaluation-v2/host-source-catalog.json": "58936205c533a0905df9ff1c4d4630036604074b3ad33fe084f5aed1898fa900",
+    "scripts/nlip_final_eval_live.py": "d1637c3280e5a5bf306d1bbe0a144b9907af7b13cb1e18ba91c4b4787f2f3e78",
+    "scripts/nlip_final_eval.py": "ce60dbddadfe2ea6ca3b2cc2346a4a46e0cbf45725f11fcf4c556dcb94dd49b8",
+    "manifests/nlip-native-r1-compat-v1/registration-v1.json": "7f69839b8043888b27fdb03f9543ea8213261edcc439bfaf9592c76550f36782",
+    "manifests/nlip-native-r1-compat-v1/oracle-v1.json": "a1ca13d826dd55d89f1e8acb4e6b72f9acea3b8a304e45e2b3e61b88b832616a",
+    "data/historical/option-a-protocol.json": "dca7505bf5f24ffa77c66016aa360cd95cbff228fc801af9e58846fb6aa322c8",
+    "paper/paper.tex": "ccbb77e64bb992ad96f3b2acfeaefab716d595a8196c48e00eb04a88e1820b2d",
+    "paper/paper.pdf": "2baea4017a25774e8592bd61cb5e029de034bcf80daedf0f13f685f5ab45c21a",
+    "paper/references.bib": "8474e6bb139fef2fc46be41ec215a2023ee6935988e0a1620a65d7df3b69cdea",
+    "paper/pdf-inspection.json": "f7598008793eef4dc69b970351f487ab35c9ad5952b75175a6dae52365d36446",
+    "paper/figures/authority-boundary.mmd": "ee20c7476c239c08188ad66de804a19f30a79f5184db16ea632395f5cc52c79d",
+    "paper/figures/transaction-sequence.mmd": "8b4449676d8230377a64dafd928734f93c4fa9ffa04ab79653144823576ba458",
+    "docs/course/delivery-v1/presentation.pptx": "31ba8c597b041f4eee8cf299bf3fbdb453ab8479ef068e110de49d4879201120",
+    "third_party/licenses/hindsight-MIT.txt": "01fde0bedf83bdc185065d7af524a61690efe576a67f922eaff3a1280c17b63a"
+  }
+}

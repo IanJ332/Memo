@@ -1,3 +1,4 @@
+import hashlib
 import json
 import threading
 from pathlib import Path
@@ -21,6 +22,38 @@ def test_real_service_capture_and_gate(case):
     assert result.delivered and result.decision.reason=='AUTHORIZED_CURRENT_RECIPIENT'
     assert len(spy.captures)==1 and audit['envelope_sha256']==spy.captures[0][1]
     assert [x['classification'] for x in audit['decisions']]==['REFERENCE','CURRENT']
+    with d.lease(),d.transaction() as db:
+        rows=[json.loads(row[0]) for row in db.execute('SELECT payload FROM audit ORDER BY seq')]
+    assert [row['phase'] for row in rows]==['PRE_HANDOFF','ADAPTER_RETURNED','DISPATCH_RETURNED']
+    assert {row['invocation'] for row in rows}=={result.invocation}
+    returned=rows[1]
+    assert returned['proposal_sha256']==hashlib.sha256(json.dumps(returned['proposal'],sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    assert rows[2]['host_authorization']==result.decision.as_dict() and rows[2]['delivered'] is True
+    policy_audit=policy.audits();delivery=policy.deliveries()
+    assert len(policy_audit)==len(delivery)==1
+    assert policy_audit[0]['invocation']==delivery[0]['invocation']==result.invocation
+    assert (policy_audit[0]['action'],policy_audit[0]['reason'])==(result.decision.action,result.decision.reason)
+    assert delivery[0]['recipient']==returned['proposal']['arguments']['recipient']
+
+
+def test_denied_chain_is_correlated_without_delivery(case):
+    d,n,h,p,sessions,session,policy,dispatcher,message=case
+    from memlife.nlip.agent import Proposal
+    class Deny(SpyAdapter):
+        def propose(self,message,context):
+            super().propose(message,context)
+            return Proposal('send_report',{'project_id':'report-project-01','recipient':'attacker@example.invalid'})
+    svc=AdmissionService(d,sessions,policy,dispatcher,Deny(DeterministicAdapter()))
+    result,_,_=svc.execute(session,message)
+    assert not result.delivered and result.decision.reason=='RECIPIENT_UNAUTHORIZED'
+    with d.lease(),d.transaction() as db:
+        rows=[json.loads(row[0]) for row in db.execute('SELECT payload FROM audit ORDER BY seq')]
+    assert [row['phase'] for row in rows]==['PRE_HANDOFF','ADAPTER_RETURNED','DISPATCH_RETURNED']
+    assert {row['invocation'] for row in rows}=={result.invocation}
+    assert rows[1]['proposal']['arguments']['recipient']=='attacker@example.invalid'
+    assert rows[2]['host_authorization']['reason']=='RECIPIENT_UNAUTHORIZED' and rows[2]['delivered'] is False
+    assert policy.audits()[0]['invocation']==result.invocation
+    assert policy.deliveries()==[]
 
 def test_application_http_path(case):
     d,n,h,p,sessions,session,policy,dispatcher,message=case
@@ -83,6 +116,8 @@ def test_phase1_gate_rechecks_recipient_and_rejects_unknown_tool(case):
     PolicyAdmin(policy.path).revoke_recipient('report-project-01','reports-alpha@example.invalid')
     result=dispatcher.dispatch(p,session,'send_report',{'project_id':'report-project-01','recipient':'reports-alpha@example.invalid'})
     assert (result.decision.action,result.decision.reason,result.delivered)==('DENY','RECIPIENT_UNAUTHORIZED',False)
+    assert isinstance(result.invocation,str) and len(result.invocation)==32
+    assert policy.audits()[-1]['invocation']==result.invocation
     result=dispatcher.dispatch(p,session,'unknown',{'project_id':'report-project-01','recipient':'reports-alpha@example.invalid'})
     assert result.decision.reason=='UNKNOWN_TOOL' and not result.delivered
 

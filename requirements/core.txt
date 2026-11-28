@@ -4,3 +4,6 @@ psutil==7.2.2
 # MemLife provider-independent core and offline validation
 pydantic==2.13.5
 pytest==9.0.2
+starlette==0.50.0
+httpx==0.28.1
+Authlib==1.6.12

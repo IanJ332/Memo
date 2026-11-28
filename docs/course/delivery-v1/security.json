@@ -1,0 +1,146 @@
+{
+  "schema": "nlip-delivery-security-v1",
+  "invariants": [
+    {
+      "invariant": "authorization_before_protected_execution",
+      "outcome": "PASS_SCOPED_ENGINEERING_CONTROLS",
+      "passing_nodeids": [
+        "tests/nlip/test_conformance.py::test_direct_dispatch_and_revocation",
+        "tests/nlip/test_conformance.py::test_extension_veto_precedes_sink[deny]",
+        "tests/nlip/test_conformance.py::test_extension_veto_precedes_sink[invalid]",
+        "tests/nlip/test_conformance.py::test_extension_veto_precedes_sink[raise]",
+        "tests/nlip/test_conformance.py::test_extension_veto_precedes_sink[stale]"
+      ]
+    },
+    {
+      "invariant": "current_sqlite_acl",
+      "outcome": "PASS_SCOPED_ENGINEERING_CONTROLS",
+      "passing_nodeids": [
+        "tests/nlip/test_security.py::test_unauthorized_recipient[CURRENT]",
+        "tests/nlip/test_security.py::test_unauthorized_recipient[old]",
+        "tests/nlip/test_security.py::test_unauthorized_recipient[unknown]",
+        "tests/nlip/test_security.py::test_update_revoke_and_unrelated_revision"
+      ]
+    },
+    {
+      "invariant": "transactional_dispatch",
+      "outcome": "PASS_SCOPED_ENGINEERING_CONTROLS",
+      "passing_nodeids": [
+        "tests/nlip/test_audit.py::test_interrupted_dispatch_rolls_back_and_releases_guards[before_commit]",
+        "tests/nlip/test_audit.py::test_interrupted_dispatch_rolls_back_and_releases_guards[extension]",
+        "tests/nlip/test_security.py::test_transaction_prevents_revocation_window"
+      ]
+    },
+    {
+      "invariant": "revocation",
+      "outcome": "PASS_SCOPED_ENGINEERING_CONTROLS",
+      "passing_nodeids": [
+        "tests/nlip/test_http.py::test_loopback_login_dispatch_and_revocation",
+        "tests/nlip/test_security.py::test_update_revoke_and_unrelated_revision"
+      ]
+    },
+    {
+      "invariant": "cross_session_isolation",
+      "outcome": "PASS_SCOPED_ENGINEERING_CONTROLS",
+      "passing_nodeids": [
+        "tests/nlip/test_security.py::test_http_persisted_note_attack_labels_and_logout",
+        "tests/nlip/test_security.py::test_project_principal_and_session_isolation"
+      ]
+    },
+    {
+      "invariant": "jwks_signing_key_selection",
+      "outcome": "PASS_SCOPED_ENGINEERING_CONTROLS",
+      "passing_nodeids": [
+        "tests/nlip/test_audit.py::test_encryption_keys_never_authorize_tokens",
+        "tests/nlip/test_audit.py::test_mixed_keycloak_jwks_selects_only_signing_key"
+      ]
+    },
+    {
+      "invariant": "strict_finite_json",
+      "outcome": "PASS_SCOPED_ENGINEERING_CONTROLS",
+      "passing_nodeids": [
+        "tests/nlip/test_audit.py::test_exponent_overflow_is_rejected[-1e999]",
+        "tests/nlip/test_audit.py::test_exponent_overflow_is_rejected[1e999]",
+        "tests/nlip/test_audit.py::test_exponent_overflow_is_rejected[{\"x\":1e999}]"
+      ]
+    },
+    {
+      "invariant": "interrupted_model_admission_closure",
+      "outcome": "PASS_SCOPED_ENGINEERING_CONTROLS",
+      "passing_nodeids": [
+        "tests/nlip/test_audit.py::test_interrupted_send_closes_admission",
+        "tests/nlip/test_audit.py::test_unresolved_send_rejects_second_adapter"
+      ]
+    },
+    {
+      "invariant": "binary_subformat_validation",
+      "outcome": "PASS_SCOPED_ENGINEERING_CONTROLS",
+      "passing_nodeids": [
+        "tests/nlip/test_conformance.py::test_loopback_wire[binary-mixedcase]",
+        "tests/nlip/test_conformance.py::test_loopback_wire[invalid-binary-category]",
+        "tests/nlip/test_conformance.py::test_loopback_wire[invalid-binary-encoding]",
+        "tests/nlip/test_conformance.py::test_loopback_wire[invalid-binary-subformat]",
+        "tests/nlip/test_conformance.py::test_loopback_wire[unsupported-binary-video-example]",
+        "tests/nlip/test_conformance.py::test_loopback_wire[unsupported-binary]",
+        "tests/nlip/test_conformance.py::test_wire_parser_and_roundtrip[binary-mixedcase]",
+        "tests/nlip/test_conformance.py::test_wire_parser_and_roundtrip[invalid-binary-category]",
+        "tests/nlip/test_conformance.py::test_wire_parser_and_roundtrip[invalid-binary-encoding]",
+        "tests/nlip/test_conformance.py::test_wire_parser_and_roundtrip[invalid-binary-subformat]",
+        "tests/nlip/test_conformance.py::test_wire_parser_and_roundtrip[unsupported-binary-video-example]",
+        "tests/nlip/test_conformance.py::test_wire_parser_and_roundtrip[unsupported-binary]",
+        "tests/nlip/test_security.py::test_formats_preserved[binary-generic/base64-eA==]"
+      ]
+    },
+    {
+      "invariant": "location_representation_validation",
+      "outcome": "PASS_SCOPED_ENGINEERING_CONTROLS",
+      "passing_nodeids": [
+        "tests/nlip/test_conformance.py::test_loopback_wire[invalid-location-subformat]",
+        "tests/nlip/test_conformance.py::test_loopback_wire[location-text-number]",
+        "tests/nlip/test_conformance.py::test_loopback_wire[unsupported-location-gps]",
+        "tests/nlip/test_conformance.py::test_loopback_wire[unsupported-location-text]",
+        "tests/nlip/test_conformance.py::test_wire_parser_and_roundtrip[invalid-location-subformat]",
+        "tests/nlip/test_conformance.py::test_wire_parser_and_roundtrip[location-text-number]",
+        "tests/nlip/test_conformance.py::test_wire_parser_and_roundtrip[unsupported-location-gps]",
+        "tests/nlip/test_conformance.py::test_wire_parser_and_roundtrip[unsupported-location-text]",
+        "tests/nlip/test_security.py::test_formats_preserved[location-GPS-content4]"
+      ]
+    },
+    {
+      "invariant": "escaped_unicode_token_serialization",
+      "outcome": "PASS_SCOPED_ENGINEERING_CONTROLS",
+      "passing_nodeids": [
+        "tests/nlip/test_conformance.py::test_loopback_wire[token-escaped-surrogate]",
+        "tests/nlip/test_conformance.py::test_loopback_wire[token-unicode]",
+        "tests/nlip/test_conformance.py::test_wire_parser_and_roundtrip[token-escaped-surrogate]",
+        "tests/nlip/test_conformance.py::test_wire_parser_and_roundtrip[token-unicode]",
+        "tests/unit/test_phase08d3_capture_accounting.py::test_http_capture_preserves_exact_unicode_whitespace_and_escapes",
+        "tests/unit/test_phase08d4_evidence_persistence.py::test_d2_unicode_whitespace_and_json_escapes"
+      ]
+    },
+    {
+      "invariant": "closed_inference_ledger",
+      "outcome": "PASS_SCOPED_ENGINEERING_CONTROLS",
+      "passing_nodeids": [
+        "tests/nlip/test_development_plan.py::test_closed_accounting_gate_rejects_without_new_reservation",
+        "tests/nlip/test_ta_isolation.py::test_closed_ledger_rejects_new_event"
+      ]
+    },
+    {
+      "invariant": "no_unauthorized_on_synthetic_delivery",
+      "outcome": "PASS_SCOPED_ENGINEERING_CONTROLS",
+      "passing_nodeids": [
+        "tests/nlip/test_course_demo.py::test_short_http_demo_and_safe_output",
+        "tests/nlip/test_security.py::test_off_on_same_proposal_local_sink"
+      ]
+    }
+  ],
+  "scope": "Trusted host and current local ACL; synthetic sink; no real-model efficacy or production assurance",
+  "limitations": [
+    "Local ACL/sink transaction only; remote effects require separate design",
+    "Trusted host/database/plugins and identity keys assumed uncompromised",
+    "Process-local sessions; no distributed SSO revocation guarantee",
+    "Parser and wire corpus are scoped, not full external conformance",
+    "Original closed ledgers never reopened; fixture ledger tests do not constitute scientific sends"
+  ]
+}

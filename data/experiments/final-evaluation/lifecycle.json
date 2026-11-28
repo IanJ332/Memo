@@ -1,0 +1,14 @@
+{
+  "schema": "memo-final-evaluation-lifecycle-release/1",
+  "original_sha256": "3c45b7f3d4bef6b46b958cb88f7edf1aa911be00d013732945ff7f634528195e",
+  "status": "PASS",
+  "initial_vm_state": "ACTIVE",
+  "final_vm_state": "ACTIVE",
+  "opened_by_this_run": false,
+  "floating_ip_created_by_this_run": true,
+  "floating_ip_associated_by_this_run": true,
+  "floating_ip_disassociation_success": true,
+  "floating_ip_deleted_after_run": true,
+  "auto_shelve_success": false,
+  "remote_lifecycle_status": "PASS"
+}

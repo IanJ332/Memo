@@ -1,0 +1,13 @@
+Final Tectonic diagnostics (font-request trace omitted):
+Underfull \hbox (badness 2556) in paragraph at lines 31--32
+Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 3623) has occurred while \output is active []
+Underfull \hbox (badness 1558) in paragraph at lines 150--151
+Underfull \hbox (badness 3460) in paragraph at lines 151--152
+Overfull \vbox (1.54099pt too high) has occurred while \output is active []
+Output written on paper.xdv (5 pages, 279708 bytes).
+
+Errors: 0. Undefined citations/references: 0. Overfull horizontal boxes: 0.
+The 1.54099 pt final vertical-box warning was visually checked: no clipping or overlap. Underfull box warnings reflect ordinary class page/line composition.
+Bibliography: seven self-contained numeric entries; no BibTeX invocation. references.bib and inline citation keys reconciled. No missing citation keys.
+Initial development compile: hyperref option clash; replaced duplicate package loading with hypersetup. Final built-in-editor compilation succeeded.
