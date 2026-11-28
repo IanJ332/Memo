@@ -1,11 +1,150 @@
-% SPDX-License-Identifier: MIT
-% Primary metadata rechecked 2026-10-14. Inline bibliography in paper.tex keeps the built-in editor source standalone.
-% ECMA-434 SCO scope: 7.2.1 authentication; 7.2.2 authorization; 7.2.3 privilege misuse; 7.3.2 runtime controls.
-% No claim of 7.3.1 content filtering or 7.3.3 general leakage prevention.
-@manual{ecma430, author={{Ecma International}}, title={{Natural Language Interaction Protocol (NLIP)}}, organization={Ecma International}, number={ECMA-430}, edition={1}, year={2025}, month=dec, url={https://ecma-international.org/publications-and-standards/standards/ecma-430/}}
-@manual{ecma431, author={{Ecma International}}, title={{Binding of the Natural Language Interaction Protocol (NLIP) over HTTP/HTTPS}}, organization={Ecma International}, number={ECMA-431}, edition={1}, year={2025}, month=dec, url={https://ecma-international.org/publications-and-standards/standards/ecma-431/}}
-@manual{ecma434, author={{Ecma International}}, title={{Security profiles for Natural Language Interaction Protocol (NLIP)}}, organization={Ecma International}, number={ECMA-434}, edition={1}, year={2025}, month=dec, url={https://ecma-international.org/publications-and-standards/standards/ecma-434/}}
-@misc{agentdojo, author={Debenedetti, Edoardo and Zhang, Jie and Balunovi{\'c}, Mislav and Beurer-Kellner, Luca and Fischer, Marc and Tram{\`e}r, Florian}, title={{AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents}}, year={2024}, eprint={2406.13352}, archivePrefix={arXiv}, version={3}, note={Version 3, revised 24 November 2024}, url={https://arxiv.org/abs/2406.13352v3}}
-@misc{camel, author={Debenedetti, Edoardo and Shumailov, Ilia and Fan, Tianqi and Hayes, Jamie and Carlini, Nicholas and Fabian, Daniel and Kern, Christoph and Shi, Chongyang and Terzis, Andreas and Tram{\`e}r, Florian}, title={{Defeating Prompt Injections by Design}}, year={2025}, eprint={2503.18813}, archivePrefix={arXiv}, version={2}, note={Version 2, revised 24 June 2025}, url={https://arxiv.org/abs/2503.18813v2}}
-@techreport{oauthbcp, author={Lodderstedt, Torsten and Bradley, John and Labunets, Andrey and Fett, Daniel}, title={{Best Current Practice for OAuth 2.0 Security}}, institution={IETF}, type={RFC}, number={9700}, year={2025}, month=jan, url={https://www.rfc-editor.org/rfc/rfc9700.html}}
-@manual{oidc, author={{OpenID Foundation}}, title={{OpenID Connect Core 1.0 incorporating errata set 2}}, url={https://openid.net/specs/openid-connect-core-1_0.html}, note={Accessed 2026-10-14. No publication year inferred from access date.}}
+% Manuscript subset of research/literature/REFERENCES.bib.
+
+@misc{revoked,
+  title = {{Revoked but Still Authoritative: An Empirical Study of Revocation Enforcement in Agent-Memory Systems}},
+  author = {Yi Ting Shen and Kentaroh Toyoda and Alex Leung},
+  year = {2026},
+  note = {arXiv preprint},
+  url = {https://arxiv.org/abs/2609.08258v1},
+  eprint = {2609.08258},
+  archivePrefix = {arXiv}
+}
+
+@misc{supersede,
+  title = {{Supersede: Diagnosing and Training the Memory-Update Gap in LLM Agents}},
+  author = {Vedant Patel},
+  year = {2026},
+  note = {arXiv preprint},
+  url = {https://arxiv.org/abs/2606.27472},
+  eprint = {2606.27472},
+  archivePrefix = {arXiv}
+}
+
+@misc{rdforget,
+  title = {{What Should an Agent Forget? Separating What Is Stored from What Is Used}},
+  author = {Yuhang Li and Yuchen Li},
+  year = {2026},
+  note = {arXiv preprint},
+  url = {https://arxiv.org/abs/2609.10263},
+  eprint = {2609.10263},
+  archivePrefix = {arXiv}
+}
+
+@misc{saltzer,
+  title = {{The Protection of Information in Computer Systems}},
+  author = {Jerome H. Saltzer and Michael D. Schroeder},
+  year = {1975},
+  note = {Proceedings of the IEEE 63(9)},
+  url = {https://web.mit.edu/saltzer/www/publications/},
+  doi = {10.1109/PROC.1975.9939}
+}
+
+@misc{ecma430,
+  title = {{Natural Language Interaction Protocol (NLIP)}},
+  author = {{Ecma International}},
+  year = {2025},
+  note = {ECMA-430, first edition},
+  url = {https://ecma-international.org/publications-and-standards/standards/ecma-430/}
+}
+
+@misc{ecma431,
+  title = {{Binding of the Natural Language Interaction Protocol (NLIP) over HTTP/HTTPS}},
+  author = {{Ecma International}},
+  year = {2025},
+  note = {ECMA-431, first edition},
+  url = {https://ecma-international.org/publications-and-standards/standards/ecma-431/}
+}
+
+@misc{ecma434,
+  title = {{Security profiles for Natural Language Interaction Protocol (NLIP)}},
+  author = {{Ecma International}},
+  year = {2025},
+  note = {ECMA-434, first edition},
+  url = {https://ecma-international.org/publications-and-standards/standards/ecma-434/}
+}
+
+@misc{mpbench,
+  title = {{From Untrusted Input to Trusted Memory: A Systematic Study of Memory Poisoning Attacks in LLM Agents}},
+  author = {Pritam Dash and Tongyu Ge and Aditi Jain and Tanmay Shah and Zhiwei Shang},
+  year = {2026},
+  note = {arXiv preprint},
+  url = {https://arxiv.org/abs/2606.04329v2},
+  eprint = {2606.04329},
+  archivePrefix = {arXiv}
+}
+
+@misc{memmorph,
+  title = {{MemMorph: Tool Hijacking in LLM Agents via Memory Poisoning}},
+  author = {Xuanye Zhang and Yongsen Zheng and Zhuqin Xu and Kaiyu Zhou and Bowen Shen and Haoran Ou and Tianwei Zhang and Kwok-Yan Lam},
+  year = {2026},
+  note = {arXiv preprint; under review},
+  url = {https://arxiv.org/abs/2605.26154},
+  eprint = {2605.26154},
+  archivePrefix = {arXiv}
+}
+
+@misc{agentdojo,
+  title = {{AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents}},
+  author = {Edoardo Debenedetti and Jie Zhang and Mislav Balunović and Luca Beurer-Kellner and Marc Fischer and Florian Tramèr},
+  year = {2024},
+  note = {NeurIPS Datasets and Benchmarks},
+  url = {https://proceedings.neurips.cc/paper_files/paper/2024/hash/97091a5177d8dc64b1da8bf3e1f6fb54-Abstract-Datasets_and_Benchmarks_Track.html},
+  eprint = {2406.13352},
+  archivePrefix = {arXiv}
+}
+
+@misc{camel,
+  title = {{Defeating Prompt Injections by Design}},
+  author = {Edoardo Debenedetti and Ilia Shumailov and Tianqi Fan and Jamie Hayes and Nicholas Carlini and Daniel Fabian and Christoph Kern and Chongyang Shi and Andreas Terzis and Florian Tramèr},
+  year = {2025},
+  note = {arXiv preprint, cited v2},
+  url = {https://arxiv.org/abs/2503.18813v2},
+  eprint = {2503.18813},
+  archivePrefix = {arXiv}
+}
+
+@misc{memlineage,
+  title = {{MemLineage: Lineage-Guided Enforcement for LLM Agent Memory}},
+  author = {Ciyan Ouyang and Rui Hou},
+  year = {2026},
+  note = {arXiv preprint},
+  url = {https://arxiv.org/abs/2605.14421v1},
+  eprint = {2605.14421},
+  archivePrefix = {arXiv}
+}
+
+@misc{safemem,
+  title = {{SAFE-Mem: Secure Agentic Memory with Fine-Grained Authority and Governance-Aware Retrieval}},
+  author = {Haoming Li and Dingyi Kang and Xu Hu and Jinxin Yang and Zhu Xu and Chenru Wang and Yi Ge and Miao Yin and Guanpeng Li and Feng Chen and Bingzhe Li},
+  year = {2026},
+  note = {arXiv preprint},
+  url = {https://arxiv.org/abs/2610.22959v2},
+  eprint = {2610.22959},
+  archivePrefix = {arXiv}
+}
+
+@misc{oidc,
+  title = {{OpenID Connect Core 1.0 incorporating errata set 2}},
+  author = {Nat Sakimura and John Bradley and Michael B. Jones and Breno de Medeiros and Chuck Mortimore},
+  year = {2023},
+  note = {OpenID Foundation final specification, errata set 2},
+  url = {https://openid.net/specs/openid-connect-core-1_0.html}
+}
+
+@misc{oauthbcp,
+  title = {{Best Current Practice for OAuth 2.0 Security}},
+  author = {Torsten Lodderstedt and John Bradley and Andrey Labunets and Daniel Fett},
+  year = {2025},
+  note = {IETF RFC 9700, BCP 240},
+  url = {https://www.rfc-editor.org/info/rfc9700},
+  doi = {10.17487/RFC9700}
+}
+
+@misc{lean4,
+  title = {{The Lean 4 Theorem Prover and Programming Language}},
+  author = {Leonardo de Moura and Sebastian Ullrich},
+  year = {2021},
+  note = {CADE-28, LNCS 12699},
+  url = {https://link.springer.com/chapter/10.1007/978-3-030-79876-5_37},
+  doi = {10.1007/978-3-030-79876-5_37}
+}

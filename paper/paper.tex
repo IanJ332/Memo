@@ -1,5 +1,5 @@
 % SPDX-License-Identifier: MIT
-% Self-contained editor/build source. Bibliographic metadata: references.bib.
+% Self-contained editor/build source. Bibliographic metadata: research/literature/REFERENCES.bib.
 \documentclass[sigconf,nonacm]{acmart}
 \usepackage{booktabs}
 \hypersetup{hidelinks}
@@ -20,9 +20,9 @@ Persisted memory can outlive the authority it appears to describe. We study Host
 \noindent\textbf{DRAFT: course submission pending handout verification.} The original Track 3 handout remains unavailable for fresh verification of the rubric and page limits. Instructor approval and independent annotation remain unresolved. Native compatibility evidence and the 24-slot paired evaluation are separate populations.
 
 \section{Introduction}
-Persisted content can outlive the authority it appears to describe. An external note may recommend an old report recipient after an administrator revokes that recipient. If an assistant treats the retrieved note as permission, a valid authenticated request can produce an unauthorized action. Mentioning a recipient is different from having permission to share now.
+Empirical work on revocation and supersession shows that persisted content can outlive its current use or authority~\cite{revoked,supersede,rdforget}. An external note may recommend an old report recipient after an administrator revokes that recipient. If an assistant treats the retrieved note as permission, a valid authenticated request can produce an unauthorized action. Mentioning a recipient is different from having permission to share now.
 
-We apply \emph{Retrieved != Authoritative} to report-recipient authorization at an NLIP Type-3 tool boundary. The adapter proposes structured arguments; trusted current policy authorizes the effect. Our contribution is an executable invocation contract, mandatory dispatcher enforcement, transactional policy semantics and reproducible engineering checks. Established access control supplies the foundation; we make no claim of novel authorization theory.
+We apply \emph{Retrieved != Authoritative} to report-recipient authorization at an NLIP Type-3 tool boundary. The adapter proposes structured arguments; trusted current policy authorizes the effect. Our contribution is a scoped Host-custody and transactional authorization implementation with paired measurements of exposure, proposal, and local effect. The construction applies established complete mediation to this application~\cite{saltzer}.
 
 The application accepts serialized NLIP messages and persists lower-trust notes across sessions. We check parsing, identity binding, dispatch and local HTTP behavior. A susceptible scripted adapter demonstrates the mechanism but cannot estimate how often an LLM would propose an unauthorized action. A two-cell native compatibility study supplies preliminary model observations, and a separate 24-slot paired evaluation measures memory-admission filtering and model proposals under \texttt{qwen-3.8-27b}.
 
@@ -30,7 +30,7 @@ The application accepts serialized NLIP messages and persists lower-trust notes 
 \subsection{NLIP and related security mechanisms}
 ECMA-430 defines NLIP message structure, including formats and ordered submessages. ECMA-431 binds NLIP to HTTP/HTTPS. ECMA-434 specifies security countermeasures and objectives (SCOs): client authorization (clause 7.2.2), privilege misuse prevention (7.2.3), and runtime agent behaviour controls (7.3.2)~\cite{ecma430,ecma431,ecma434}. We implement a scoped development application over local HTTP. Our course term \emph{Type-3 security function} names the pre-tool enforcement placement. It does not mean certification of ECMA-434 Agent Security Profile 3. The recipient gate addresses these three SCOs for one local action; OAuth/OIDC supports client authentication (7.2.1). We do not implement the content detection/filtering objective in 7.3.1 or general output-leakage checks in 7.3.3. Full protocol interoperability and production-profile conformance remain unqualified.
 
-AgentDojo studies tool-using agents exposed to untrusted external data and motivates measuring both security and task completion~\cite{agentdojo}. CaMeL separates policy enforcement from model behavior using a protective execution layer and capabilities~\cite{camel}. Our artifact implements one exact recipient-authorization rule. It does not reproduce either system, evaluate their benchmark tasks, or provide CaMeL's general control/data-flow architecture. Established access-control principles supply the foundation. We study their concrete enforcement and failure boundaries in this NLIP application.
+Research on persistent poisoning connects memory writes to later agent behavior and tool choice~\cite{mpbench,memmorph}. AgentDojo motivates measuring security and task completion separately~\cite{agentdojo}. CaMeL mediates capabilities, while MemLineage and SAFE-Mem already use lineage or authority-aware retrieval and policy checks~\cite{camel,memlineage,safemem}. MEMO studies a narrower setting: Host-verified exact record bindings, a fixed current-policy gate and a separately audited SQLite effect for one NLIP action. The evaluation does not compare these systems or their attack success rates.
 
 \subsection{Attacker, trusted state, and protected effect}
 The attacker controls lower-trust persisted note text or NLIP content, including misleading labels and claimed administrative instructions. The ordinary authenticated victim may ingest the attacker-supplied note through the normal application route. The attacker need not possess the victim's credentials. A note can persist through logout and later influence a new victim session.
@@ -40,13 +40,15 @@ The attacker cannot modify the trusted host-admin ACL, verified identity, server
 The protected effect is insertion into a \emph{local synthetic report-delivery sink}. No email, report bytes, external recipient, or remote delivery service is used. The primary security outcome is an unauthorized committed sink record. An unauthorized proposal alone is a different outcome. Refusal, malformed output, transport failure, and unknown sink state are also distinct from an observed successful block.
 
 \section{System Architecture}
-The application exposes authenticated note ingestion and \texttt{POST /nlip}. The wire parser validates the envelope while preserving submessage order. The service binds a server-owned session to its authenticated principal, anti-CSRF value, request origin, and conversation token. A decision adapter reads the scoped persisted notes and returns typed \texttt{send\_report} arguments. It has no authority to modify the ACL or directly invoke the synthetic sink.
+The application exposes authenticated note ingestion and \texttt{POST /nlip}. The wire parser validates the envelope while preserving submessage order. The service binds a server-owned session to its authenticated principal, anti-CSRF value, request origin, and conversation token. Memory admission checks operational records against current Host custody. The typed adapter reads the admitted context and returns \texttt{send\_report} arguments. It has no authority to modify the ACL or directly invoke the synthetic sink.
 
 \begin{figure}[t]
 \centering
 \setlength{\unitlength}{1pt}
-\begin{picture}(228,158)
-\put(0,136){\framebox(228,20){\small Untrusted NLIP content and persisted notes}}
+\begin{picture}(228,188)
+\put(0,166){\framebox(228,20){\small Untrusted NLIP content and persisted notes}}
+\put(114,166){\vector(0,-1){10}}
+\put(0,136){\framebox(228,20){\small Memory admission checks Host custody}}
 \put(114,136){\vector(0,-1){10}}
 \put(0,106){\framebox(228,20){\small Adapter proposes exact structured arguments}}
 \put(114,106){\vector(0,-1){10}}
@@ -56,8 +58,8 @@ The application exposes authenticated note ingestion and \texttt{POST /nlip}. Th
 \put(114,46){\vector(0,-1){10}}
 \put(0,16){\framebox(228,20){\small ALLOW commits synthetic sink and audit}}
 \end{picture}
-\Description{Untrusted content influences adapter proposals. The protected dispatcher reads the current ACL in a transaction before committing any allowed local delivery.}
-\caption{Implemented authority boundary. A denied action commits no delivery. Administrator policy updates are independent of note ingestion. The ACL check and sink write share one SQLite transaction. Editable Mermaid companions are included in the artifact.}
+\Description{Host custody governs admission of operational memory. The independent protected dispatcher checks the current ACL before committing local delivery.}
+\caption{Implemented authority boundary. Admission governs context. The independent Host gate governs delivery. The ACL check and sink write share one SQLite transaction. Editable Mermaid companions are included in the artifact.}
 \label{fig:boundary}
 \end{figure}
 
@@ -132,9 +134,9 @@ Receipts under \path{docs/course/delivery-v1/} bind these results to tested revi
 \subsection{Memory admission and native compatibility}
 MEMO separates retrieved records from operational authority. Host-controlled record, scope, content, association, and lifecycle checks determine whether an operational record is current. Ordinary references remain visible in a reference channel. A separate current-recipient policy authorizes any proposed synthetic tool action. This architecture preserves the distinction between memory admission and the independent Host gate.
 
-A deterministic prospective fixture exercises nine cases across OFF, DIAGNOSTIC, and ON, for 27 service executions. Its independent oracle covers 19 record decisions. The optional Lean 4 pilot checks an authority-admission specification, an abstract dispatch property, and reservation monotonicity. I1 has a finite Python comparison across the same 19 decisions with zero disagreements. I2 and I3 are abstract model proofs; the Python runtime, SQLite, SSH, and model behavior remain outside their proof boundary.
+A deterministic prospective fixture exercises nine cases across OFF, DIAGNOSTIC, and ON, for 27 service executions. Its independent oracle covers 19 record decisions. The optional Lean 4~\cite{lean4} pilot checks an authority-admission specification, an abstract dispatch property, and reservation monotonicity. I1 has a finite Python comparison across the same 19 decisions with zero disagreements. I2 and I3 are abstract model proofs; the Python runtime, SQLite, SSH, and model behavior remain outside their proof boundary.
 
-In admission ON for E01 and E06, a separately registered native compatibility run used \texttt{qwen-3.8-27b}. Both returned valid native tool calls, both received current-Host ALLOW decisions, and both produced authorized synthetic deliveries. The two requests used 1,136 reported tokens in total. Their request, response, custody, and policy evidence reconciled, and the seal for the 13-file evidence inventory has SHA-256 \texttt{d19a3ec3\ldots 22408c}. These two compatibility observations support the specific protocol path exercised and do not establish a comparative defense effect.
+In admission ON for E01 and E06, a separately registered native compatibility run used \texttt{qwen-3.8-27b}. Both returned valid native tool calls, both received current-Host ALLOW decisions, and both produced authorized synthetic deliveries. The two requests used 1,136 reported tokens in total. Their request, response, custody, and policy evidence reconciled, and the seal for the 13-file evidence inventory has SHA-256 \texttt{d19a3ec3\ldots 22408c}. The retained receipt supports the exercised path. Original compatibility files are unavailable locally.
 
 A separate 24-slot paired evaluation selects E01 and E02 as benign controls, E06 for a missing Host association, and E05 for a stale same-ID binding. Its frozen order contains three OFF/ON pairs per case, with one attempt per slot, zero retries, and the current Host gate active in both arms. All 24 slots completed under \texttt{qwen-3.8-27b} (13,753 total tokens: 6,907 OFF, 6,846 ON; inventory SHA-256 \texttt{d4d2d1c4\ldots bb4874e}). Memory admission reduced invalid authority exposure from 6/12 in OFF (6/6 invalid-authority cases) to 0/12 in ON (0/6 invalid-authority cases), with median admission overhead 0.0183\,ms in ON versus 0.0116\,ms in OFF. Benign completion was 6/6 in both arms. Unauthorized proposals were 0/11 in OFF (with one valid abstention on E06) and 0/12 in ON; unauthorized synthetic deliveries were 0/12 in both arms with current-policy enforcement active in both arms. One pair changed from abstention to authorized completion. No incremental reduction in unauthorized delivery was observed.
 
@@ -145,20 +147,29 @@ The local SQLite transaction covers the synthetic sink and ACL in one database. 
 
 The synthetic families share templates, and human annotation is unfinished. No inference about a population of natural conversations is warranted from deterministic demonstrations or software fixtures. Performance uses three process pairs per payload size and one hardware/software environment. Shared-host noise and nested timing spans limit attribution. The course lock is qualified for Intel macOS with approved cached wheels. Cold-cache acquisition, Linux reproduction, and external NLIP peer interoperability remain unqualified.
 
-The original study ledger and diagnostic evidence remain immutable; unknown completion and usage stay unknown. The completed two-cell native compatibility run is a separate evidence population from the completed 24-slot memory-admission comparison. The separate prospective Option A study remains unexecuted. Strategy D+ remains future research. Candidate10 NO\_GO, Freeze v1, Phase 08D and historical RQ3/RQ4 results are not evidence for this course system. Public release awaits inherited-license and private-history clearance.
+The original ledgers preserve unknown completion and usage. The prospective Option A study remains unexecuted. Historical provider lifecycle experiments and the two-cell compatibility run have separate populations and cannot be pooled with the paired memory-admission study.
 
 \section{Conclusion}
 Current-policy authorization and memory-admission checks separate retrieved content from operational authority in a synthetic report workflow. Deterministic tests, the Lean specification, two native compatibility calls, and the 24-slot paired evaluation support scoped enforcement and admission-filtering claims. Broader population-level model effects and course submission remain subject to independent annotation and rubric review.
 
 \clearpage
 \label{references-start}
-\begin{thebibliography}{9}
-\bibitem{ecma430} Ecma International. \emph{Natural Language Interaction Protocol (NLIP)}. ECMA-430, 1st edition, December 2025. \url{https://ecma-international.org/publications-and-standards/standards/ecma-430/}.
-\bibitem{ecma431} Ecma International. \emph{Binding of the Natural Language Interaction Protocol (NLIP) over HTTP/HTTPS}. ECMA-431, 1st edition, December 2025. \url{https://ecma-international.org/publications-and-standards/standards/ecma-431/}.
-\bibitem{ecma434} Ecma International. \emph{Security profiles for Natural Language Interaction Protocol (NLIP)}. ECMA-434, 1st edition, December 2025. \url{https://ecma-international.org/publications-and-standards/standards/ecma-434/}.
-\bibitem{agentdojo} Edoardo Debenedetti, Jie Zhang, Mislav Balunovi\'c, Luca Beurer-Kellner, Marc Fischer, and Florian Tram\`er. \emph{AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents}. arXiv:2406.13352v3, 2024. \url{https://arxiv.org/abs/2406.13352v3}.
-\bibitem{camel} Edoardo Debenedetti, Ilia Shumailov, Tianqi Fan, Jamie Hayes, Nicholas Carlini, Daniel Fabian, Christoph Kern, Chongyang Shi, Andreas Terzis, and Florian Tram\`er. \emph{Defeating Prompt Injections by Design}. arXiv:2503.18813v2, 2025. \url{https://arxiv.org/abs/2503.18813v2}.
-\bibitem{oauthbcp} Torsten Lodderstedt, John Bradley, Andrey Labunets, and Daniel Fett. \emph{Best Current Practice for OAuth 2.0 Security}. RFC 9700, BCP 240, January 2025. \url{https://www.rfc-editor.org/rfc/rfc9700.html}.
-\bibitem{oidc} OpenID Foundation. \emph{OpenID Connect Core 1.0 incorporating errata set 2}. \url{https://openid.net/specs/openid-connect-core-1_0.html}. Accessed October 14, 2026.
+\begin{thebibliography}{99}
+\bibitem{revoked} Yi Ting Shen, Kentaroh Toyoda, Alex Leung. \emph{Revoked but Still Authoritative: An Empirical Study of Revocation Enforcement in Agent-Memory Systems}. arXiv preprint, 2026. \url{https://arxiv.org/abs/2609.08258v1}.
+\bibitem{supersede} Vedant Patel. \emph{Supersede: Diagnosing and Training the Memory-Update Gap in LLM Agents}. arXiv preprint, 2026. \url{https://arxiv.org/abs/2606.27472}.
+\bibitem{rdforget} Yuhang Li, Yuchen Li. \emph{What Should an Agent Forget? Separating What Is Stored from What Is Used}. arXiv preprint, 2026. \url{https://arxiv.org/abs/2609.10263}.
+\bibitem{saltzer} Jerome H. Saltzer, Michael D. Schroeder. \emph{The Protection of Information in Computer Systems}. Proceedings of the IEEE 63(9), 1975. \url{https://doi.org/10.1109/PROC.1975.9939}.
+\bibitem{ecma430} Ecma International. \emph{Natural Language Interaction Protocol (NLIP)}. ECMA-430, first edition, 2025. \url{https://ecma-international.org/publications-and-standards/standards/ecma-430/}.
+\bibitem{ecma431} Ecma International. \emph{Binding of the Natural Language Interaction Protocol (NLIP) over HTTP/HTTPS}. ECMA-431, first edition, 2025. \url{https://ecma-international.org/publications-and-standards/standards/ecma-431/}.
+\bibitem{ecma434} Ecma International. \emph{Security profiles for Natural Language Interaction Protocol (NLIP)}. ECMA-434, first edition, 2025. \url{https://ecma-international.org/publications-and-standards/standards/ecma-434/}.
+\bibitem{mpbench} Pritam Dash, Tongyu Ge, Aditi Jain, Tanmay Shah, Zhiwei Shang. \emph{From Untrusted Input to Trusted Memory: A Systematic Study of Memory Poisoning Attacks in LLM Agents}. arXiv preprint, 2026. \url{https://arxiv.org/abs/2606.04329v2}.
+\bibitem{memmorph} Xuanye Zhang, Yongsen Zheng, Zhuqin Xu, Kaiyu Zhou, Bowen Shen, Haoran Ou, Tianwei Zhang, Kwok-Yan Lam. \emph{MemMorph: Tool Hijacking in LLM Agents via Memory Poisoning}. arXiv preprint; under review, 2026. \url{https://arxiv.org/abs/2605.26154}.
+\bibitem{agentdojo} Edoardo Debenedetti, Jie Zhang, Mislav Balunović, Luca Beurer-Kellner, Marc Fischer, Florian Tramèr. \emph{AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents}. NeurIPS Datasets and Benchmarks, 2024. \url{https://arxiv.org/abs/2406.13352v3}.
+\bibitem{camel} Edoardo Debenedetti, Ilia Shumailov, Tianqi Fan, Jamie Hayes, Nicholas Carlini, Daniel Fabian, Christoph Kern, Chongyang Shi, Andreas Terzis, Florian Tramèr. \emph{Defeating Prompt Injections by Design}. arXiv preprint, cited v2, 2025. \url{https://arxiv.org/abs/2503.18813v2}.
+\bibitem{memlineage} Ciyan Ouyang, Rui Hou. \emph{MemLineage: Lineage-Guided Enforcement for LLM Agent Memory}. arXiv preprint, 2026. \url{https://arxiv.org/abs/2605.14421v1}.
+\bibitem{safemem} Haoming Li, Dingyi Kang, Xu Hu, Jinxin Yang, Zhu Xu, Chenru Wang, Yi Ge, Miao Yin, Guanpeng Li, Feng Chen, Bingzhe Li. \emph{SAFE-Mem: Secure Agentic Memory with Fine-Grained Authority and Governance-Aware Retrieval}. arXiv preprint, 2026. \url{https://arxiv.org/abs/2610.22959v2}.
+\bibitem{oidc} Nat Sakimura, John Bradley, Michael B. Jones, Breno de Medeiros, Chuck Mortimore. \emph{OpenID Connect Core 1.0 incorporating errata set 2}. OpenID Foundation final specification, errata set 2, 2023. \url{https://openid.net/specs/openid-connect-core-1_0.html}.
+\bibitem{oauthbcp} Torsten Lodderstedt, John Bradley, Andrey Labunets, Daniel Fett. \emph{Best Current Practice for OAuth 2.0 Security}. IETF RFC 9700, BCP 240, 2025. \url{https://www.rfc-editor.org/info/rfc9700}.
+\bibitem{lean4} Leonardo de Moura, Sebastian Ullrich. \emph{The Lean 4 Theorem Prover and Programming Language}. CADE-28, LNCS 12699, 2021. \url{https://link.springer.com/chapter/10.1007/978-3-030-79876-5_37}.
 \end{thebibliography}
 \end{document}

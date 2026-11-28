@@ -18,3 +18,24 @@ inventory. Existing public summaries retain their original limitations.
 | NLIP Phase 2 V4/V5/V6 | One consumed malformed response per version, no smoke, NO_GO. | [Exact closeout](../../docs/research/PHASE2B5I_PILOT_CLOSEOUT_20261116.md), [capability status](../../docs/research/ENDPOINT_STRUCTURED_OUTPUT_CAPABILITY_20261116.md) |
 | Course Option A, TA diagnostics | Unfrozen 96-slot held-out design; zero held-out executions. Closed diagnostics preserved with usage/completion unknown where applicable. | [Historical gaps](../../docs/course/delivery-v1/missing-results.md), [scope and ledgers](../../docs/course/delivery-v1/integrity.json) |
 | Course Host-gate benchmark and demo | Local synthetic engineering. Final performance rows, the retained failure and qualification attempts are distinct. | [Performance](../experiments/performance/), [demo receipt](../experiments/host-gate-demo/receipt.json) |
+
+## Historical evidence access
+
+The [data manifest](../../DATA_MANIFEST.json) binds the published
+Cohort 0 reconciliation, F04 decision-only scoring, R1 closeout, LC12,
+NEXT-LP-01, Q1, and the downstream custody audit to source revisions and
+original evidence hashes. The public artifacts are reports, verified
+derivatives or sealed synthetic rows. Private originals are identified by
+digest and study, with reproduction prerequisites documented in the
+associated reports.
+
+| Additional historical record | Evidence access and limits |
+| --- | --- |
+| Cohort 0 reconciliation and F04 | [Cohort 0 rows](../../docs/research/evidence/cohort0-reconciliation.json), [F04 rows](../../docs/research/evidence/f04-decision-summary.json), and [private-original procedure](../../docs/research/REPRODUCE_R0.md). Decision-only evidence supplies no protected dispatch. |
+| LC12 native lifecycle | [Public audit](../../docs/research/LC12_EVIDENCE_AUDIT_20261026.md) and [safe summary](../../docs/research/evidence/lc12-audit-summary.json). Original indexed captures are private. Observed nonvisibility is scoped to the qualified surfaces after delete and reopen. |
+| Offline NEXT-LP-01 | [Protocol and report](../../docs/research/next-lp-01/README.md), [48-row inventory](../../docs/research/next-lp-01/evidence/evaluation-v1/inventory.json) and [analysis](../../docs/research/next-lp-01/evidence/evaluation-v1/analysis.json). Synthetic projection evidence with no hosted requests or effects. |
+| Native Q1 and downstream review | [Safe native summary](../../docs/research/native-q1-live-20261028/SAFE_SUMMARY.json), [read-only replay](../../docs/research/q1-downstream-custody-20261028/DOWNSTREAM_REPLAY.json). Original indexed native captures are private. The retrospective audit found no downstream authority consumer for the earlier attribution. |
+
+The adoption of current Host custody in the final application follows these
+findings. Each historical population keeps its original status and
+denominators. See the [research narrative](../../research/RESEARCH.md).

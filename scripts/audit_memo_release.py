@@ -1,4 +1,5 @@
 """Validate the release evidence and submission package without the private Git refs."""
+import csv
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
@@ -78,8 +79,22 @@ def verify_paper():
     source = (ROOT / 'paper/paper.tex').read_text()
     bib = (ROOT / 'paper/references.bib').read_text()
     cites = {key.strip() for group in re.findall(r'\\cite\{([^}]+)\}', source) for key in group.split(',')}
-    require(cites == set(re.findall(r'@\w+\{([^,]+),', bib))
+    reference_dir = ROOT / 'research/literature'
+    canonical = (reference_dir / 'REFERENCES.bib').read_text()
+    entry_pattern = r'^@\w+\{([^,]+),'
+    entries = {re.match(entry_pattern, entry)[1]: entry for entry in canonical.strip().split('\n\n')
+               if re.match(entry_pattern, entry)}
+    with (reference_dir / 'PAPER_REGISTRY.csv').open(newline='') as file:
+        registry = list(csv.DictReader(file))
+    require(len(registry) == len(entries) == len({row['key'] for row in registry})
+            and entries.keys() == {row['key'] for row in registry}, 'literature registry identities')
+    for row in registry:
+        entry = entries[row['key']]
+        require(row['title'] in entry and row['official_url'] in entry
+                and all(row[field] in entry for field in ('year', 'doi', 'arxiv')), 'registry metadata differs')
+    require(cites == set(re.findall(entry_pattern, bib, re.M))
             == set(re.findall(r'\\bibitem\{([^}]+)\}', source)), 'unresolved bibliography identities')
+    require(all(entries[key] in bib for key in cites), 'manuscript bibliography differs from registry')
     require('\\documentclass[sigconf,nonacm]{acmart}' in source, 'paper ACM class')
     inspection = read(ROOT / 'paper/pdf-inspection.json')
     require((inspection['main_body_pages'], inspection['total_pages']) == (5, 6)
@@ -89,12 +104,20 @@ def verify_paper():
         slides = [name for name in deck.namelist() if re.fullmatch(r'ppt/slides/slide\d+\.xml', name)]
         require(len(slides) == 12 and deck.testzip() is None, 'historical slide package')
     return {'main_body_pages': inspection['main_body_pages'], 'total_pages': inspection['total_pages'],
-            'historical_slides': len(slides), 'bib_keys': len(cites)}
+            'historical_slides': len(slides), 'bib_keys': len(cites), 'registry_entries': len(registry)}
 
 
 def main():
     manifest = read(ROOT / 'DATA_MANIFEST.json')
     verify_files(manifest['sha256'])
+    studies = {study['study_id']: study for study in manifest['datasets']}
+    require(len(studies) == len(manifest['datasets']), 'duplicate study identity')
+    for binding in manifest['claim_bindings']:
+        study = studies[binding['study_id']]
+        path = binding['evidence_path']
+        require(path in study['paths'] and binding['source_revision'] == study['source_revision']
+                and binding['evidence_sha256'] == manifest['sha256'][path]
+                and binding['reproduction_command'], 'claim evidence binding differs')
     for study in manifest['datasets']:
         for path in study['paths']:
             require((ROOT / path).exists(), 'missing evidence path: ' + path)

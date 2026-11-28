@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Cite this artifact with the exact Git revision and relevant study identifier."
+title: "MEMO / MemLife-NLIP"
+type: software
+authors:
+  - name: "MemLife-NLIP Course Project"
+repository-code: "https://github.com/IanJ332/Memo"
+abstract: "A research artifact for Host-controlled memory admission and independent current-state authorization in a synthetic NLIP report-sharing application."
+keywords:
+  - agent memory
+  - provenance
+  - authorization
+  - NLIP

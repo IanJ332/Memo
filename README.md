@@ -12,7 +12,7 @@ admits operational records backed by a current binding. The model adapter
 proposes structured arguments. The independent dispatcher checks the live
 session and current recipient policy before committing a synthetic effect and
 its audit. See the [paper](paper/paper.pdf) and
-[architecture and threat model](docs/course/ARCHITECTURE.md).
+[architecture and threat model](research/ARCHITECTURE.md).
 
 ## Run locally
 
@@ -52,4 +52,11 @@ and reservations are sealed.
 ## License
 
 The NLIP and course subtrees retain their scoped MIT notices. See
-[licensing scope and third-party notices](third_party/README.md).
+[licensing scope](LICENSING.md) and [third-party notices](third_party/README.md).
+
+## Research and citation
+
+Read the [research questions and findings](research/RESEARCH.md) and
+[verified literature](research/literature/LITERATURE_REVIEW.md).
+Use [CITATION.cff](CITATION.cff) with the exact Git revision and study ID
+when citing the artifact.

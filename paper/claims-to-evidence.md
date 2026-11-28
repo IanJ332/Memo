@@ -21,3 +21,17 @@ The handoff PDF rebuilt byte-for-byte as
 The current edition fixes stale discussion describing the final comparison as
 unexecuted, distinguishes the two OFF conditions and records the paired
 transition. Both handoff originals remain preserved privately.
+
+## External citations and manuscript lineage
+
+The [verified registry](../research/literature/PAPER_REGISTRY.csv) records the
+title, authors, publication status, stable identity, source and artifact
+availability for each retained work. The manuscript's 16 keys resolve to
+the [canonical bibliography](../research/literature/REFERENCES.bib).
+Revocation, current-value accuracy, stored-versus-used memory, tool-selection
+risks, lineage-aware policy and complete mediation are cited as prior art.
+The [novelty comparison](../research/literature/NOVELTY_COMPARISON.md) bounds
+the contribution to the integrated NLIP setting and its evidence.
+The earlier paper at integration commit `ce2ed3c4` remains a distinct version.
+The scientific populations, numerical denominators, and frozen study bytes
+are unchanged by the academic citation and architecture edits.
