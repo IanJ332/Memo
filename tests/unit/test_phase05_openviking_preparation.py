@@ -44,7 +44,7 @@ def test_remote_script_has_isolation_and_resource_guards() -> None:
     assert "https://abetlen.github.io/llama-cpp-python/whl/cpu" in text
     assert '.local/phase05_openviking.env' in text
     assert 'test "$LIVE_CONFIG_MODE" = 600' in text
-    assert "/media/volume/sdb" not in text
+    assert "/__memo_public__/volume" not in text
     assert "sleep 30" not in text
 
 

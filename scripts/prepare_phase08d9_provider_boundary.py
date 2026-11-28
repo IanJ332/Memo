@@ -374,10 +374,10 @@ def preflight():
     import verify_phase08d9_provider_boundary as verifier
     verifier.static.guard()
     args = argparse.Namespace(source_cache=Path("/private/tmp/hindsight_audit"),
-        source_frontier=Path("/Users/ian/.codex/worktrees/b648/Memo/.local/phase08d8/source-frontier"),
+        source_frontier=Path("/__memo_public__/worktree/Memo/.local/phase08d8/source-frontier"),
         pinned_tree=Path("/private/tmp/phase08d5-pinned-tree.json"),
-        metadata_root=Path("/Users/ian/.codex/worktrees/2373/Memo/.local/phase08d7"),
-        derivative=Path("/Users/ian/.codex/worktrees/aba1/Memo/.local/phase08d9/provider-boundary/0.1.0"),
+        metadata_root=Path("/__memo_public__/worktree/Memo/.local/phase08d7"),
+        derivative=Path("/__memo_public__/worktree/Memo/.local/phase08d9/provider-boundary/0.1.0"),
         manifest=SOURCE)
     verifier.verify_tree(args)
     plan = build_plan(source)
@@ -530,7 +530,7 @@ def install():
     identity = {"id": str(uuid.uuid4()), "path": str(RUNTIME), "repository": str(ROOT),
                 "created_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 "plan_sha256": sha(canonical(plan)), "fresh_creation": True,
-                "distinct_from_d7_runtime": "/Users/ian/.codex/worktrees/2373/Memo/.local/phase08d7/runtime/.venv"}
+                "distinct_from_d7_runtime": "/__memo_public__/worktree/Memo/.local/phase08d7/runtime/.venv"}
     write_new(AREA / "environment-identity.json", canonical(identity))
     offline_run([sys.executable, "-I", "-B", "-m", "venv", "--without-pip", str(RUNTIME)], AREA / "venv-creation.json")
     installer_python = str(Path(installer["repository_venv"]) / "bin/python")

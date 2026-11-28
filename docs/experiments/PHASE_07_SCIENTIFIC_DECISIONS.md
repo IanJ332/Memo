@@ -229,9 +229,9 @@ Using exclusively already-captured evidence from the supplement execution (`2026
 | **Expected Content SHA-256** | `f0c061e0f9331bc4811d783d5c69ac4ce87720eee1e43da13fd729fa5818e2e6` | `f0c061e0f9331bc4811d783d5c69ac4ce87720eee1e43da13fd729fa5818e2e6` | `f0c061e0f9331bc4811d783d5c69ac4ce87720eee1e43da13fd729fa5818e2e6` |
 
 ### 4.2 Persistent Database Location Contract
-- **Host Target:** Remote Jetstream instance (`jisheng3`).
-- **Persistent Disk:** Mounted at `/dev/sdb` (dynamically resolved mount path, e.g., `/media/volume/jisheng3_volume`).
-- **Database Root:** `<MEMLIFE_DATA_ROOT>/providers/hindsight/pg0` (symlinked from `/home/exouser/.pg0`).
+- **Host Target:** Remote Jetstream instance (`memo-example-instance`).
+- **Persistent Disk:** Mounted at `/dev/sdb` (dynamically resolved mount path, e.g., `/__memo_public__/volume`).
+- **Database Root:** `<MEMLIFE_DATA_ROOT>/providers/hindsight/pg0` (symlinked from `/__memo_public__/remote-user/.pg0`).
 - **Database Connection String:** `pg0://memlife-phase04` (embedded PostgreSQL/pgvector instance).
 - **Execution State:** Currently `SHELVED`. Jetstream read-only access is required for future recovery.
 

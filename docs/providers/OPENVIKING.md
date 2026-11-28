@@ -285,7 +285,7 @@ and shelves only a VM it opened.
 
 The script requires `MEMLIFE_AUTHORIZE_PHASE05_LIVE=YES`. Future VLM values
 must be placed in the Git-ignored remote file
-`/home/exouser/Memo/.local/phase05_openviking.env` with mode `400` or `600`;
+`/__memo_public__/remote-user/Memo/.local/phase05_openviking.env` with mode `400` or `600`;
 the values are sourced only on the VM and are never passed through command-line
 arguments or result payloads. Phase 05A did not create that file or invoke the
 script. The provenance runner produces the canonical benchmark rows and trace
@@ -356,9 +356,9 @@ configuration, not the RQ3 decision model, and compatibility remains for the
 controlled live probe to determine.
 
 The managed controller now provisions
-`/home/exouser/Memo/.local/phase05_openviking.env` automatically after exact
+`/__memo_public__/remote-user/Memo/.local/phase05_openviking.env` automatically after exact
 Git synchronization and before the remote runner. It creates `.local`, writes
-all four fixed values with `umask 077`, enforces owner `exouser` and mode 600,
+all four fixed values with `umask 077`, enforces owner `memo-example-operator` and mode 600,
 and never copies the values into result artifacts. `.local/` remains covered
 by the repository runtime exclusion policy; no manual SSH setup is required.
 
@@ -375,11 +375,11 @@ BLOCKED are the only Phase 05 live outcome values.
 The single authorized Jetstream2 lifecycle on 2026-09-29 is **BLOCKED before
 installation and service startup**. Local and fetched remote branch heads were
 both `913391b46eadde62a0d8dc7cd426f5a993ec8555`, and the managed session synced
-the remote checkout to that exact commit. The live target was `jisheng3`
-(`5baeeae7-4c29-4903-89fe-2e9df0a8eced`). The controller dynamically resolved
-`/dev/sdb` to `/media/volume/jisheng3_volume`, used the persistent Phase 04
+the remote checkout to that exact commit. The live target was `memo-example-instance`
+(`00000000-0000-4000-8000-000000000001`). The controller dynamically resolved
+`/dev/sdb` to `/__memo_public__/volume`, used the persistent Phase 04
 harness, and automatically provisioned the protected runtime file as
-`exouser`, mode 600.
+`memo-example-operator`, mode 600.
 
 The required pip dry-run for `openviking[local-embed]==0.4.22` stopped on the
 frozen guard:
@@ -440,8 +440,8 @@ The one authorized retry on 2026-09-29 tested commit
 `8104aa682650393a9d36c881c7224721ff7bc252` through the normal managed
 controller. Local and fetched origin heads matched, the remote checkout was
 fast-forwarded to the same commit, `/dev/sdb` resolved live to
-`/media/volume/jisheng3_volume`, and the protected runtime configuration was
-provisioned automatically as `exouser` with mode 600.
+`/__memo_public__/volume`, and the protected runtime configuration was
+provisioned automatically as `memo-example-operator` with mode 600.
 
 The canonicalized dependency plan passed and execution advanced through
 provider installation, `pip check`, exact OpenViking 0.4.22 metadata,
@@ -467,7 +467,7 @@ no provider-semantic or security claim.
 
 Cleanup passed: the run-owned service stopped, the owned floating IP was
 disassociated and deleted, retained provider assets remained on the persistent
-volume, and a post-run read-only controller check reconfirmed `jisheng3` as
+volume, and a post-run read-only controller check reconfirmed `memo-example-instance` as
 `SHELVED` with no address. Structured evidence is recorded in
 `manifests/phase-05e-openviking-live-retry.json`; Phase 05C remains the earlier
 pre-install blocker and Phase 05D remains the local repair.
@@ -528,9 +528,9 @@ Provider configuration and all lifecycle mappings remain unchanged.
 ## Phase 05G — Live Semantic Qualification
 
 The one authorized managed lifecycle on 2026-09-29 tested exact commit
-`aa976a7d9b2ef37d8e8ba49b4c5091c1ec83e75e`. It began with `jisheng3`
+`aa976a7d9b2ef37d8e8ba49b4c5091c1ec83e75e`. It began with `memo-example-instance`
 `SHELVED`, created one owned temporary floating IP, synchronized the remote
-checkout, resolved `/dev/sdb` to `/media/volume/jisheng3_volume`, ran the
+checkout, resolved `/dev/sdb` to `/__memo_public__/volume`, ran the
 frozen provider path, deleted the owned IP, and returned the VM to `SHELVED`.
 No repair or second lifecycle was attempted.
 

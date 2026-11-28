@@ -34,4 +34,6 @@ runner with unconfigured values and removes operational paths from the
 proposal README. The frozen proposal, final harness, archived evidence
 derivative, active application and accepted Lean files retain their identities.
 The publication review covers the exported tree and newly reachable objects.
-Existing public findings and incomplete root licensing are release holds.
+The [academic review](PUBLICATION.md) and [derivative map](../../data/historical/PUBLICATION_DERIVATIVES.json)
+record dispositions for inherited deployment identifiers. Existing public
+ancestry is preserved. The exact inherited licensing scope remains open.

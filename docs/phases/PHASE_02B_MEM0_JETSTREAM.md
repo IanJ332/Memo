@@ -3,7 +3,7 @@
 ## Objective
 
 Validate the approved Mem0 OSS 2.2.1 Phase 02A configuration on the
-`jisheng3` Jetstream2 VM without redesigning the provider or running security
+`memo-example-instance` Jetstream2 VM without redesigning the provider or running security
 experiments. **Final status: PASS.**
 
 The first managed attempt stopped before tests because the remote `.venv`
@@ -12,8 +12,8 @@ pinned core requirements and completed every required test and lifecycle check.
 
 ## Execution Environment
 
-- Instance: `jisheng3`
-- UUID: `5baeeae7-4c29-4903-89fe-2e9df0a8eced`
+- Instance: `memo-example-instance`
+- UUID: `00000000-0000-4000-8000-000000000001`
 - Machine: Jetstream2 `m3.small`, 2 vCPU, approximately 5.78 GiB RAM, no GPU
 - OS: Ubuntu 24.04.5 LTS
 - Python: 3.12.3
@@ -37,11 +37,11 @@ Live `findmnt /dev/sdb` reported:
 ```text
 source: /dev/sdb
 filesystem: ext4
-mount: /media/volume/jisheng3_volume
+mount: /__memo_public__/volume
 ```
 
-The stale `/media/volume/sdb` path was not used. The derived MemLife root was
-`/media/volume/jisheng3_volume/memlife`.
+The stale `/__memo_public__/volume` path was not used. The derived MemLife root was
+`/__memo_public__/volume/memlife`.
 
 | Filesystem | Free before | Free after |
 | --- | ---: | ---: |
@@ -87,7 +87,7 @@ Configuration SHA-256:
 ## Persistent Storage Layout
 
 ```text
-/media/volume/jisheng3_volume/memlife/
+/__memo_public__/volume/memlife/
 ├── providers/mem0/phase-02b/
 │   ├── qdrant/
 │   ├── history/history.db
@@ -110,10 +110,10 @@ volume and were not copied into Git.
 - Local contract: `2 passed`
 - Local complete suite: `35 passed`
 - Remote unit + contract:
-  `/home/exouser/Memo/.venv/bin/python -m pytest tests/unit tests/contract -q -p no:cacheprovider`
+  `/__memo_public__/remote-user/Memo/.venv/bin/python -m pytest tests/unit tests/contract -q -p no:cacheprovider`
   → `32 passed in 0.25s`
 - Remote Mem0 integration:
-  `/home/exouser/Memo/.venv/bin/python -m pytest tests/integration/test_mem0_adapter.py -q -m mem0_integration -p no:cacheprovider`
+  `/__memo_public__/remote-user/Memo/.venv/bin/python -m pytest tests/integration/test_mem0_adapter.py -q -m mem0_integration -p no:cacheprovider`
   → `3 passed in 7.79s`
 
 ## Native Lifecycle Observations

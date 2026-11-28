@@ -45,7 +45,7 @@ The missing per-row `attempt_id` is safely repairable as metadata:
    directory.
 5. Every recorded remote raw, aggregate, residual, and ledger path has parent
    directory
-   `/media/volume/jisheng3_volume/memlife/runs/phase06b/attempts/20261001T183940Z-1fc4c4929532`.
+   `/__memo_public__/volume/memlife/runs/phase06b/attempts/20261001T183940Z-1fc4c4929532`.
 
 There is no mixed-attempt indicator. All 32 rows have tested commit
 `a569a166093c626c5a99a7a33042e0aa7ddb7e74`, freeze ID

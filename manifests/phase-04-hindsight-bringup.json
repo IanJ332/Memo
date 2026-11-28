@@ -25,7 +25,7 @@
   "python": "3.12.3",
   "deployment_mode": "bare-metal self-hosted API service (live-qualified in attempt 4)",
   "retry_architecture_reviewed": true,
-  "legacy_harness_environment_class": "/home/exouser/Memo/.venv",
+  "legacy_harness_environment_class": "/__memo_public__/remote-user/Memo/.venv",
   "legacy_harness_status": "contaminated_do_not_use",
   "harness_environment_class": "persistent-volume/venvs/memlife-harness-phase04",
   "clean_harness_path_class": "<live /dev/sdb mount>/memlife/venvs/memlife-harness-phase04",
@@ -122,7 +122,7 @@
   "persistent_path_class": "/dev/sdb live mount/memlife/providers/hindsight/pg0",
   "live_volume": {
     "device": "/dev/sdb",
-    "mount": "/media/volume/jisheng3_volume",
+    "mount": "/__memo_public__/volume",
     "filesystem": "ext4"
   },
   "internal_llm": {

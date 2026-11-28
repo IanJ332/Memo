@@ -35,9 +35,9 @@
   },
   "live_config": {
     "automatic_provisioning": true,
-    "path": "/home/exouser/Memo/.local/phase05_openviking.env",
+    "path": "/__memo_public__/remote-user/Memo/.local/phase05_openviking.env",
     "mode": "600",
-    "owner": "exouser",
+    "owner": "memo-example-operator",
     "git_ignored": true,
     "manual_setup_required": false
   },

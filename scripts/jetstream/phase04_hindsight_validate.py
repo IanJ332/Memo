@@ -29,7 +29,7 @@ from phase04_runtime import HindsightServiceController
 from phase04_runtime import restart_hindsight_service, start_hindsight_service
 from phase04_runtime import stop_hindsight_service, wait_hindsight_ready
 
-REPO = Path(os.environ.get("PHASE04_REPO", "/home/exouser/Memo"))
+REPO = Path(os.environ.get("PHASE04_REPO", "/__memo_public__/remote-user/Memo"))
 HARNESS_PYTHON = Path(os.environ["PHASE04_HARNESS_PYTHON"])
 HINDSIGHT_VENV = Path(
     os.environ.get(

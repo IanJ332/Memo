@@ -574,7 +574,12 @@
     "research/literature/PAPER_REGISTRY.csv": "5dc46ef06fb954c0b0ee08f2e054c01a5d1f2dbfb06d1ba65b6904633a79113c",
     "artifacts/phase06b/derived/20261001T183940Z-1fc4c4929532/freeze-v1-raw-runs.provenance-repaired.jsonl": "84f0ac4e0b96730a0b59999573fce2c3e00b5e568bc831b6171e29544fbe2b7c",
     "artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-raw-runs.jsonl": "435fd4a78b7748f3f3972fe64be811bbbf07dac30931a6034b171c2ff1d46ea4",
-    "artifacts/phase06b/supplements/derived/20261002T000350Z-c272b34d2cc3/combined-derived-runs.jsonl": "e07fff3d91b2211d72549d2985f61c304378eeb465c7bc8f1967387197b3513e"
+    "artifacts/phase06b/supplements/derived/20261002T000350Z-c272b34d2cc3/combined-derived-runs.jsonl": "e07fff3d91b2211d72549d2985f61c304378eeb465c7bc8f1967387197b3513e",
+    "data/historical/PUBLICATION_DERIVATIVES.json": "c41be8c711012e17827589aa8cc4250d5047d80e2869de202c7a848a8d299953",
+    "data/historical/publication-derivatives/artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-diagnostics.jsonl": "9edbfedb06d0c916a89c13cef54963cd2b89152c13659f7f88b099fb34fa218b",
+    "data/historical/publication-derivatives/artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-preflight.json": "b17ab73510b37229a7e847d5d4c8043dc3ec886da1d72d5c82ad626460c672ba",
+    "data/historical/publication-derivatives/artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-result.json": "aa57e8dd391835043d0f55ffc64a92bcc9706faf63d1f3769d527d4f26d0af7c",
+    "data/historical/publication-derivatives/artifacts/phase07/prep/scientific-decisions.json": "215313898121882b7065122fdc302a6922fbc88b752c274d40c41da8644b6f5e"
   },
   "claim_bindings": [
     {
@@ -626,5 +631,11 @@
       "source_revision": "a5eb575373c2ae8cce3ff899f0048cbfd7d09129",
       "evidence_sha256": "2ae3e91e2f07ba99650007cfd4d04652ed189748ef23b2a4159bdb5fc0a0d1dd"
     }
-  ]
+  ],
+  "public_projection": {
+    "classification": "PUBLIC_DERIVATIVE_ONLY",
+    "manifest_path": "data/historical/PUBLICATION_DERIVATIVES.json",
+    "originals": "Existing published parent or private integration history; access-controlled scientific originals are identified by study.",
+    "scope": "Publication-only generalization of historical host identifiers and paths."
+  }
 }

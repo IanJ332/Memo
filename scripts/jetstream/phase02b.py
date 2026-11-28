@@ -9,7 +9,7 @@ import subprocess
 from typing import Any, Callable, Mapping, Sequence
 
 
-REMOTE_REPO = "/home/exouser/Memo"
+REMOTE_REPO = "/__memo_public__/remote-user/Memo"
 BRANCH = "phase-02b-mem0-jetstream"
 RESULT_PREFIX = "PHASE02B_RESULT_B64="
 

@@ -106,7 +106,7 @@
     "model_cache": "<MEMLIFE_DATA_ROOT>/model_cache/openviking",
     "runs": "<MEMLIFE_DATA_ROOT>/runs/phase-05-openviking",
     "authorization_gate": "MEMLIFE_AUTHORIZE_PHASE05_LIVE=YES",
-    "credential_source": "/home/exouser/Memo/.local/phase05_openviking.env (Git-ignored, mode 400 or 600, future live run only)",
+    "credential_source": "/__memo_public__/remote-user/Memo/.local/phase05_openviking.env (Git-ignored, mode 400 or 600, future live run only)",
     "executed_in_phase_05a": false
   },
   "benchmark_version": "0.1",

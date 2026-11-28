@@ -77,7 +77,7 @@ the single shared environment as inconsistent.
 
 Phase 04B separates three environment identities:
 
-- Legacy contaminated environment: `/home/exouser/Memo/.venv`, retained as
+- Legacy contaminated environment: `/__memo_public__/remote-user/Memo/.venv`, retained as
   forensic evidence and explicitly excluded from execution.
 - Clean harness environment:
   `<live /dev/sdb mount>/memlife/venvs/memlife-harness-phase04`, containing
@@ -161,7 +161,7 @@ The managed run began from a clean local branch whose local and fetched remote
 heads both equaled `8187ccdd718a1b40be1079cfd1660e9f8ea5689d`. The focused
 local isolation preflight passed 21 tests. Jetstream began `SHELVED`, the
 controller created and owned a temporary floating IP, reached the exact VM by
-SSH, resolved `/dev/sdb` to `/media/volume/jisheng3_volume`, and synchronized
+SSH, resolved `/dev/sdb` to `/__memo_public__/volume`, and synchronized
 the remote branch before executing the frozen script.
 
 Execution advanced beyond every environment and predecessor gate that had
@@ -225,7 +225,7 @@ confirmed structured-output parsing. No alternate course model was tried.
 ## Storage Architecture
 
 Live `findmnt` resolved `/dev/sdb` as ext4 mounted at
-`/media/volume/jisheng3_volume`. The run created these path classes beneath its
+`/__memo_public__/volume`. The run created these path classes beneath its
 `memlife` root:
 
 - `providers/hindsight/`
@@ -234,7 +234,7 @@ Live `findmnt` resolved `/dev/sdb` as ext4 mounted at
 - `artifacts/`
 
 The backend is embedded pg0/PostgreSQL with pgvector and the named URL
-`pg0://memlife-phase04`. `/home/exouser/.pg0` was managed as a link to the
+`pg0://memlife-phase04`. `/__memo_public__/remote-user/.pg0` was managed as a link to the
 persistent provider root. Attempt 3 validated the isolated provider environment
 and retained it on the volume. Phase 04D started the provider, preserved recalled
 records across service restart, and live-verified derived and async state.
@@ -383,14 +383,14 @@ so `bash -n` was unavailable; the all-required-key static contract test passed.
 Jetstream was not contacted.
 
 The controller recorded exact VM UUID
-`5baeeae7-4c29-4903-89fe-2e9df0a8eced`, deleted the temporary floating IP it
+`00000000-0000-4000-8000-000000000001`, deleted the temporary floating IP it
 created, and returned the initially shelved VM to `SHELVED`.
 
 Attempt 2 synchronized commit
 `2f85ba07a3172103c6008f566c3c017fd5cce884`, verified `/dev/sdb` mounted at
-`/media/volume/jisheng3_volume`, reached SSH with public-key authentication,
+`/__memo_public__/volume`, reached SSH with public-key authentication,
 then failed the harness `pip check`. It deleted and disassociated its owned
-temporary floating IP and independently reverified `jisheng3` as `SHELVED`
+temporary floating IP and independently reverified `memo-example-instance` as `SHELVED`
 with no address.
 
 Attempt 3 synchronized and executed commit
@@ -399,7 +399,7 @@ Mem0-regression, provider-environment, and post-provider harness gates passed.
 The result validator then raised
 `KeyError: PHASE04_HARNESS_VENV_CREATED_BY_THIS_RUN` before starting the
 Hindsight service. The controller deleted and disassociated its owned temporary
-floating IP and returned `jisheng3` to `SHELVED`; the final read-only status
+floating IP and returned `memo-example-instance` to `SHELVED`; the final read-only status
 check reported no address.
 
 Phase 04D synchronized and executed commit
@@ -416,7 +416,7 @@ waiting on the finished SSH command (`CONTROLLER_POST_RESULT_HANG`). Cleanup
 recovery copied and validated the result before sending Ctrl+C to the original
 controller. Because its cleanup did not execute, the recovery path
 disassociated and deleted only the temporary floating IP created by this run,
-shelved the already-active `jisheng3`, and verified `SHELVED` with no associated
+shelved the already-active `memo-example-instance`, and verified `SHELVED` with no associated
 floating IP. No second experiment run, Hindsight start, benchmark, or model call
 occurred.
 

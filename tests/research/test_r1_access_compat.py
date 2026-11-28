@@ -23,7 +23,7 @@ class AccessTests(unittest.TestCase):
         self.cloud = SimpleNamespace(project='project', grant={
             'expected_keystone_project_id': 'project', 'expected_keystone_user_id': 'owner'})
         self.cloud.request = Mock(side_effect=self.request)
-        self.server = dict(id=access.INSTANCE, name='jisheng3', tenant_id='project',
+        self.server = dict(id=access.INSTANCE, name='memo-example-instance', tenant_id='project',
                            user_id='owner', status='ACTIVE', flavor=self.flavor)
 
     def request(self, service, method, path):

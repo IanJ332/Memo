@@ -4,7 +4,7 @@
 
 CONVERSATION: Phase 08D-5 governed internal sends. MODEL: GPT-6 Codex runtime;
 no independent model-variant receipt. EXECUTION TARGET: assigned local macOS
-worktree `/Users/ian/.codex/worktrees/d946/Memo`. JETSTREAM ACTION: none;
+worktree `/__memo_public__/worktree/Memo`. JETSTREAM ACTION: none;
 remains SHELVED without querying live infrastructure.
 
 Base verified: `de011d8bde32ffda76512c87dee550f0baf688d5`, clean detached

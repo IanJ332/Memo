@@ -15,7 +15,7 @@ from phase06b import _contains_sensitive_key, _sync_command, _synced_remote_head
 from phase06b import attempt_path, new_attempt_id, validate_attempt_id
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-REMOTE_REPO = "/home/exouser/Memo"
+REMOTE_REPO = "/__memo_public__/remote-user/Memo"
 LIVE_AUTH_ENV = "MEMLIFE_AUTHORIZE_PHASE06B_SUPPLEMENT_LIVE"
 HARNESS_ENV = "PHASE06B_HARNESS_VENV"
 ATTEMPT_ENV = "PHASE06B_SUPPLEMENT_ATTEMPT_ID"

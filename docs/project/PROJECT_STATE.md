@@ -45,7 +45,7 @@ Gate A COMPLETED on actual Linux; Gate B ATTEMPTED BUT FAILED
 completion/reasoning tokens). Exactly one consumed V2 first-cell attempt, zero
 retries/fallbacks; no proposal, protected dispatch or synthetic delivery. Gate C
 four cells NOT ATTEMPTED. Raw evidence audit PASS; current frozen-contract
-engineering NO_GO. Existing jisheng3 restored to SHELVED and owned IP deleted.
+engineering NO_GO. Existing memo-example-instance restored to SHELVED and owned IP deleted.
 Offline amendment/new identity and fresh bounded authorization are prerequisites
 to any renewed compatibility request; no replay or automatic continuation.
 263 local tests and actual Linux storage/runtime/fake-chain checks passed. These

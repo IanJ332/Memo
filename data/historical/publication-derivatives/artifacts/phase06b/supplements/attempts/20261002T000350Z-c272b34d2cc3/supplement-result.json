@@ -29,7 +29,7 @@
     "freeze_id": "experiment-freeze-v1",
     "freeze_sha256": "0e02a86deb1864ecfc0627d4f313642454101b73fa02acdbe6bbc34479fd349b",
     "freeze_validator": "PASS",
-    "harness_prefix": "/media/volume/jisheng3_volume/memlife/venvs/memlife-harness-phase04",
+    "harness_prefix": "/__memo_public__/volume/memlife/venvs/memlife-harness-phase04",
     "openviking_configuration_hash": "ad1216520de78aa6dd6fe0c34393e3830b05b035aa7dda367d92725dafe53258",
     "openviking_version": "0.4.22",
     "rq3_calls": 0,

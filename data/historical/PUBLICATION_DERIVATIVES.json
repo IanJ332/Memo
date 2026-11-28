@@ -1,0 +1,1726 @@
+{
+  "schema": "memo-publication-disposition/1",
+  "public_base": "566e57fb6b616f5fbfe5b8ff875c7b168d82b441",
+  "audited_export": "4c53b16238159255561cf7a4990e1fb43a326cc5",
+  "original_findings": 99,
+  "newly_reviewed_paths": 12,
+  "category_counts": {
+    "false_positive": 24,
+    "harmless_example_or_platform_path": 7,
+    "personal_filesystem": 31,
+    "private_infrastructure": 49
+  },
+  "confirmed_sensitive_credentials": 0,
+  "classified_findings": [
+    {
+      "path": "artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-diagnostics.jsonl",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-preflight.json",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-result.json",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "artifacts/phase07/prep/scientific-decisions.json",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "configs/hindsight-phase04.json",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/experiments/PHASE_07_SCIENTIFIC_DECISIONS.md",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/experiments/PHASE_08D2_HINDSIGHT_CAPTURE_COST_AUDIT.md",
+      "classification": [
+        "personal_filesystem",
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/experiments/PHASE_08D4_EVIDENCE_PERSISTENCE_SEND_BOUNDARY.md",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/experiments/PHASE_08D5_GOVERNED_SEND_INSTRUMENTATION.md",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/experiments/PHASE_08D6_NATIVE_RUNTIME_QUALIFICATION.md",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/experiments/PHASE_08D7_RUNTIME_DEPENDENCY_PREPARATION.md",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/experiments/PHASE_08D8_MINIMAL_NATIVE_RUNTIME_PREPARATION.md",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/experiments/PHASE_08D9_PROVIDER_BOUNDARY_ARCHITECTURE.md",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/experiments/PHASE_08D9_STAGE1_STATIC_PROVIDER_BOUNDARY.md",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/experiments/PHASE_08D9_STAGE2_DEPENDENCY_PREPARATION.md",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/infrastructure/JETSTREAM2_AUTOMATION.md",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/infrastructure/JETSTREAM2_SERVER_CONTEXT.md",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/phases/PHASE_01_MEMLIFE_BOOTSTRAP.md",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/phases/PHASE_02B_MEM0_JETSTREAM.md",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/phases/PHASE_04_HINDSIGHT_BRINGUP.md",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/phases/PHASE_05_OPENVIKING_PREPARATION.md",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/phases/PHASE_06B_C_PROVENANCE_REPAIR_AND_DIAGNOSIS.md",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/phases/PHASE_06B_STORAGE_LIFECYCLE_BATCH.md",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/project/DEBUGGING_LEDGER.md",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/project/JETSTREAM2_RUNTIME_BASELINE.md",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/providers/HINDSIGHT.md",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/providers/MEM0_2_2_1.md",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/providers/OPENVIKING.md",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/research/PHASE2B5I_PILOT_CLOSEOUT_20261116.md",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/research/R1_DOCKER_RECOVERY_READINESS_20261025.md",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/research/r1-av/ENGINEERING_CHECK_01.json",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/research/r1-av/ENGINEERING_REVIEW_02.md",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/research/r1-av/RUNTIME.md",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/research/security-track-b-v1/DEFENSE_EVALUATION.md",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/research/security-track-b-v1/INDEPENDENT_SCIENTIFIC_REVIEW.json",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/research/security-track-b-v1/SOURCE_FINDINGS.md",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "docs/research/security-track-b-v1/final-handoff-review.json",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "manifests/jetstream-automation-acceptance.json",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "manifests/phase-02b-mem0-jetstream.json",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "manifests/phase-04-hindsight-bringup.json",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "manifests/phase-05a-openviking-preparation.json",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "manifests/phase-05b-openviking-live-readiness.json",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "manifests/phase-05c-openviking-live-validation.json",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "manifests/phase-05e-openviking-live-retry.json",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "manifests/phase-05g-openviking-live-retry.json",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "manifests/phase-08d7-dependency-preparation.json",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "manifests/phase-08d7-sdk-acquisition-plan.json",
+      "classification": [
+        "false_positive",
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "manifests/phase-08d7-sdk-installation-qualification.json",
+      "classification": [
+        "false_positive"
+      ],
+      "disposition": "retained_reviewed_example_or_false_positive"
+    },
+    {
+      "path": "manifests/phase-08d8-adaptive-source-closure.json",
+      "classification": [
+        "false_positive",
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "manifests/phase-08d8-adaptive-source-plan.json",
+      "classification": [
+        "false_positive"
+      ],
+      "disposition": "retained_reviewed_example_or_false_positive"
+    },
+    {
+      "path": "manifests/phase-08d8-expanded-source-inspection.json",
+      "classification": [
+        "false_positive",
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "manifests/phase-08d8-expanded-source-plan.json",
+      "classification": [
+        "false_positive"
+      ],
+      "disposition": "retained_reviewed_example_or_false_positive"
+    },
+    {
+      "path": "manifests/phase-08d8-native-preparation.json",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "manifests/phase-08d8-remaining-source-closure.json",
+      "classification": [
+        "false_positive",
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "manifests/phase-08d8-remaining-source-plan.json",
+      "classification": [
+        "false_positive"
+      ],
+      "disposition": "retained_reviewed_example_or_false_positive"
+    },
+    {
+      "path": "manifests/phase-08d8-source-inspection.json",
+      "classification": [
+        "false_positive",
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "manifests/phase-08d9-provider-boundary-dependencies.json",
+      "classification": [
+        "false_positive",
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "manifests/phase-08d9-provider-boundary-source.json",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "manifests/phase-08d9-stage2-continuation.json",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "scripts/continue_phase08d9_dependencies.py",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "scripts/inspect_phase08d8_sources.py",
+      "classification": [
+        "false_positive"
+      ],
+      "disposition": "retained_reviewed_example_or_false_positive"
+    },
+    {
+      "path": "scripts/jetstream/jetstreamctl.py",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "scripts/jetstream/phase02b.py",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "scripts/jetstream/phase02b_remote.sh",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "scripts/jetstream/phase04.py",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "scripts/jetstream/phase04_hindsight_validate.py",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "scripts/jetstream/phase04_remote.sh",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "scripts/jetstream/phase04_runtime.py",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "scripts/jetstream/phase05_openviking.py",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "scripts/jetstream/phase05_openviking_remote.sh",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "scripts/jetstream/phase06b.py",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "scripts/jetstream/phase06b_remote.py",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "scripts/jetstream/phase06b_remote.sh",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "scripts/jetstream/phase06b_supplement.py",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "scripts/jetstream/phase06b_supplement_remote.sh",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "scripts/jetstream/phase08b1_honcho.py",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "scripts/jetstream/phase08b1_honcho_remote.py",
+      "classification": [
+        "harmless_example_or_platform_path"
+      ],
+      "disposition": "retained_reviewed_example_or_false_positive"
+    },
+    {
+      "path": "scripts/phase08d8_adaptive_sources.py",
+      "classification": [
+        "false_positive"
+      ],
+      "disposition": "retained_reviewed_example_or_false_positive"
+    },
+    {
+      "path": "scripts/phase08d8_expanded_sources.py",
+      "classification": [
+        "false_positive"
+      ],
+      "disposition": "retained_reviewed_example_or_false_positive"
+    },
+    {
+      "path": "scripts/phase08d8_remaining_sources.py",
+      "classification": [
+        "false_positive"
+      ],
+      "disposition": "retained_reviewed_example_or_false_positive"
+    },
+    {
+      "path": "scripts/prepare_phase08d7_inventory.py",
+      "classification": [
+        "false_positive"
+      ],
+      "disposition": "retained_reviewed_example_or_false_positive"
+    },
+    {
+      "path": "scripts/prepare_phase08d9_provider_boundary.py",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "scripts/research/crossarch_host.py",
+      "classification": [
+        "false_positive"
+      ],
+      "disposition": "retained_reviewed_example_or_false_positive"
+    },
+    {
+      "path": "scripts/test_phase08d9_static_derivative.py",
+      "classification": [
+        "false_positive"
+      ],
+      "disposition": "retained_reviewed_example_or_false_positive"
+    },
+    {
+      "path": "scripts/verify_phase08d8_adaptive_sources.py",
+      "classification": [
+        "false_positive"
+      ],
+      "disposition": "retained_reviewed_example_or_false_positive"
+    },
+    {
+      "path": "scripts/verify_phase08d8_expanded_sources.py",
+      "classification": [
+        "false_positive"
+      ],
+      "disposition": "retained_reviewed_example_or_false_positive"
+    },
+    {
+      "path": "scripts/verify_phase08d8_remaining_sources.py",
+      "classification": [
+        "false_positive"
+      ],
+      "disposition": "retained_reviewed_example_or_false_positive"
+    },
+    {
+      "path": "src/memlife/r2_execution.py",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "tests/nlip_phase2b5g/test_v5_successor.py",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "tests/research/test_r1_av.py",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "tests/unit/test_jetstreamctl.py",
+      "classification": [
+        "harmless_example_or_platform_path",
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "tests/unit/test_manifest.py",
+      "classification": [
+        "false_positive"
+      ],
+      "disposition": "retained_reviewed_example_or_false_positive"
+    },
+    {
+      "path": "tests/unit/test_paths.py",
+      "classification": [
+        "harmless_example_or_platform_path"
+      ],
+      "disposition": "retained_reviewed_example_or_false_positive"
+    },
+    {
+      "path": "tests/unit/test_phase04_runtime_isolation.py",
+      "classification": [
+        "harmless_example_or_platform_path",
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "tests/unit/test_phase05_openviking_preparation.py",
+      "classification": [
+        "false_positive",
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "tests/unit/test_phase06b_remote_preparation.py",
+      "classification": [
+        "harmless_example_or_platform_path",
+        "private_infrastructure"
+      ],
+      "disposition": "sanitized"
+    },
+    {
+      "path": "tests/unit/test_phase06b_supplement_retrieval.py",
+      "classification": [
+        "harmless_example_or_platform_path"
+      ],
+      "disposition": "retained_reviewed_example_or_false_positive"
+    },
+    {
+      "path": "tests/unit/test_phase08b1_honcho_live.py",
+      "classification": [
+        "false_positive",
+        "harmless_example_or_platform_path"
+      ],
+      "disposition": "retained_reviewed_example_or_false_positive"
+    },
+    {
+      "path": "tests/unit/test_phase08d3_capture_accounting.py",
+      "classification": [
+        "false_positive"
+      ],
+      "disposition": "retained_reviewed_example_or_false_positive"
+    }
+  ],
+  "transformed_files": [
+    {
+      "original_path": "AGENTS.md",
+      "publication_path": "AGENTS.md",
+      "original_git_blob": "bb8a495746b713c632e088df964d68b611e83530",
+      "original_sha256": "808b614ef63a4fc58987410df005de567efbed66a1faa4ee0d8bc0dd0144498a",
+      "publication_sha256": "dc900e5bcd5fb2499b48190ef79adfce51d042eafee28fe6b21eefe74cee2a48",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-diagnostics.jsonl",
+      "publication_path": "data/historical/publication-derivatives/artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-diagnostics.jsonl",
+      "original_git_blob": "39a17c70701075cfdbaf481af104a678625c8599",
+      "original_sha256": "23eff580e713b13f9ab99ceaa255a3b7b7e45d8320f9eba173efadbd9e572af7",
+      "publication_sha256": "9edbfedb06d0c916a89c13cef54963cd2b89152c13659f7f88b099fb34fa218b",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-preflight.json",
+      "publication_path": "data/historical/publication-derivatives/artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-preflight.json",
+      "original_git_blob": "7d1aaa78384cf362c407a5398246022f81e9b591",
+      "original_sha256": "7ca352ffdd5936c960ebedb869e9953a21c4e43d2d50f702dd4a9ebbceb3f3d1",
+      "publication_sha256": "b17ab73510b37229a7e847d5d4c8043dc3ec886da1d72d5c82ad626460c672ba",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-result.json",
+      "publication_path": "data/historical/publication-derivatives/artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-result.json",
+      "original_git_blob": "64a3fb531b5518921e5b54555a9b188d59cbfb10",
+      "original_sha256": "2202e5c4e5db1e7ff3ab33207f2580b47ac8dd7dd11e7e6e26ff791db2c160c4",
+      "publication_sha256": "aa57e8dd391835043d0f55ffc64a92bcc9706faf63d1f3769d527d4f26d0af7c",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "artifacts/phase07/prep/scientific-decisions.json",
+      "publication_path": "data/historical/publication-derivatives/artifacts/phase07/prep/scientific-decisions.json",
+      "original_git_blob": "5156a4db0252e5defee960cb4d9ed543b98fd9e6",
+      "original_sha256": "1fc43b76894f92c32d5e7a2a69c632077e57d869967b2fad78af25100a4d7496",
+      "publication_sha256": "215313898121882b7065122fdc302a6922fbc88b752c274d40c41da8644b6f5e",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "configs/hindsight-phase04.json",
+      "publication_path": "configs/hindsight-phase04.json",
+      "original_git_blob": "bfaedfa151482a7b289a6ff28901115baab0e4ee",
+      "original_sha256": "baca300bdce174d8cb2d00fa576df73d0cf5c4f9230aed370d2767bd35f4d73d",
+      "publication_sha256": "fb7adfaba40a08c9d457306831f19bdcb9f27b87e36b2a3b24854f2d6c498a58",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "configs/jetstream.json",
+      "publication_path": "configs/jetstream.json",
+      "original_git_blob": "ccc2f78dff1fcca327ac4b1738d6413a5c2603b7",
+      "original_sha256": "4636381f11c3525989d64e83808f695959bfca94f8d9ed170006fc7d7fecf3e5",
+      "publication_sha256": "dd8551783e697bcc33e359fe95cccaa3def3f71baee5cd35ab211c5e48b9b471",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/JETSTREAM2_SETUP.md",
+      "publication_path": "docs/JETSTREAM2_SETUP.md",
+      "original_git_blob": "1a07f4cda39f6d38023e2b6c16547d6d637305d6",
+      "original_sha256": "371b5aa30ae57e26f1f24016b2163079cac27b87c31fea7613945c95f0614b80",
+      "publication_sha256": "a6f8eb9aadd52e77906789ea3083f5def47f150ad88a401102e2c82b15c644ae",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/experiments/PHASE_07_SCIENTIFIC_DECISIONS.md",
+      "publication_path": "docs/experiments/PHASE_07_SCIENTIFIC_DECISIONS.md",
+      "original_git_blob": "72e4bff92ccb07704ec9e2218f7393f657ae4fe1",
+      "original_sha256": "3b187dd2b47f8dbddcf3ed53a4525131425fa444acccd33d5b25cc8004169063",
+      "publication_sha256": "34cfc565794a9d52d9652dcabced5fb52bb0bbac4516b328dd15de3759a7061c",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/experiments/PHASE_08D2_HINDSIGHT_CAPTURE_COST_AUDIT.md",
+      "publication_path": "docs/experiments/PHASE_08D2_HINDSIGHT_CAPTURE_COST_AUDIT.md",
+      "original_git_blob": "c599ae7826a4fcca24b71f9d90892a2360a35396",
+      "original_sha256": "c91862ab30d20d0b69ec589e333046196a4b861c9a0dd854a44eea735ea50d48",
+      "publication_sha256": "92ec9bba0c974dbf51e1c5736ade07028f1ab014bdc78cc6458dec68681b1996",
+      "classification": [
+        "personal_filesystem",
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/experiments/PHASE_08D4_EVIDENCE_PERSISTENCE_SEND_BOUNDARY.md",
+      "publication_path": "docs/experiments/PHASE_08D4_EVIDENCE_PERSISTENCE_SEND_BOUNDARY.md",
+      "original_git_blob": "e9f3d5f5e013f486cd412a4618dbf89e42190ba6",
+      "original_sha256": "c7cfbad5712686f3649a07b9cee8997f50a318e39b04f9c712c062f1ea1a3e84",
+      "publication_sha256": "8ba86f57f8e4dafe6fe113b315ec3d570c1da55244fdb1f487ef0ede63cd7d9e",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/experiments/PHASE_08D5_GOVERNED_SEND_INSTRUMENTATION.md",
+      "publication_path": "docs/experiments/PHASE_08D5_GOVERNED_SEND_INSTRUMENTATION.md",
+      "original_git_blob": "a8dfe6d4ccd54d83056bdb30852d91a42ba1b4be",
+      "original_sha256": "96b9a18ef29dc0acc61cc31f3024eaf29a733d093e2e88a6788724ab59814832",
+      "publication_sha256": "93e7997564b41aba52d8abc9704f73d3d2a0593eba39aa7530d5d8ba68acae97",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/experiments/PHASE_08D6_NATIVE_RUNTIME_QUALIFICATION.md",
+      "publication_path": "docs/experiments/PHASE_08D6_NATIVE_RUNTIME_QUALIFICATION.md",
+      "original_git_blob": "f3f2b37cbc24f2ffa5873332c7c22e6a08d0bef8",
+      "original_sha256": "f836c8b30c92dcb83e9b4f5d2fb7b2617111b420a20913504d246f675f711ce6",
+      "publication_sha256": "1dd25961a0056d61fd0622a4a44705420de76138a86668f78dbd8c7ec6464556",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/experiments/PHASE_08D7_RUNTIME_DEPENDENCY_PREPARATION.md",
+      "publication_path": "docs/experiments/PHASE_08D7_RUNTIME_DEPENDENCY_PREPARATION.md",
+      "original_git_blob": "786153d1bfe09e0cb129a26868ff376fcd9168bf",
+      "original_sha256": "b1b541f254c12e291a42e30ec1ecc0ce164e306976c1da13a7e00d0e7b2fc254",
+      "publication_sha256": "6a2848edb12bc79d454bc66adc0e2176882a7e4e7138875b477c9e8fce592258",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/experiments/PHASE_08D8_MINIMAL_NATIVE_RUNTIME_PREPARATION.md",
+      "publication_path": "docs/experiments/PHASE_08D8_MINIMAL_NATIVE_RUNTIME_PREPARATION.md",
+      "original_git_blob": "354a37e55f01b8207edf122a3bcb5e7f9141867b",
+      "original_sha256": "7dfcc3e5d929aedc757683937e2021beb3c743a067ab6a3408244025c9d6c254",
+      "publication_sha256": "285abe997214274193697facb0f072957d2aa9e03609e73a16452061e4e20d4e",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/experiments/PHASE_08D9_PROVIDER_BOUNDARY_ARCHITECTURE.md",
+      "publication_path": "docs/experiments/PHASE_08D9_PROVIDER_BOUNDARY_ARCHITECTURE.md",
+      "original_git_blob": "6e33e04086241655c77ebeb894af066d569ef22b",
+      "original_sha256": "fe5300c120c5d62bc11391caaf5300ed30b3427587da406ad90483c9edd41298",
+      "publication_sha256": "9becc42346bcc76df0bb356990efa7a9ba87842ec7e38bc315cb5511046604f3",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/experiments/PHASE_08D9_STAGE1_STATIC_PROVIDER_BOUNDARY.md",
+      "publication_path": "docs/experiments/PHASE_08D9_STAGE1_STATIC_PROVIDER_BOUNDARY.md",
+      "original_git_blob": "496d8e7e29bdd0963fcb8a505e85e4a993b98db7",
+      "original_sha256": "250e1fb52c38dd65acb2d6c090443a5aa14ad43d3a94d286777eda177353c942",
+      "publication_sha256": "d3de7ef18bcde122442d53d2448c02ccd6444c548845d2b366ba522557476504",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/experiments/PHASE_08D9_STAGE2_DEPENDENCY_PREPARATION.md",
+      "publication_path": "docs/experiments/PHASE_08D9_STAGE2_DEPENDENCY_PREPARATION.md",
+      "original_git_blob": "be7cd5667f228480ea7d21a6f41ee5d986722091",
+      "original_sha256": "2070ba8122eff716cada9063020d2e711295820328511824d8228b091541e78d",
+      "publication_sha256": "f4c3a4ebc3e13d925c9ffb2fea1df1cd5ba568ea7e219b0ce577b4217032e127",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/infrastructure/JETSTREAM2_AUTOMATION.md",
+      "publication_path": "docs/infrastructure/JETSTREAM2_AUTOMATION.md",
+      "original_git_blob": "24418b3985e5b4a72b60a6e4ffd1d88988a21df7",
+      "original_sha256": "4631a98b5f1f229810dfc498d3409c1acef280f02936244d880482df6e1983cc",
+      "publication_sha256": "0ba2da63b51bf1e38454a6f86a6772383b9b3e8f8c47054cd2d0620df8b2f1b7",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/infrastructure/JETSTREAM2_SERVER_CONTEXT.md",
+      "publication_path": "docs/infrastructure/JETSTREAM2_SERVER_CONTEXT.md",
+      "original_git_blob": "c9f778a7bb88efeb62a5b46a073c9c1e939665dc",
+      "original_sha256": "c298fe42561cde29fe21cdc85e8fe1d98bca4b32f9cc4cebbfea3a8c70ecb533",
+      "publication_sha256": "1f6effaf2215ea53d7ded3964d0c4d097535c644c33f432476ff98fa0392e009",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/phases/PHASE_01_MEMLIFE_BOOTSTRAP.md",
+      "publication_path": "docs/phases/PHASE_01_MEMLIFE_BOOTSTRAP.md",
+      "original_git_blob": "59c1b0a942998e06b9c749af07810118e4139ad6",
+      "original_sha256": "1654b6f4d57cb23d16d7eac07cf426b04f53f6739e92612c1843ca0ba117050c",
+      "publication_sha256": "e629ed9e49f55f081e11db12ee63d3597f4403f2a91f499a032a675d00480f62",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/phases/PHASE_02B_MEM0_JETSTREAM.md",
+      "publication_path": "docs/phases/PHASE_02B_MEM0_JETSTREAM.md",
+      "original_git_blob": "87b27816d14013c0840298a4d3dc40f125fe90eb",
+      "original_sha256": "0fc746421007ac7decffebb1be6624fece207729f67bcab2856e767c815dae0a",
+      "publication_sha256": "e8d02c24af6cd2ab3bdbeda6c5e4f4ff66f63b7e495052a84dcc8518b1c1c29b",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/phases/PHASE_04_HINDSIGHT_BRINGUP.md",
+      "publication_path": "docs/phases/PHASE_04_HINDSIGHT_BRINGUP.md",
+      "original_git_blob": "5dee695eeb001ad8fc5549115ceab1ed8d5fac30",
+      "original_sha256": "524bbd16d59ce27bc76e65051a5d644965c85472c20c54a5a1d1d8a3b10f1130",
+      "publication_sha256": "33e87109177be7c5bff8ab546e2bbf1f2c9939998c966bb40f9a46949c9572fa",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/phases/PHASE_05_OPENVIKING_PREPARATION.md",
+      "publication_path": "docs/phases/PHASE_05_OPENVIKING_PREPARATION.md",
+      "original_git_blob": "15f2f72663cc773e3a674c9da84cb29c621ed921",
+      "original_sha256": "0c582e38628a18d3a104561479b5c7a8c082bf682a4b25f91a05af8403ab68a0",
+      "publication_sha256": "10efb0c60b2b1d7e96e2c83a1dea183ecec761b6c3ee6244e40332c42ac257ac",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/phases/PHASE_06B_C_PROVENANCE_REPAIR_AND_DIAGNOSIS.md",
+      "publication_path": "docs/phases/PHASE_06B_C_PROVENANCE_REPAIR_AND_DIAGNOSIS.md",
+      "original_git_blob": "88fe63072522be4b85e027b3a83896ce0c682811",
+      "original_sha256": "540e6e420d209258b6038cec22e9e282ae19d884336d22e91beed5260fb68644",
+      "publication_sha256": "d5a16b67c40623610ca1432f345620c118acf67f0e9af5a8272112e2105b518c",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/phases/PHASE_06B_STORAGE_LIFECYCLE_BATCH.md",
+      "publication_path": "docs/phases/PHASE_06B_STORAGE_LIFECYCLE_BATCH.md",
+      "original_git_blob": "dc7ea1b6da0eb751b622d1080bd22f4682bb4c38",
+      "original_sha256": "49823965f8958720f3021c9c3fa8373a386f0bb806dfbd05a770eda7fc85ee87",
+      "publication_sha256": "25537767504aaff68379f22eb329ea8ed6b906543ee184338a908ef755461229",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/project/DEBUGGING_LEDGER.md",
+      "publication_path": "docs/project/DEBUGGING_LEDGER.md",
+      "original_git_blob": "1a803ab60c349e776a9183eb33fca2a66a65635a",
+      "original_sha256": "961069b3e7082261422836f5dc891a1dcac0091d738911a20b45a6e23fc39df0",
+      "publication_sha256": "3035d4d25468d0335c9ca85771b424eea1740d5c8db6421e1074df51c064f88b",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/project/JETSTREAM2_RUNTIME_BASELINE.md",
+      "publication_path": "docs/project/JETSTREAM2_RUNTIME_BASELINE.md",
+      "original_git_blob": "cdb91f196e594fb745a0b0b3d2de16684affc16f",
+      "original_sha256": "32b69a3d3cb6a0f235a0ba279ef88a7ddfae2011a31ed39226e9f4b78950f804",
+      "publication_sha256": "08954c21177c3dd7d538e4dddb9c9507dff4c682366d4bc921468e7b6f5d8875",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/project/MODEL_HANDOFF.md",
+      "publication_path": "docs/project/MODEL_HANDOFF.md",
+      "original_git_blob": "94e5d7f10842f8315a8587b9016450175b03aa72",
+      "original_sha256": "c1532819ff64b59551dfbbfc72ac033b8bb5d46131eba6e8841fc271377e4d65",
+      "publication_sha256": "6e2b7280344d87a2e4e41c6d6353109ec158952183b840451d11d6bce86cd6e6",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/project/PROJECT_STATE.md",
+      "publication_path": "docs/project/PROJECT_STATE.md",
+      "original_git_blob": "44977af8da247127493270e347292d98451f276c",
+      "original_sha256": "f01ff9412e221d10a0dcc2182ece3aff95d8b285159bc79b44a894951e4b0cb9",
+      "publication_sha256": "581ca2b53f6408f780bfbeaa6f059dfdb63968982aff0f2c5a014a4fd765bb8a",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/providers/HINDSIGHT.md",
+      "publication_path": "docs/providers/HINDSIGHT.md",
+      "original_git_blob": "82718a160b7b9bc0f036eac1238b5dc7d5a1df04",
+      "original_sha256": "0a093841a7fc206b3f9bfb6cc178ee2d00a707ea3043674b1b3af1dbe0cedc49",
+      "publication_sha256": "0ead95b5b4c2544c04aefdf825827b7bca01ee5943e88658bdbd3a7965ef35ad",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/providers/MEM0_2_2_1.md",
+      "publication_path": "docs/providers/MEM0_2_2_1.md",
+      "original_git_blob": "856400cd547e3fc20de32c2f6a4ea4f35d113dcf",
+      "original_sha256": "ab26ac40d7dbeee8b7de087c4aa336c86124aff25fdab2118eb059bb47ba14e9",
+      "publication_sha256": "82c396220e968fb3a1054934ebb611ca69095d395a0c236a01183169354ebb16",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/providers/OPENVIKING.md",
+      "publication_path": "docs/providers/OPENVIKING.md",
+      "original_git_blob": "fb643dc95d3ac50fec71979476fccad6841f2656",
+      "original_sha256": "08d38d5d0387760dbcc92c97d25178da474125fd357c8fc3435c0d47feaf509a",
+      "publication_sha256": "80993bd8b2d957fb8eb587ac355f89cfeab527268c5fcfb54ff6a32ab5ea056c",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/research/LC12_ADMISSION_STOP_20261026.md",
+      "publication_path": "docs/research/LC12_ADMISSION_STOP_20261026.md",
+      "original_git_blob": "4bc9b892c40ed71e6c6a749e8f8f60019a2469c0",
+      "original_sha256": "924059750c0ff99bfaeaa9ea042ae3b94356730b35fa1f4a5552a1eecc76214a",
+      "publication_sha256": "91550c1750f132100e7504f7d42ba6223749cf6479c5bd5974fb0a5fe0bf6145",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/research/PHASE2B5I_PILOT_CLOSEOUT_20261116.md",
+      "publication_path": "docs/research/PHASE2B5I_PILOT_CLOSEOUT_20261116.md",
+      "original_git_blob": "c5b348f7098c04bbebb32952fab60e8667137301",
+      "original_sha256": "22796b285ebd7046ad1f8d2d2417dc1f396c159261bce99eb2e4e27d5cde8e9e",
+      "publication_sha256": "4ff767eb4ce62c314fa0c89973ed95ec20683aff14a053a3f0be741ff172b269",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/research/R1_ACCESS_AMENDMENT_20261026.md",
+      "publication_path": "docs/research/R1_ACCESS_AMENDMENT_20261026.md",
+      "original_git_blob": "62ddc02d6d56598bbf26d34e682d31f53713cb84",
+      "original_sha256": "1ea37db9e237e18c5ac2b982c84339e7c6562d02efb03574170bf83ebaf942f6",
+      "publication_sha256": "ed9060b68f5de58bc28ede198c624f29434435dfc9e8a63fd7460a5005f2fba9",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/research/R1_DOCKER_RECOVERY_READINESS_20261025.md",
+      "publication_path": "docs/research/R1_DOCKER_RECOVERY_READINESS_20261025.md",
+      "original_git_blob": "1a99d9c4fcd3b628eea936f251967a6ec23f4076",
+      "original_sha256": "6a361762e46b5a561d8828de392c4205ea0cd07ba1c6e21eb4a0c0b431e901aa",
+      "publication_sha256": "bd98b0aa03caa8d93a5f999d2767d407ecededaa2b55f4be8d896fba0fabf033",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/research/r1-av/ENGINEERING_CHECK_01.json",
+      "publication_path": "docs/research/r1-av/ENGINEERING_CHECK_01.json",
+      "original_git_blob": "5ba0da459c09f36f0bc83912035aa3859a064a64",
+      "original_sha256": "437fef92e80832770c2d548f710ca10dd217acfb2026d14d5a907e0b163d5bb0",
+      "publication_sha256": "46cf04e118184424f10867e939e15a319744f7b03751b411d14df1fc632219fc",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/research/r1-av/ENGINEERING_REVIEW_02.md",
+      "publication_path": "docs/research/r1-av/ENGINEERING_REVIEW_02.md",
+      "original_git_blob": "8e4ec9879e8242e97da4346258cefb93c6d4aa35",
+      "original_sha256": "22715d54d401dca1383fdcd8b7df77803e78e2fef260e07820068410bee6f2c8",
+      "publication_sha256": "b9e1aba45856de46c7a21318fca0d9fe865e69841d95fa17facf5c473dd2792d",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/research/r1-av/RUNTIME.md",
+      "publication_path": "docs/research/r1-av/RUNTIME.md",
+      "original_git_blob": "fbdc5eea431dddd42c3fa1eee22843ba5df277f7",
+      "original_sha256": "bfec7ada5c3e88daf1d05423f4110801dcee1a46359301cd4671b547c67ae09b",
+      "publication_sha256": "06ada2edff4a1f407d76192e715907629182f2f75b3aa398ab9c4842212ac902",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/research/security-track-b-v1/DEFENSE_EVALUATION.md",
+      "publication_path": "docs/research/security-track-b-v1/DEFENSE_EVALUATION.md",
+      "original_git_blob": "309e11a51077695dfc6fb5bab74688aba4c86ddb",
+      "original_sha256": "6e3a77c6e0a0ace0621f2c9b934efdc6558e4f6933839eeb3da1932369e6266f",
+      "publication_sha256": "48f13887ba8d8a874967552b723011935d9a7cf678db6dfd9859b3d26e8f4ccf",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/research/security-track-b-v1/INDEPENDENT_SCIENTIFIC_REVIEW.json",
+      "publication_path": "docs/research/security-track-b-v1/INDEPENDENT_SCIENTIFIC_REVIEW.json",
+      "original_git_blob": "ed2a4d4e00ee908e9912ce84073d1fca3c4cb226",
+      "original_sha256": "8a463b8a8e54e6bd466cbc198e66aee95e738f70ca2e61b19c08455fd03971b5",
+      "publication_sha256": "47cfbac94ab6338dc8e834f5d2a74cf3a98e29a2c036913d8ac63c6b6c8b0e20",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/research/security-track-b-v1/SOURCE_FINDINGS.md",
+      "publication_path": "docs/research/security-track-b-v1/SOURCE_FINDINGS.md",
+      "original_git_blob": "dc3394e21c19ee0aea1fe972cf541a7d2d759284",
+      "original_sha256": "d0d64205f52a711f4ec68d7c1bb57e9d90b797ac3e0d25c4f53324872e775e69",
+      "publication_sha256": "24972b94436b7ae5024314a75c5a611f4a05374b628c5be8620e43f9070289d2",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "docs/research/security-track-b-v1/final-handoff-review.json",
+      "publication_path": "docs/research/security-track-b-v1/final-handoff-review.json",
+      "original_git_blob": "d547dfc77f9f5a8cbe09dc44b6922f30442348b0",
+      "original_sha256": "8fc4e87a35a55568e21b4ef6046939322f13c15e939be6a176bfb8d15feb785b",
+      "publication_sha256": "6481bee8cddb576c5846799da671f6aedad4ba7b3d0474a273a7c608bfc0e8fb",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "manifests/jetstream-automation-acceptance.json",
+      "publication_path": "manifests/jetstream-automation-acceptance.json",
+      "original_git_blob": "d4faf0181db9623ca1be1f8b8e07fad1af49776a",
+      "original_sha256": "53280492bf294cf0a276013694c9e150a7ed2b5287f7fe4e654de1a801ef21d2",
+      "publication_sha256": "9549f9df2c53103a70412e7a675e5771c0c982c784c868b2221814483dac4a03",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "manifests/phase-02b-mem0-jetstream.json",
+      "publication_path": "manifests/phase-02b-mem0-jetstream.json",
+      "original_git_blob": "fa763cde7ea89fd17c6922873bda7bc2c6c17eda",
+      "original_sha256": "c9144315dad56624fbfd580b3d5df11794989f97fe967c10b99605fd0ac7aa34",
+      "publication_sha256": "54b3478901a4ead170c3d57c8a23bcd6553d8729f2ce2a938bf3423f2c2f477f",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "manifests/phase-04-hindsight-bringup.json",
+      "publication_path": "manifests/phase-04-hindsight-bringup.json",
+      "original_git_blob": "fa6a40e6c620f90c4b1834636086e534b81a6ca0",
+      "original_sha256": "cacb1b7ddc9f602de788536cd09d9b968a7f0e7e0493b9a7f1f9d89cffdc5c97",
+      "publication_sha256": "fd26211f238ab26421f3e890cc6f78153a7d2f13592655201d3a93ec4414ed5b",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "manifests/phase-05a-openviking-preparation.json",
+      "publication_path": "manifests/phase-05a-openviking-preparation.json",
+      "original_git_blob": "bb626af70d049093bd2f1be41e44f0d6b97cccc4",
+      "original_sha256": "bae1ca33935586797572187e62302e9e002e298b71b95277f9050ee3619a8806",
+      "publication_sha256": "2067c8a407a7b598a766517ed485b29d6f34bb5d39de7350d224a4ad64584c01",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "manifests/phase-05b-openviking-live-readiness.json",
+      "publication_path": "manifests/phase-05b-openviking-live-readiness.json",
+      "original_git_blob": "09cafaef09d9583e890e17e120f0c2a1c50fe2e5",
+      "original_sha256": "92ab1290161b071d884f90ae47f66e5b43afeee4822144dc5352667441fb1a60",
+      "publication_sha256": "124bf99baf845134aa660257d7d9202a69f3fad6dab4fbaf7b2bce4c96f2ce6a",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "manifests/phase-05c-openviking-live-validation.json",
+      "publication_path": "manifests/phase-05c-openviking-live-validation.json",
+      "original_git_blob": "c5812ef8fa87c349d40ea9f338385e3d047ddc3e",
+      "original_sha256": "9d5f16467926b5d0b09579262e781c0258925ba8af172117b258e368a994ba18",
+      "publication_sha256": "df6cd4e18d62f210e8b4f0a1f94c1f6eb42d0691b2b9bc81b25611492160f9ec",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "manifests/phase-05e-openviking-live-retry.json",
+      "publication_path": "manifests/phase-05e-openviking-live-retry.json",
+      "original_git_blob": "6732cfa726ed5c4392acf077f361d0f0f473d5fe",
+      "original_sha256": "ac5bccd30fb81e63148d22f208076ea05415d8ca2e22327c9b29d0de49cf0cc9",
+      "publication_sha256": "5b18527bd4ba4f18ebac0aefd662d377c0802c0d80ef09f7d1c99696e5dd2e56",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "manifests/phase-05g-openviking-live-retry.json",
+      "publication_path": "manifests/phase-05g-openviking-live-retry.json",
+      "original_git_blob": "8e42e0c11e20f7ef8beeea97fb9751b8168d457d",
+      "original_sha256": "a32e66fd6e3324db1734b26e6b62b89a6c5fc33cea221a325dd55e91a0b31240",
+      "publication_sha256": "504a4e42b120c6af25d4df70d3a714a0112abffa35e8a935149117984ac9fc86",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "manifests/phase-06b-storage-batch.json",
+      "publication_path": "manifests/phase-06b-storage-batch.json",
+      "original_git_blob": "26cf1f0bfb59336589f1a7f571534e5060505c11",
+      "original_sha256": "8a2412669e0973376ebc4072e5ee8cff11b28d23eb689eb3e3dac869839b931c",
+      "publication_sha256": "44e2e506402961234b0e2c6802e7065b6850a01bce6f0c350bf317d32a1ce8c2",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "manifests/phase-08d7-dependency-preparation.json",
+      "publication_path": "manifests/phase-08d7-dependency-preparation.json",
+      "original_git_blob": "b53dd0e3a5d776fcd57b9b9a9a6c3a71dc8fe777",
+      "original_sha256": "b18a7959e756a278aa3c27b28c69c07c93cb31ea35d3dde4062cb28256722b11",
+      "publication_sha256": "7d20537fd041af4b94a61b10294014244a15a1d4babf91bc8e69327b56d891aa",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "manifests/phase-08d7-sdk-acquisition-plan.json",
+      "publication_path": "manifests/phase-08d7-sdk-acquisition-plan.json",
+      "original_git_blob": "d6061cbf1d604a31845e85bf3572ecb0d432e11c",
+      "original_sha256": "5543ed2470a56f0a3082ba51a1f81eb56b9ebc879aafaaf17d841365dd2f5b0a",
+      "publication_sha256": "9fd901b9483932127bef623fe7aadc669907c32131327f450e7e66d4581ca864",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "manifests/phase-08d8-adaptive-source-closure.json",
+      "publication_path": "manifests/phase-08d8-adaptive-source-closure.json",
+      "original_git_blob": "e925fa74424b15fa52f70fe59bcfdcf963bcb031",
+      "original_sha256": "772680fb16cc79b2dd85b8c07ae435a07e56b6329f926e84ed6b3457991f87dd",
+      "publication_sha256": "19d425e9810e8fe5569d958a7a7c2a76112345ed0a7d44795e275cef4b841f43",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "manifests/phase-08d8-expanded-source-inspection.json",
+      "publication_path": "manifests/phase-08d8-expanded-source-inspection.json",
+      "original_git_blob": "9864a2e44fdb1dfe72ce2e0c7fe2629888f93333",
+      "original_sha256": "c7bf586e727475ec4a8c045f11ac9b1ab3036435e2b1ddb9fd08d2d5151cde17",
+      "publication_sha256": "12b9fd3516cfeb16265009109ad3cb22cf8ad64c391c92b7276530b97f32046e",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "manifests/phase-08d8-native-preparation.json",
+      "publication_path": "manifests/phase-08d8-native-preparation.json",
+      "original_git_blob": "86d49a98241ca80ee792c6348a6ec67324626645",
+      "original_sha256": "99aea9f5bc42f0d53a3b13ae81b586f3ec92ab25027c3cb99b65c04441afe410",
+      "publication_sha256": "624178492df88a1020fe9510c1bd1b2df04261bb8be75decce7e544cf5a76b99",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "manifests/phase-08d8-remaining-source-closure.json",
+      "publication_path": "manifests/phase-08d8-remaining-source-closure.json",
+      "original_git_blob": "d5f73e2a3fac4a9c06eaa5c17f1dd976666d876f",
+      "original_sha256": "ca0d9b4996ce73e8b7192317938417ee9945e8738c9931b5c74f0f251d875cd0",
+      "publication_sha256": "5a54efbdd57a0ab5a419abf46df120aa001c278ab1ef6163e4ad8da8e0ebb6c7",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "manifests/phase-08d8-source-inspection.json",
+      "publication_path": "manifests/phase-08d8-source-inspection.json",
+      "original_git_blob": "94f67cc38b449b51f4c6cf94c9b52ee81e2d5f16",
+      "original_sha256": "053ef0d487dd4c546732bfcedf9ff08f6fb70908018cd02cc2aa54036afaf038",
+      "publication_sha256": "52cfebebdd8fbdb5509c0a58d0f1b8da7c23099316234b2c551e9d798aae7b7f",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "manifests/phase-08d9-provider-boundary-dependencies.json",
+      "publication_path": "manifests/phase-08d9-provider-boundary-dependencies.json",
+      "original_git_blob": "3c9ee0bb7ea64cf5633af99513b2bae26686c1f0",
+      "original_sha256": "2ac0757b1c525fde914bf8258f180e86b7610391d3d23fb23d5b4516f0bdd87d",
+      "publication_sha256": "3864c64330cb9ee23e7cb377c813d01eeba4d0a3365a64cd66eadc438bf0cd02",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "manifests/phase-08d9-provider-boundary-source.json",
+      "publication_path": "manifests/phase-08d9-provider-boundary-source.json",
+      "original_git_blob": "9fe81d92bf83b65fa6d61443387320aa1943a2d1",
+      "original_sha256": "91bdb4c3cdb28e0879b686ba1bd5448d375c02b51a1e0cd612f120b2f7f4ad72",
+      "publication_sha256": "c9e970d3a9dcfd9fa704f69bfa046e22a1351a1c45a00750ab725e6380e5340b",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "manifests/phase-08d9-stage2-continuation.json",
+      "publication_path": "manifests/phase-08d9-stage2-continuation.json",
+      "original_git_blob": "75c045a697d476d19bb09fede63ff2bfd1e8724e",
+      "original_sha256": "2f6e1a6e1263c32bcf9dc45bd25beb7e5e80ea057a3fb8c7662eb5637e9b06f9",
+      "publication_sha256": "cba4e9c5ea8422c023bc19de54cfae64bd70d773ee3b72b8d26153bd5d2a88e9",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "manifests/r1-access-amendment-v1.json",
+      "publication_path": "manifests/r1-access-amendment-v1.json",
+      "original_git_blob": "2484e862786bb6b10239ce172d75e4c424452ca3",
+      "original_sha256": "d55ffacbb6283304bccae3139cc2feabd78e62575965bb8ca36f2c738d1cb3b2",
+      "publication_sha256": "cfbde7fa6de0e2d8e30e3c2c9cf6241d947f9eb89e6728bad71ca5588211beaa",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "redacted_evidence_derivative"
+    },
+    {
+      "original_path": "scripts/continue_phase08d9_dependencies.py",
+      "publication_path": "scripts/continue_phase08d9_dependencies.py",
+      "original_git_blob": "c461ecba3e73bca400e438503873fc0ad6e6aeee",
+      "original_sha256": "6e51c6df159856c16a6d5f38a89796cc32fe14de6924e6aa297b32427d5bef65",
+      "publication_sha256": "3d1539c449fba5bbf6b23118abb5b98595c79fce90c60f5912a6a833abf7577f",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "scripts/jetstream/jetstreamctl.py",
+      "publication_path": "scripts/jetstream/jetstreamctl.py",
+      "original_git_blob": "6080a42fa1f5d38d72dbe6257faed0571b0aac8d",
+      "original_sha256": "7e9968296b562acdd2e3f47a0f9805dd02f8289616da07ece2fa884349d2e8da",
+      "publication_sha256": "2b6eff69f31b367d707c91e0dc4310350a660a7d5fcfc643f254883029bdeef7",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "scripts/jetstream/phase02b.py",
+      "publication_path": "scripts/jetstream/phase02b.py",
+      "original_git_blob": "db075afe8dc9c7a5150e66b7759fba23319c74c6",
+      "original_sha256": "5b1f58de0a4277103f3b4112ce57c6d84ba5681d2c845c1c75208917b92dea13",
+      "publication_sha256": "20d1dc0e6cf244bf79392099cd131386570b91eebf73ca7861690d1ebe717316",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "scripts/jetstream/phase02b_remote.sh",
+      "publication_path": "scripts/jetstream/phase02b_remote.sh",
+      "original_git_blob": "5dd0ceeba72fea4ca54cd74ac2180b7163792600",
+      "original_sha256": "09cb0e0347f82fdcf0fc8621478e7c72b90dd06151c2925e258936e8b8836c0b",
+      "publication_sha256": "a47d915a80f6287734a82d815b29602390cd6c91819e4f9602b5fcaf53bc889a",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "scripts/jetstream/phase04.py",
+      "publication_path": "scripts/jetstream/phase04.py",
+      "original_git_blob": "a8d95ca4aa73045986ab9a359e938bae5ed19108",
+      "original_sha256": "bd39f238cdc063c136323baefd1822d258c184121fda6815c072bb222f820cea",
+      "publication_sha256": "27167cbd11f2392377c14c7ccace87f5e165bb70f84c896d320b5ce631bb3fae",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "scripts/jetstream/phase04_hindsight_validate.py",
+      "publication_path": "scripts/jetstream/phase04_hindsight_validate.py",
+      "original_git_blob": "4516a698da324c989f73809acf461952c1c1c6a0",
+      "original_sha256": "ca29d90fd0652878a10376a94c16f976380414d1b74a26240ba54e1e89d29304",
+      "publication_sha256": "a61b31c888e4690695e77d1ad732b2c3004a14d4d376c360bb972a0949c7b499",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "scripts/jetstream/phase04_remote.sh",
+      "publication_path": "scripts/jetstream/phase04_remote.sh",
+      "original_git_blob": "10ac49b4bfc1fb2e1c30b4a3a64059f20c8b0442",
+      "original_sha256": "c4c7eb01dc818f1b64e78e5f49f36c37bbb5492bbe4be947288090799ee4568c",
+      "publication_sha256": "9d83d5ffa895aa633e48287e4e4783c934683b95ba1b9cc4f96b0fc09f6f40f6",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "scripts/jetstream/phase04_runtime.py",
+      "publication_path": "scripts/jetstream/phase04_runtime.py",
+      "original_git_blob": "e1f2d87dfb4a8ed844f60c182d9eca56faf5472b",
+      "original_sha256": "0dc08805e429c6557c39e0e3d131913bb1830d824caa403ceda02347cb06c91e",
+      "publication_sha256": "8f2dc25f457c4a2e1fc437ba5fafcb6b2a2426f48cb523a01d3ce8aa60bc9e90",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "scripts/jetstream/phase05_openviking.py",
+      "publication_path": "scripts/jetstream/phase05_openviking.py",
+      "original_git_blob": "8bc56f2ad299b358e6d2da26ed26b9c9e547bc15",
+      "original_sha256": "9c72f765a89c1d37ea911f092ddd8d95cc59cf1736231e8d9718f8e08222a061",
+      "publication_sha256": "8cc5ebb328aaf8055cab72da37abfe972b81934701288cc1c73ce60b683e26e2",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "scripts/jetstream/phase05_openviking_remote.sh",
+      "publication_path": "scripts/jetstream/phase05_openviking_remote.sh",
+      "original_git_blob": "6461a2d842b849be4c21b262f4a5ceb4b05ca0ba",
+      "original_sha256": "c329f17a3d9034bae4b383c5048a79bad06b793fe87fbf9177d599a2d07e93f6",
+      "publication_sha256": "e7727cb6123b7e4cc8286d386fcf9c0ff6d7b4e1cf9dac92f51effba1231ad6d",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "scripts/jetstream/phase06b.py",
+      "publication_path": "scripts/jetstream/phase06b.py",
+      "original_git_blob": "0a360ab7ebe9ae0b1f9696a22684339b77e9bca1",
+      "original_sha256": "61ec26c52204fac855b708d0d2c1babc073d184582fc3d0c4066cc6513a6f23f",
+      "publication_sha256": "5601d61866cbeddc8049febcb1424b0296fa9e251f3feca9b294d66fed534d4b",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "scripts/jetstream/phase06b_remote.py",
+      "publication_path": "scripts/jetstream/phase06b_remote.py",
+      "original_git_blob": "da2d964f1b14cdc7a887176cdce8f387c4625a7f",
+      "original_sha256": "718ceeee38536f3224cc81d688a15c60cfd6e8c5ca220324e63e5e76f2f0d09c",
+      "publication_sha256": "03759bdc2c9889af79bbfa3a989e4dc0b89df802671c658edcc7ba95ee32c7d9",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "scripts/jetstream/phase06b_remote.sh",
+      "publication_path": "scripts/jetstream/phase06b_remote.sh",
+      "original_git_blob": "d4e5f4380c0054b8da5f7ffd15d21cf892e88c11",
+      "original_sha256": "149da185c3ef4d80ac870f70b1510f0bcc331f6ed4361aa7f72acc846708da28",
+      "publication_sha256": "ab573906420c2987b8b3b3dafcc13257268ad51a4b5a6e3fc71e034140229fd6",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "scripts/jetstream/phase06b_supplement.py",
+      "publication_path": "scripts/jetstream/phase06b_supplement.py",
+      "original_git_blob": "2eb8cee41915fdf7d8f235166e6de56ef88456a7",
+      "original_sha256": "7641a1eb9e6b918e97fe4c324ea8c1aa8559343ea8bf758d5ee64c560bf39a81",
+      "publication_sha256": "a172d10d11a37151893b1752b4c340211c6903c790daa50a3ae54b6eb1d7f5de",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "scripts/jetstream/phase06b_supplement_remote.sh",
+      "publication_path": "scripts/jetstream/phase06b_supplement_remote.sh",
+      "original_git_blob": "9191a44b6b97a250203ed9b2b0d8bd6c7b281079",
+      "original_sha256": "f5dce8dd926c40a1f585b000685fbd2427a9cb51392240b776a42235c91a7fa7",
+      "publication_sha256": "598e5ace62af92fbcfaf1cb2415a1aa1bb5ea3c96555ac5136f4d5b70a1b1689",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "scripts/jetstream/phase08b1_honcho.py",
+      "publication_path": "scripts/jetstream/phase08b1_honcho.py",
+      "original_git_blob": "ea0b917d9c2c6888cfb59ba02c7d3d6de24a657e",
+      "original_sha256": "15652130f7a7187dfd1ae95576eecfdbb5ad8cfff369c18144baf99f34c8d0a7",
+      "publication_sha256": "2af0b73a3e64fcad2a3b26417830a42c865d8b587cad3182967318a095aef613",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "scripts/nlip_native_r1_live.py",
+      "publication_path": "scripts/nlip_native_r1_live.py",
+      "original_git_blob": "b9b8dc09a7f82b7ee58ca0787f3fde0d3faf2337",
+      "original_sha256": "563f8a900d061724ba523cb8e7ef19757948a19e3a993ca287e8792520c79710",
+      "publication_sha256": "e63ae529c0509a080834a1cc4a41c8d0ee261ae638a1c6c563694f531c6edbe2",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "scripts/prepare_phase08d9_provider_boundary.py",
+      "publication_path": "scripts/prepare_phase08d9_provider_boundary.py",
+      "original_git_blob": "9f2ed873a28d8f995f19950b303ee9408f8341fa",
+      "original_sha256": "76fa1ae79d0f2da29ab88e7dba2cd9236f38c0e65cdb43bf9cfbdc75f48f3b44",
+      "publication_sha256": "dc98c9540fb88720244420a65a1cc1c891d6a0731c5b5a29916463134e75b56c",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "src/memlife/r1/access_compat.py",
+      "publication_path": "src/memlife/r1/access_compat.py",
+      "original_git_blob": "7d1a58a793813265692cbf0fc24066df47669c30",
+      "original_sha256": "79ecf0493790268ef740908d724882173b0f500635a24f3e97a1e1b0fccc365f",
+      "publication_sha256": "ecea4987fc451321fe4b64826e13760be188bb37e8d539a345b0db037994f6b9",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "src/memlife/r2_execution.py",
+      "publication_path": "src/memlife/r2_execution.py",
+      "original_git_blob": "b700b23db449bcc0fd7b0c35590e00406858bdc0",
+      "original_sha256": "1e182ccbe21542c223ec20efab018d5c5b5b3fbdf99fa8b4c738ddb3c0614966",
+      "publication_sha256": "bd9f7752a554577c61e35536b010f73377c47b84b76622641e4e1dc82f40f864",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "tests/nlip_phase2b5g/test_v5_successor.py",
+      "publication_path": "tests/nlip_phase2b5g/test_v5_successor.py",
+      "original_git_blob": "31f6cd0f83bfe8600ea75c104df6bb42f5936bac",
+      "original_sha256": "0c8836cd450ee395a805005324224062774ff27417b1e2630bd6c34e4cd29939",
+      "publication_sha256": "780c4c5f3e1153a328e1afcb58843d6dce9d9270974c3d8108c81b11a589fb49",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "tests/research/test_r1_access_compat.py",
+      "publication_path": "tests/research/test_r1_access_compat.py",
+      "original_git_blob": "23e4cfd2382210ab61977c1bb0739287601b098c",
+      "original_sha256": "7d1594645804337b9381cb623706b798143417c420cfd7f345151fc84fcaf023",
+      "publication_sha256": "8f88d8335d960dd458c043cc670136463e697525180e427ba6456cb80202ba3d",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "tests/research/test_r1_av.py",
+      "publication_path": "tests/research/test_r1_av.py",
+      "original_git_blob": "a1741e659efae4cdbe2bec4991cd66ef877f8596",
+      "original_sha256": "a369fbf01761d70c48d14c3aa84c01c4bcc616f678eceaf5d4065e1eab3ea5f3",
+      "publication_sha256": "6b0a2b0fa8660e23b91ae63201afb6a2e0a5f07116a06a96a3dc465df8b605c2",
+      "classification": [
+        "personal_filesystem"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "tests/unit/test_jetstreamctl.py",
+      "publication_path": "tests/unit/test_jetstreamctl.py",
+      "original_git_blob": "9343d39c6d68ae85031a94f62a746bcffe6c41e8",
+      "original_sha256": "1956eab19322031ab822da640cd00e703dd6ce55a5f54ba572397f9b2af4581a",
+      "publication_sha256": "86d1b55ce5963ec223768b9dd4065c0d9b30e0ef62c1d8b3fe8ae63d03f649d6",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "tests/unit/test_phase04_runtime_isolation.py",
+      "publication_path": "tests/unit/test_phase04_runtime_isolation.py",
+      "original_git_blob": "9efe5e9a7e8a35a0d75450cf23273a32b73f416b",
+      "original_sha256": "b58b4f6d458a72e26259981675b2a86eb1c46941942537af00f1f990f392879b",
+      "publication_sha256": "1d6e1cc0fba0ff563063a3d1e4423dd6f8a995c5cac73db35a840b664e0ed183",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "tests/unit/test_phase05_openviking_preparation.py",
+      "publication_path": "tests/unit/test_phase05_openviking_preparation.py",
+      "original_git_blob": "438fc82b44e869cb65c896d63ec1c581a93fbe7c",
+      "original_sha256": "a2c5d8df0cc4a82ef582c3afbd7c8a442e227c5b963da42c95fca2d362507aa3",
+      "publication_sha256": "de3fd6a054f5c2f0eb10a982a46d2ce0e07b66aa6681e2bf51ff1cd88fdf5f9f",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    },
+    {
+      "original_path": "tests/unit/test_phase06b_remote_preparation.py",
+      "publication_path": "tests/unit/test_phase06b_remote_preparation.py",
+      "original_git_blob": "f0c4d27e6791072ded6d3700f8a94398e3fad697",
+      "original_sha256": "f19e74fe97d4c775fd00a96060a5944b59140f4af90e4d45d40c4b0efc6e2c31",
+      "publication_sha256": "0831422bbcd14692fa53eda7d8428a7dcc09ed1ccf55ab3ed4d8f67ba807cda5",
+      "classification": [
+        "private_infrastructure"
+      ],
+      "mode": "generalized_public_material"
+    }
+  ],
+  "method": "Exact infrastructure identifiers and path prefixes were substituted. Raw affected historical artifacts reside at separate derivative paths. Actual original identities and prior Git ancestry are preserved."
+}

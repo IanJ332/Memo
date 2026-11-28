@@ -3,7 +3,7 @@
   "reviewed_at_utc": "2026-10-27 04:04:05 UTC",
   "conversation": "MEMO Track B independent defense and methodology review, delegated by root",
   "model": "GPT-6.1 Sol",
-  "execution_target": "/Users/ian/.codex/worktrees/memo-security-track-b/Memo; pure local Python",
+  "execution_target": "/__memo_public__/worktree/Memo; pure local Python",
   "jetstream_action": "NONE",
   "accepted_revision": "effda0c053bf03723b8089bc331e6b152ef9ab31",
   "decision": "ACCEPT_SCOPED_OFFLINE_COMPONENT_AND_MEASUREMENT_EVIDENCE",
@@ -16,7 +16,7 @@
     "literature_review_limit": "Reviewed local RELATED_WORK.md for methodological consistency and conservative novelty framing; primary-source retrieval and citation checks remain the literature agent's evidence, not this reviewer's independently replicated observation."
   },
   "verification": {
-    "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=src /Users/ian/.codex/worktrees/424f/Memo/.venv/bin/python -m pytest -q -p no:cacheprovider tests/research/test_security_track_b_defenses_v1.py tests/research/test_security_track_b_v1.py",
+    "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=src /__memo_public__/worktree/Memo/.venv/bin/python -m pytest -q -p no:cacheprovider tests/research/test_security_track_b_defenses_v1.py tests/research/test_security_track_b_v1.py",
     "result": "40 passed in 0.36s",
     "independent_defense_cases": 16,
     "source_probe_cases": 24,

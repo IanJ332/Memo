@@ -10,7 +10,7 @@ No run ID was allocated and no experimental unit was consumed.
 
 ## Actual admission outcome
 
-Approved read-only OpenStack inspection found the exact existing `jisheng3`
+Approved read-only OpenStack inspection found the exact existing `memo-example-instance`
 **already ACTIVE on m3.quad**. No resize, resize confirmation, unshelve or new VM
 was needed or performed. Exact target/project and attached-volume ownership
 checks passed; quota was available. Supported tool escalation admitted the actual

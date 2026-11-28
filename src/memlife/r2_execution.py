@@ -22,7 +22,7 @@ from memlife import r2
 ROOT = Path(__file__).resolve().parents[2]
 CONTRACT = ROOT / 'manifests/r2-execution-contract-v1.json'
 DOCKER = '/usr/local/bin/docker'
-ENDPOINT = 'unix:///Users/ian/.docker/run/docker.sock'
+ENDPOINT = 'unix:///__memo_public__/local-user/.docker/run/docker.sock'
 need, read, save, sha, canonical = r2.need, r2.read, r2.save, r2.sha, r2.canonical
 
 

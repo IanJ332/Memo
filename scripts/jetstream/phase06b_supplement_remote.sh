@@ -15,7 +15,7 @@ case "$PHASE06B_SUPPLEMENT_ATTEMPT_ID" in
 esac
 test "$PHASE06B_SUPPLEMENT_ATTEMPT_ID" != 20261001T183940Z-1fc4c4929532
 
-REPO=/home/exouser/Memo
+REPO=/__memo_public__/remote-user/Memo
 LEGACY_VENV="$REPO/.venv"
 LIVE_VOLUME_MOUNT="$(findmnt -n -o TARGET /dev/sdb)"
 LIVE_VOLUME_SOURCE="$(findmnt -n -o SOURCE /dev/sdb)"

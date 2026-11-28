@@ -224,7 +224,7 @@ def validate_pre_experiment_environment() -> dict[str, Any]:
     }
     if any(os.environ.get(key) != value for key, value in expected_hindsight.items()):
         raise RuntimeError("Hindsight frozen semantic runtime configuration mismatch")
-    pg0 = Path("/home/exouser/.pg0")
+    pg0 = Path("/__memo_public__/remote-user/.pg0")
     expected_pg0 = Path(os.environ["PHASE06B_HINDSIGHT_PG0_ROOT"])
     if not pg0.is_symlink() or pg0.resolve() != expected_pg0.resolve():
         raise RuntimeError("Hindsight persistent pg0 path mismatch")

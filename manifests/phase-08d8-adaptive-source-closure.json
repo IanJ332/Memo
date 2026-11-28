@@ -38724,7 +38724,7 @@
           "bytes": 7490,
           "compatible_with_target": true,
           "name": "aiosignal",
-          "path": "/Users/ian/Library/Caches/pip/http-v2/8/c/d/4/6/8cd46de09fab9942ca46d5db7df4d49166a3ba9ae11a8ad0ad906daa.body",
+          "path": "/__memo_public__/local-user/Library/Caches/pip/http-v2/8/c/d/4/6/8cd46de09fab9942ca46d5db7df4d49166a3ba9ae11a8ad0ad906daa.body",
           "requires_dist": [
             "frozenlist>=1.1.0",
             "typing-extensions>=4.2; python_version < \"3.13\""
@@ -38757,7 +38757,7 @@
           "bytes": 13643,
           "compatible_with_target": true,
           "name": "annotated-types",
-          "path": "/Users/ian/Library/Caches/pip/http-v2/0/d/d/c/c/0ddcc4d907dd4d8c3307074b6869d260abb891f5178579de5abe7eff.body",
+          "path": "/__memo_public__/local-user/Library/Caches/pip/http-v2/0/d/d/c/c/0ddcc4d907dd4d8c3307074b6869d260abb891f5178579de5abe7eff.body",
           "requires_dist": [
             "typing-extensions>=4.0.0; python_version < '3.9'"
           ],
@@ -38899,7 +38899,7 @@
           "bytes": 185271,
           "compatible_with_target": true,
           "name": "cffi",
-          "path": "/Users/ian/Library/Caches/pip/http-v2/e/1/b/7/c/e1b7c132ccb3c8ae6e2dc8cb5a063a8751ff230df2c284e92a0962ee.body",
+          "path": "/__memo_public__/local-user/Library/Caches/pip/http-v2/e/1/b/7/c/e1b7c132ccb3c8ae6e2dc8cb5a063a8751ff230df2c284e92a0962ee.body",
           "requires_dist": [
             "pycparser; implementation_name != \"PyPy\""
           ],
@@ -38937,7 +38937,7 @@
           "bytes": 208425,
           "compatible_with_target": true,
           "name": "charset-normalizer",
-          "path": "/Users/ian/Library/Caches/pip/http-v2/a/b/e/5/d/abe5d744433187187326fb70700c78f1e5d63d8edfed231eb7c5d947.body",
+          "path": "/__memo_public__/local-user/Library/Caches/pip/http-v2/a/b/e/5/d/abe5d744433187187326fb70700c78f1e5d63d8edfed231eb7c5d947.body",
           "requires_dist": [],
           "requires_python": ">=3.7",
           "sha256": "0a98e6759f854bd25a58a73fa88833fba3b7c491169f86ce1180c948ab3fd394",
@@ -39114,7 +39114,7 @@
           "bytes": 37515,
           "compatible_with_target": true,
           "name": "h11",
-          "path": "/Users/ian/Library/Caches/pip/http-v2/3/0/e/f/1/30ef132248ab98ab0a92d2d15ee6957bdad5542ffbb630d3a32f7721.body",
+          "path": "/__memo_public__/local-user/Library/Caches/pip/http-v2/3/0/e/f/1/30ef132248ab98ab0a92d2d15ee6957bdad5542ffbb630d3a32f7721.body",
           "requires_dist": [],
           "requires_python": ">=3.8",
           "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
@@ -39155,7 +39155,7 @@
           "bytes": 78784,
           "compatible_with_target": true,
           "name": "httpcore",
-          "path": "/Users/ian/Library/Caches/pip/http-v2/1/6/0/d/3/160d3e8f69a7eca4743b16bea3eecb80155f94e8435ce6481997004c.body",
+          "path": "/__memo_public__/local-user/Library/Caches/pip/http-v2/1/6/0/d/3/160d3e8f69a7eca4743b16bea3eecb80155f94e8435ce6481997004c.body",
           "requires_dist": [
             "certifi",
             "h11>=0.16",
@@ -39210,7 +39210,7 @@
           "bytes": 73517,
           "compatible_with_target": true,
           "name": "httpx",
-          "path": "/Users/ian/Library/Caches/pip/http-v2/1/4/a/a/f/14aaf7643dce3f389cfaa2f24beba9e2d02071e4624c02c288b2a440.body",
+          "path": "/__memo_public__/local-user/Library/Caches/pip/http-v2/1/4/a/a/f/14aaf7643dce3f389cfaa2f24beba9e2d02071e4624c02c288b2a440.body",
           "requires_dist": [
             "anyio",
             "certifi",
@@ -39696,7 +39696,7 @@
           "bytes": 118140,
           "compatible_with_target": true,
           "name": "pycparser",
-          "path": "/Users/ian/Library/Caches/pip/http-v2/8/4/2/1/2/84212a3b68a2985b8d1a208b4844d03b724f34daaeac9ba4de543839.body",
+          "path": "/__memo_public__/local-user/Library/Caches/pip/http-v2/8/4/2/1/2/84212a3b68a2985b8d1a208b4844d03b724f34daaeac9ba4de543839.body",
           "requires_dist": [],
           "requires_python": ">=3.8",
           "sha256": "e5c6e8d3fbad53479cab09ac03729e0a9faf2bee3db8208a550daf5af81a5934",
@@ -39763,7 +39763,7 @@
           "bytes": 2110990,
           "compatible_with_target": true,
           "name": "pydantic-core",
-          "path": "/Users/ian/Library/Caches/pip/http-v2/1/9/4/9/b/1949b568567efaa8bab950cca6c7a834e676e3aba469578bd151bc2f.body",
+          "path": "/__memo_public__/local-user/Library/Caches/pip/http-v2/1/9/4/9/b/1949b568567efaa8bab950cca6c7a834e676e3aba469578bd151bc2f.body",
           "requires_dist": [
             "typing-extensions>=4.14.1"
           ],
@@ -39808,7 +39808,7 @@
           "bytes": 229892,
           "compatible_with_target": true,
           "name": "python-dateutil",
-          "path": "/Users/ian/Library/Caches/pip/http-v2/7/d/0/6/d/7d06ddc2f8070ce09a5a2290e2020c460e8ab32b6a2c6b69fc06e979.body",
+          "path": "/__memo_public__/local-user/Library/Caches/pip/http-v2/7/d/0/6/d/7d06ddc2f8070ce09a5a2290e2020c460e8ab32b6a2c6b69fc06e979.body",
           "requires_dist": [
             "six >=1.5"
           ],
@@ -39895,7 +39895,7 @@
           "bytes": 73075,
           "compatible_with_target": true,
           "name": "requests",
-          "path": "/Users/ian/Library/Caches/pip/http-v2/0/a/6/b/7/0a6b76df38e61ac4e1f757a1132d2c6424dcb9c23751423afee448ac.body",
+          "path": "/__memo_public__/local-user/Library/Caches/pip/http-v2/0/a/6/b/7/0a6b76df38e61ac4e1f757a1132d2c6424dcb9c23751423afee448ac.body",
           "requires_dist": [
             "charset_normalizer<4,>=2",
             "idna<4,>=2.5",
@@ -39932,7 +39932,7 @@
           "bytes": 11050,
           "compatible_with_target": true,
           "name": "six",
-          "path": "/Users/ian/Library/Caches/pip/http-v2/4/0/0/d/b/400db3c9a550719d76958c9c597bfbff6eb98533f684c02cc870de92.body",
+          "path": "/__memo_public__/local-user/Library/Caches/pip/http-v2/4/0/0/d/b/400db3c9a550719d76958c9c597bfbff6eb98533f684c02cc870de92.body",
           "requires_dist": [],
           "requires_python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*",
           "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
@@ -39963,7 +39963,7 @@
           "bytes": 10235,
           "compatible_with_target": true,
           "name": "sniffio",
-          "path": "/Users/ian/Library/Caches/pip/http-v2/6/6/8/0/4/6680465c66f90d5dba7423aa175d72f390d4883736cee302491f10f1.body",
+          "path": "/__memo_public__/local-user/Library/Caches/pip/http-v2/6/6/8/0/4/6680465c66f90d5dba7423aa175d72f390d4883736cee302491f10f1.body",
           "requires_dist": [],
           "requires_python": ">=3.7",
           "sha256": "2f6da418d1f1e0fddd844478f41680e794e6051915791a034ff65e5f100525a2",
@@ -40058,7 +40058,7 @@
           "bytes": 78540,
           "compatible_with_target": true,
           "name": "tqdm",
-          "path": "/Users/ian/Library/Caches/pip/http-v2/0/8/d/0/f/08d0feb0a1c34d9758fddaebe2e05756117faa3534945921423995e2.body",
+          "path": "/__memo_public__/local-user/Library/Caches/pip/http-v2/0/8/d/0/f/08d0feb0a1c34d9758fddaebe2e05756117faa3534945921423995e2.body",
           "requires_dist": [
             "colorama; platform_system == \"Windows\"",
             "pytest>=6; extra == \"dev\"",
@@ -40121,7 +40121,7 @@
           "bytes": 44614,
           "compatible_with_target": true,
           "name": "typing-extensions",
-          "path": "/Users/ian/Library/Caches/pip/http-v2/2/7/0/9/a/2709adf43fedaff4b30f6a14b3220efefbe3f2575097ba86fc01fbbf.body",
+          "path": "/__memo_public__/local-user/Library/Caches/pip/http-v2/2/7/0/9/a/2709adf43fedaff4b30f6a14b3220efefbe3f2575097ba86fc01fbbf.body",
           "requires_dist": [],
           "requires_python": ">=3.9",
           "sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
@@ -40134,7 +40134,7 @@
           "bytes": 44614,
           "compatible_with_target": true,
           "name": "typing-extensions",
-          "path": "/Users/ian/Library/Caches/pip/http-v2/e/0/b/4/f/e0b4f4d1d5b8bb8b844f230fb9255eeabd73b4bd6598e826c4219d4f.body",
+          "path": "/__memo_public__/local-user/Library/Caches/pip/http-v2/e/0/b/4/f/e0b4f4d1d5b8bb8b844f230fb9255eeabd73b4bd6598e826c4219d4f.body",
           "requires_dist": [],
           "requires_python": ">=3.9",
           "sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
@@ -40175,7 +40175,7 @@
           "bytes": 14611,
           "compatible_with_target": true,
           "name": "typing-inspection",
-          "path": "/Users/ian/Library/Caches/pip/http-v2/d/8/7/4/9/d87498713c6bf3fd6cd85abc4629304b110ac53b2ab8bc415c24d41f.body",
+          "path": "/__memo_public__/local-user/Library/Caches/pip/http-v2/d/8/7/4/9/d87498713c6bf3fd6cd85abc4629304b110ac53b2ab8bc415c24d41f.body",
           "requires_dist": [
             "typing-extensions>=4.12.0"
           ],
@@ -40264,7 +40264,7 @@
           "bytes": 173096,
           "compatible_with_target": true,
           "name": "websockets",
-          "path": "/Users/ian/Library/Caches/pip/http-v2/e/4/7/e/1/e47e1cbc77d791a23f4a0bb314e60426523add7bc5123328fe98c006.body",
+          "path": "/__memo_public__/local-user/Library/Caches/pip/http-v2/e/4/7/e/1/e47e1cbc77d791a23f4a0bb314e60426523add7bc5123328fe98c006.body",
           "requires_dist": [],
           "requires_python": ">=3.9",
           "sha256": "592f1a9fe869c778694f0aa806ba0374e97648ab57936f092fd9d87f8bc03665",

@@ -50,11 +50,11 @@ def _render(manifest, context):
 
 
 def test_frozen_manifest_identities():
+    compatibility = _private(p.MANIFEST_V5)
+    smoke = _private(p.MANIFEST_V5_SMOKE)
     assert hashlib.sha256(p.MANIFEST_V5.read_bytes()).hexdigest() == p.MANIFEST_V5_SHA256
     assert hashlib.sha256(p.MANIFEST_V5_SMOKE.read_bytes()).hexdigest() == \
         p.MANIFEST_V5_SMOKE_SHA256
-    compatibility = _private(p.MANIFEST_V5)
-    smoke = _private(p.MANIFEST_V5_SMOKE)
     assert compatibility['version'] == e.V5_HOSTED_COMPATIBILITY_PROTOCOL
     assert smoke['version'] == e.V5_HOSTED_SMOKE_PROTOCOL
     assert smoke['compatibility_candidate_sha256'] == p.MANIFEST_V5_SHA256
@@ -68,7 +68,7 @@ def test_frozen_manifest_identities():
         assert manifest['successor_instruction'] == 'v5-key-naming'
         assert manifest['successor_schema_variant'] == 'aligned-v1'
         assert manifest['persistent_ledger'] == compatibility['persistent_ledger']
-        assert manifest['persistent_ledger'].startswith('/media/volume/jisheng3_volume_2/')
+        assert manifest['persistent_ledger'].startswith('/__memo_public__/volume/')
 
 
 def test_registered_request_digests_reproduce():

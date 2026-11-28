@@ -20,8 +20,8 @@
   "freeze_gate": "PASS",
   "git_commit_gate": "PASS",
   "harness_gate": "PASS",
-  "harness_python_path": "/media/volume/jisheng3_volume/memlife/venvs/memlife-harness-phase04/bin/python",
-  "harness_selected_path": "/media/volume/jisheng3_volume/memlife/venvs/memlife-harness-phase04",
+  "harness_python_path": "/__memo_public__/volume/memlife/venvs/memlife-harness-phase04/bin/python",
+  "harness_selected_path": "/__memo_public__/volume/memlife/venvs/memlife-harness-phase04",
   "lifecycle_status_vocabulary": "PASS|PARTIAL|BLOCKED",
   "openviking_runtime_gate": "PASS",
   "original_raw_gate": "PASS",
@@ -33,6 +33,6 @@
   "supplement_plan_path": "experiments/supplements/phase06b-openviking-missing-runs-v1.json",
   "supplement_plan_sha256": "2db182047dd2b1bfddcaddaad40ace58385f8bdcf0bb114354d9724ee5d6626a",
   "supplement_selection_gate": "PASS",
-  "sys_prefix": "/media/volume/jisheng3_volume/memlife/venvs/memlife-harness-phase04",
+  "sys_prefix": "/__memo_public__/volume/memlife/venvs/memlife-harness-phase04",
   "tested_commit": "58e154a62e1c52e6a478e8f0e2041b437023582a"
 }

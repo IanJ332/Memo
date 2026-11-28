@@ -59,8 +59,8 @@ def test_managed_wrapper_maps_historical_supplement_completion(
         jetstreamctl,
         "probe",
         lambda address: {
-            "remote_user": "exouser",
-            "remote_hostname": "jisheng3",
+            "remote_user": "memo-example-operator",
+            "remote_hostname": "memo-example-instance",
             "resolved_volume_mount": "/volume",
             "repo_head": "a" * 40,
         },
@@ -87,10 +87,10 @@ def test_managed_wrapper_maps_historical_supplement_completion(
 def test_identity_accepts_only_expected_target() -> None:
     server = {
         "id": jetstreamctl.EXPECTED_SERVER_UUID,
-        "name": "jisheng3",
+        "name": "memo-example-instance",
         "project_id": "project-1",
     }
-    token = {"project_id": "project-1", "project_name": "CIS261698"}
+    token = {"project_id": "project-1", "project_name": "memo-example-project"}
     jetstreamctl.validate_identity(
         server, token, {"server_uuid": jetstreamctl.EXPECTED_SERVER_UUID}
     )
@@ -133,7 +133,7 @@ def test_command_construction_is_scoped_and_noninteractive(tmp_path: Path, monke
     assert "BatchMode=yes" in joined
     assert "IdentitiesOnly=yes" in joined
     assert "StrictHostKeyChecking=accept-new" in joined
-    assert "exouser@192.0.2.8" in command
+    assert "memo-example-operator@192.0.2.8" in command
     assert jetstreamctl.command_for_openstack(["server", "show", "vm"])[-3:] == ["server", "show", "vm"]
 
 
@@ -157,8 +157,8 @@ def test_credential_parser_rejects_commands_and_does_not_serialize_secret(tmp_pa
 
 def test_secret_paths_are_gitignored() -> None:
     paths = [
-        ".local/credentials/CIS261698_IU-openrc.ps1",
-        ".local/ssh/id_ed25519_jisheng3",
+        ".local/credentials/operator-example-openrc.ps1",
+        ".local/ssh/id_ed25519_memo_example",
     ]
     result = subprocess.run(["git", "check-ignore", *paths], cwd=jetstreamctl.REPO_ROOT, capture_output=True, text=True, check=False)
     assert result.returncode == 0
@@ -439,7 +439,7 @@ def test_acceptance_failure_cleans_owned_ip_and_shelves_owned_vm(
     def server() -> dict[str, object]:
         return {
             "id": jetstreamctl.EXPECTED_SERVER_UUID,
-            "name": "jisheng3",
+            "name": "memo-example-instance",
             "status": state["vm"],
             "addresses": {"private": ["10.0.0.2"]},
         }

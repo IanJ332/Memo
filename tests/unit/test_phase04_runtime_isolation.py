@@ -49,10 +49,10 @@ class FakeProcess:
 
 def test_install_and_launch_commands_preserve_environment_ownership() -> None:
     paths = Phase04RuntimePaths.derive(
-        repo="/home/exouser/Memo",
+        repo="/__memo_public__/remote-user/Memo",
         data_root="/media/volume/live/memlife",
     )
-    assert str(paths.legacy_harness_python) == "/home/exouser/Memo/.venv/bin/python"
+    assert str(paths.legacy_harness_python) == "/__memo_public__/remote-user/Memo/.venv/bin/python"
     assert str(paths.harness_venv) == (
         "/media/volume/live/memlife/venvs/memlife-harness-phase04"
     )

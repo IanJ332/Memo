@@ -2,7 +2,7 @@
 """Operator-only live runner for NLIP-NATIVE-R1-COMPAT-01.
 
 The trusted boundary is the existing Jetstream2 SSH/operator environment:
-public-key SSH as exouser, the canonical clean repository, a repository-local
+public-key SSH as memo-example-operator, the canonical clean repository, a repository-local
 venv, and a human-reviewed exact command. This module enforces those deployment
 conditions before it can construct a provider transport. It is not an approval
 token and must not be used as one.

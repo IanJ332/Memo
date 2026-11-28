@@ -48,7 +48,7 @@ class Phase04RuntimePaths:
 
     @classmethod
     def derive(
-        cls, repo: str = "/home/exouser/Memo", data_root: str = "/volume/memlife"
+        cls, repo: str = "/__memo_public__/remote-user/Memo", data_root: str = "/volume/memlife"
     ) -> "Phase04RuntimePaths":
         repo_path = PurePosixPath(repo)
         data_path = PurePosixPath(data_root)

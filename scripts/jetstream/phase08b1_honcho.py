@@ -17,9 +17,9 @@ from typing import Any, Callable, Mapping, Sequence
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 BASE_COMMIT = "cb44f639642442b8277bc3cb2f6afb4b96d81307"
-REMOTE_REPO = "/home/exouser/Memo"
+REMOTE_REPO = "/__memo_public__/remote-user/Memo"
 REMOTE_EXECUTION_BRANCH = "phase-08b1-honcho-live-acceptance"
-REMOTE_ATTEMPT_PARENT = "/home/exouser/.local/memlife/phase08b1"
+REMOTE_ATTEMPT_PARENT = "/__memo_public__/remote-user/.local/memlife/phase08b1"
 AUTH_ENV = "MEMLIFE_AUTHORIZE_PHASE08B1_LIVE"
 RESULT_PREFIX = "PHASE08B1_RESULT_B64="
 WORKTREE_CLEANUP_PREFIX = "PHASE08B1_WORKTREE_CLEANUP_"

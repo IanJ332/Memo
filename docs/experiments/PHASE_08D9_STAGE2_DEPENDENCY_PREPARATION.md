@@ -6,7 +6,7 @@ runtime safety UNKNOWN; semantic parity NOT_EXECUTED. No import qualification.
 
 CONVERSATION: Phase 08D-9 Stage 2 header relocation repair and bounded continuation.
 MODEL: GPT-6 Codex runtime; no independent model-variant receipt.
-EXECUTION TARGET: local `/Users/ian/.codex/worktrees/3a57/Memo`. JETSTREAM ACTION: none; remains SHELVED.
+EXECUTION TARGET: local `/__memo_public__/worktree/Memo`. JETSTREAM ACTION: none; remains SHELVED.
 Date: 2026-10-13, America/Chicago.
 
 ## Reviewed repair and preserved evidence
@@ -48,7 +48,7 @@ The exact installed header is:
 | Identity layer | Observed value |
 | --- | --- |
 | Wheel archive member | `greenlet-3.2.4.data/headers/greenlet.h` |
-| Installer-derived destination | `/Users/ian/.codex/worktrees/3a57/Memo/.local/phase08d9/runtime/.venv/include/site/python3.12/greenlet/greenlet.h` |
+| Installer-derived destination | `/__memo_public__/worktree/Memo/.local/phase08d9/runtime/.venv/include/site/python3.12/greenlet/greenlet.h` |
 | Installed RECORD path | `../../../include/site/python3.12/greenlet/greenlet.h` |
 | Installed RECORD hash | `sha256=sz5pYRSQqedgOt2AMgxLZdTjO-qcr_JMvgiEJR9IAJ8` |
 | Bytes | `4755` |
@@ -96,7 +96,7 @@ staging or environment creation. The closure equals the frozen 41-package
 plan exactly. Wheelhouse: `.local/phase08d9/stage2/wheelhouse/`; exact hash-locked
 requirements: `.local/phase08d9/stage2/continuation/requirements.txt`.
 
-Fresh environment: `/Users/ian/.codex/worktrees/3a57/Memo/.local/phase08d9/runtime/.venv`.
+Fresh environment: `/__memo_public__/worktree/Memo/.local/phase08d9/runtime/.venv`.
 Independent identity: `f0b484df-fa35-4a3e-889e-3d95402bf116`; directory inode
 `12281585`; created
 `2026-10-13T18:35:33.185636+00:00`. The receipt binds repository,
@@ -236,7 +236,7 @@ D3/D5 PARTIAL; D4 BLOCKED; runtime safety UNKNOWN; semantic parity NOT_EXECUTED.
 
 CONVERSATION: Phase 08D-9 Stage 2 dependency preparation.
 MODEL: GPT-6 Codex runtime; no independent model-variant receipt.
-EXECUTION TARGET: local `/Users/ian/.codex/worktrees/3a57/Memo`. JETSTREAM ACTION: none; remains SHELVED.
+EXECUTION TARGET: local `/__memo_public__/worktree/Memo`. JETSTREAM ACTION: none; remains SHELVED.
 Date: 2026-10-13, America/Chicago.
 
 ## Authorized scope and completed preflight
@@ -346,7 +346,7 @@ as inert files, not imported by this phase.
 ## Installation and inventory
 
 Fresh environment identity: **NOT_CREATED**. The proposed repository-owned
-path is `/Users/ian/.codex/worktrees/3a57/Memo/.local/phase08d9/runtime/.venv`; its parent does not exist. No wheelhouse, requirements
+path is `/__memo_public__/worktree/Memo/.local/phase08d9/runtime/.venv`; its parent does not exist. No wheelhouse, requirements
 installation, dependency resolution, build, editable install or target pip check
 ran. Installed inventory: **0 distributions**. Installed METADATA/WHEEL/RECORD,
 ownership, isolation and pip-check results are **NOT_EXECUTED**, not PASS.

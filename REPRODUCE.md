@@ -136,3 +136,11 @@ review_dir=$(mktemp -d)
 The historical rows measure provider lifecycle surfaces. The
 [study index](data/historical/README.md) records private-original access
 prerequisites and which questions remain unresolved.
+
+Historical tests that exercise sealed R1-AV admission require the exact
+accepted source checkout. Set `MEMO_R1_AV_ACCEPTED_SOURCE` to that checkout
+when authorized to inspect it. The tests verify its original pins and use
+mocked transports. Historical V5 tests that need access-controlled manifests
+skip when those files are absent. The public Freeze v1 checks still verify
+the included original-derived and supplemental identities. They also
+check the raw original when it is supplied at its documented historical path.

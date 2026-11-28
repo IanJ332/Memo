@@ -11,7 +11,7 @@ The requested label is not independent proof of the exact model used.
 
 **HOST:** macOS x86_64; macOS 15.7.4 verified. **EXECUTION:** Codex Local.
 **WORKTREE MODE:** Enabled. **EXECUTION TARGET / WORKTREE PATH:**
-`/Users/ian/.codex/worktrees/9c4d/Memo`.
+`/__memo_public__/worktree/Memo`.
 
 **BASE SHA VERIFIED:** `cf01cd9d4a749cd012f40abcfbbccf02b99dc345`;
 assigned HEAD, primary `main`, fetched `origin/main`, and remote main agreed
@@ -32,7 +32,7 @@ downstream / RQ3 executions:** `0 / 0 / 0 / 0 / 0`.
 Public source/documentation reads and Git fetch/publication are audit actions,
 not provider or experimental model calls.
 
-**PRIMARY CHECKOUT UNCHANGED:** `/Users/ian/Desktop/Memo` remained clean on
+**PRIMARY CHECKOUT UNCHANGED:** `/__memo_public__/local-user/Desktop/Memo` remained clean on
 `main` at the required base. Fetch updates shared Git refs; it does not change
 primary checkout files, index, branch selection, or HEAD.
 
@@ -127,7 +127,7 @@ the matrices to keep important conclusions traceable.
 | H2 | [combined derived rows](../../artifacts/phase06b/supplements/derived/20261002T000350Z-c272b34d2cc3/combined-derived-runs.jsonl), Hindsight S1/S5 r1–r3, `provider_native_operations`, `retrievals`, `quiescence_evidence`; original attempt `20261001T183940Z-1fc4c4929532` | Native mutation success and recorded final retrieval outcomes/operation IDs. Derived rows do not reproduce original HTTP payloads or every terminal status. | HISTORICAL / VERIFIED |
 | H3 | [recovery review](../../artifacts/phase07/hindsight-s1-recovery-review.json), `exact_recovery_targets`, `content_identity_verification`; recovery `20261003T003809Z-7a3425bf2f4c` | Three exact current-v2 texts, hashes and parent identities match H2. Unavailable private DB/recovery files were not independently replayed; no raw recall response is supplied by this review. | HISTORICAL / VERIFIED |
 | H4 | [server context](../infrastructure/JETSTREAM2_SERVER_CONTEXT.md), compute/storage sections; [automation](../infrastructure/JETSTREAM2_AUTOMATION.md), Phase 02B-0 result; [setup](../JETSTREAM2_SETUP.md), baseline; [target config](../../configs/jetstream.json) | Cached m3.small/2-vCPU/5.78-GiB/no-GPU Ubuntu target and `/dev/sdb` identity. No current live capacity or resource measurement. | HISTORICAL / VERIFIED as cached context |
-| H5 | [supplement preflight](../../artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-preflight.json), free-byte fields; [diagnostics](../../artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-diagnostics.jsonl), line 1, `system_memory_before_provider_startup` | Historical disk free bytes and pre-OpenViking system memory. OpenViking process RSS is not a Hindsight memory measurement. | HISTORICAL / VERIFIED |
+| H5 | [supplement preflight](../../data/historical/publication-derivatives/artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-preflight.json), free-byte fields; [diagnostics](../../data/historical/publication-derivatives/artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-diagnostics.jsonl), line 1, `system_memory_before_provider_startup` | Historical disk free bytes and pre-OpenViking system memory. OpenViking process RSS is not a Hindsight memory measurement. | HISTORICAL / VERIFIED |
 
 Pinned first-party source inspection used GitHub's recursive tree at
 `f8950b0c07d9e34c76493dba802bb309f0ce60fd`. Eleven selected source files were
@@ -419,7 +419,7 @@ requiring approval, not an invisible accounting patch.
 
 ## 10. Infrastructure and storage feasibility
 
-H4 records `jisheng3`, m3.small, 2 vCPU, approximately 5.78 GiB RAM, no GPU,
+H4 records `memo-example-instance`, m3.small, 2 vCPU, approximately 5.78 GiB RAM, no GPU,
 Ubuntu 24.04 and persistent `/dev/sdb`. H1 records Hindsight service/ONNX,
 curation/revocation, restart and retained isolated environments operating
 successfully on that historical target. This supports reuse-first feasibility,

@@ -161,10 +161,10 @@
       "raw_equals_normalized": true
     },
     "persistent_database_location_contract": {
-      "host_target": "Jetstream instance jisheng3",
+      "host_target": "Jetstream instance memo-example-instance",
       "persistent_disk_volume": "/dev/sdb mount",
       "database_root_path": "<MEMLIFE_DATA_ROOT>/providers/hindsight/pg0",
-      "symlink_path": "/home/exouser/.pg0",
+      "symlink_path": "/__memo_public__/remote-user/.pg0",
       "database_url": "pg0://memlife-phase04",
       "read_only_requirement": true
     },

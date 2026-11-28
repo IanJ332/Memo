@@ -194,9 +194,9 @@ credential `empty`. It uses temperature 0, concurrency 1, one retry, no backup,
 and no guessed output-token cap. No local VLM call was made.
 
 The managed controller now provisions the Git-ignored live environment file
-at `/home/exouser/Memo/.local/phase05_openviking.env` before execution. It
+at `/__memo_public__/remote-user/Memo/.local/phase05_openviking.env` before execution. It
 creates the directory, writes exactly four required values, enforces owner
-`exouser` and mode 600, and requires no manual SSH action. Neither config values
+`memo-example-operator` and mode 600, and requires no manual SSH action. Neither config values
 nor the API-key field are serialized into manifests/results.
 
 Provider/service experiment errors now become a serialized `BLOCKED` result
@@ -219,7 +219,7 @@ canonical lifecycle capability mapping are unchanged.
 Phase 05C used exactly one managed Jetstream2 lifecycle from initial
 `SHELVED` state at live commit
 `913391b46eadde62a0d8dc7cd426f5a993ec8555`. Target identity, SSH, the live
-`/dev/sdb` mount (`/media/volume/jisheng3_volume`), persistent clean harness,
+`/dev/sdb` mount (`/__memo_public__/volume`), persistent clean harness,
 and protected mode-600 runtime configuration passed. The prepared dependency
 dry-run then returned a proposal that failed the mandatory
 `llama-cpp-python`-presence assertion:
@@ -240,7 +240,7 @@ the authoritative remote result is `NOT_RETURNED`, while the managed session
 record is `BLOCKED`.
 
 Cleanup completed: the run-owned floating IP was disassociated and deleted,
-and `jisheng3` was verified `SHELVED`. The provider venv/state/cache and dry-run
+and `memo-example-instance` was verified `SHELVED`. The provider venv/state/cache and dry-run
 artifact were retained on the persistent volume. Exact structured evidence is
 in `manifests/phase-05c-openviking-live-validation.json`; Phase 05A and 05B
 history above remains unchanged.
@@ -293,7 +293,7 @@ state. The required local preflight was clean on branch
 unshelved the exact target UUID, created and associated one owned temporary
 floating IP, synchronized the remote repository to the tested commit,
 provisioned the mode-600 runtime config, and resolved `/dev/sdb` to
-`/media/volume/jisheng3_volume`.
+`/__memo_public__/volume`.
 
 The run advanced beyond every fail-closed pre-validator gate: normalized
 dependency-plan validation, provider installation, `pip check`, OpenViking
@@ -322,7 +322,7 @@ zero, and Phase 05 is not complete.
 Cleanup completed within the managed lifecycle. The run-owned OpenViking
 process shut down, the owned floating IP was disassociated and deleted, and
 the VM was automatically shelved. A separate read-only status check then
-confirmed UUID `5baeeae7-4c29-4903-89fe-2e9df0a8eced` was `SHELVED` with no
+confirmed UUID `00000000-0000-4000-8000-000000000001` was `SHELVED` with no
 address. The provider venv, state, caches, and run artifacts were retained on
 the persistent volume. Phase 05C's original blocker and Phase 05D's repair
 remain unchanged; the exact Phase 05E record is
@@ -394,7 +394,7 @@ origin, and the remote execution checkout all tested
 `aa976a7d9b2ef37d8e8ba49b4c5091c1ec83e75e` on
 `phase-05-openviking-bringup`. The VM began `SHELVED`; the normal controller
 unshelved it, created and associated one owned temporary floating IP, used the
-live `/dev/sdb` mount at `/media/volume/jisheng3_volume`, deleted the owned IP,
+live `/dev/sdb` mount at `/__memo_public__/volume`, deleted the owned IP,
 and automatically returned the VM to `SHELVED`. There was no live repair and
 no second execution.
 

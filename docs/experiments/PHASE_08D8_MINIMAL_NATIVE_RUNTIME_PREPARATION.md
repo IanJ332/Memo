@@ -11,7 +11,7 @@ implemented. Runtime safety UNKNOWN; D3 PARTIAL, D4 BLOCKED, D5 PARTIAL.**
 
 CONVERSATION: Phase 08D-8 bounded adaptive native source closure. MODEL: GPT-6
 Codex runtime; no independent model-variant receipt. EXECUTION TARGET: assigned
-local worktree `/Users/ian/.codex/worktrees/b648/Memo`. JETSTREAM ACTION: none;
+local worktree `/__memo_public__/worktree/Memo`. JETSTREAM ACTION: none;
 remains SHELVED without querying infrastructure.
 
 The attached execution request authorized adaptive acquisition of required
@@ -244,7 +244,7 @@ D5 PARTIAL; startup gate unchanged. Stop for independent review.**
 
 CONVERSATION: Phase 08D-8 remaining native source closure. MODEL: GPT-6 Codex
 runtime; no independent model-variant receipt. EXECUTION TARGET: assigned local
-worktree `/Users/ian/.codex/worktrees/b648/Memo`. JETSTREAM ACTION: none; remains
+worktree `/__memo_public__/worktree/Memo`. JETSTREAM ACTION: none; remains
 SHELVED without infrastructure queries.
 
 The clean review branch was verified at exactly
@@ -385,7 +385,7 @@ D5 PARTIAL; startup gate unchanged. Stop for independent review.**
 
 CONVERSATION: Phase 08D-8 expanded pinned source inspection. MODEL: GPT-6 Codex
 runtime; no independent model-variant receipt. EXECUTION TARGET: assigned local
-worktree `/Users/ian/.codex/worktrees/b648/Memo`. JETSTREAM ACTION: none; remains
+worktree `/__memo_public__/worktree/Memo`. JETSTREAM ACTION: none; remains
 SHELVED without infrastructure queries.
 
 The continuation verified clean branch `phase-08d8-native-runtime-preparation`
@@ -550,7 +550,7 @@ review.**
 
 CONVERSATION: Phase 08D-8 authorized pinned source inspection. MODEL: GPT-6
 Codex runtime; no independent model-variant receipt. EXECUTION TARGET: assigned
-local worktree `/Users/ian/.codex/worktrees/b648/Memo`. JETSTREAM ACTION: none;
+local worktree `/__memo_public__/worktree/Memo`. JETSTREAM ACTION: none;
 remains SHELVED without infrastructure queries. Date: 2026-10-12,
 America/Chicago.
 
@@ -747,7 +747,7 @@ native import/construction/method test is authorized by this report.**
 
 CONVERSATION: Phase 08D-8 minimal native runtime preparation. MODEL: GPT-6
 Codex runtime; no independent model-variant receipt. EXECUTION TARGET: assigned
-local worktree `/Users/ian/.codex/worktrees/b648/Memo`. JETSTREAM ACTION: none;
+local worktree `/__memo_public__/worktree/Memo`. JETSTREAM ACTION: none;
 remains SHELVED without querying infrastructure. Date: 2026-10-12,
 America/Chicago.
 
@@ -1081,7 +1081,7 @@ was attempted here because the existing verified artifacts do not suffice.
 ## Authorized verification results and readiness
 
 Verification used the existing repository SDK interpreter at
-`/Users/ian/.codex/worktrees/2373/Memo/.local/phase08d7/runtime/.venv/bin/python`
+`/__memo_public__/worktree/Memo/.local/phase08d7/runtime/.venv/bin/python`
 with `-I -B`, an empty environment, and macOS
 `(version 1)(allow default)(deny network*)`. Python audit self-tests rejected
 socket creation and DNS before syscalls; subsequent imports attempted neither.
@@ -1113,7 +1113,7 @@ tracked receipt comes from the final verifier.
 To reproduce artifact verification where the same explicitly named ignored
 inputs still exist, use the verifier with `--source-cache /private/tmp/hindsight_audit`,
 `--pinned-tree /private/tmp/phase08d5-pinned-tree.json`,
-`--metadata-root /Users/ian/.codex/worktrees/2373/Memo/.local/phase08d7`, and
+`--metadata-root /__memo_public__/worktree/Memo/.local/phase08d7`, and
 `--output <new-exclusive-receipt-path>`, under the interpreter/profile above.
 The guard-test script accepts the same arguments. Neither script acquires
 inputs. Missing inputs fail; a clean checkout is not claimed self-sufficient.

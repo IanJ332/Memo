@@ -121,6 +121,12 @@ def main():
     for study in manifest['datasets']:
         for path in study['paths']:
             require((ROOT / path).exists(), 'missing evidence path: ' + path)
+    projection = manifest.get('public_projection')
+    if projection:
+        publication = read(ROOT / projection['manifest_path'])
+        verify_files({item['publication_path']: item['publication_sha256'] for item in publication['transformed_files']})
+        require(len(publication['classified_findings']) == publication['original_findings'] == 99,
+                'publication disposition count')
     data = read(DATA / 'dataset.json')
     final = summarize(data)
     require(final == read(DATA / 'summary.json') and format_csv(data['rows']) == (DATA / 'dataset.csv').read_text(),

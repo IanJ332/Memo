@@ -14,8 +14,8 @@
     "managed_session_artifact": "runtime_reports/phase-05-openviking-session.json"
   },
   "managed_lifecycle": {
-    "instance": "jisheng3",
-    "uuid": "5baeeae7-4c29-4903-89fe-2e9df0a8eced",
+    "instance": "memo-example-instance",
+    "uuid": "00000000-0000-4000-8000-000000000001",
     "initial_state": "SHELVED",
     "opened_by_this_run": true,
     "unshelve_success": true,
@@ -27,16 +27,16 @@
     "second_live_run": false
   },
   "remote_execution": {
-    "repository": "/home/exouser/Memo",
+    "repository": "/__memo_public__/remote-user/Memo",
     "branch": "phase-05-openviking-bringup",
     "tested_head": "aa976a7d9b2ef37d8e8ba49b4c5091c1ec83e75e",
     "remote_tree_clean": true,
     "volume_device": "/dev/sdb",
-    "volume_mount": "/media/volume/jisheng3_volume",
-    "memlife_data_root": "/media/volume/jisheng3_volume/memlife"
+    "volume_mount": "/__memo_public__/volume",
+    "memlife_data_root": "/__memo_public__/volume/memlife"
   },
   "environment": {
-    "provider_venv": "/media/volume/jisheng3_volume/memlife/venvs/openviking-0.4.22",
+    "provider_venv": "/__memo_public__/volume/memlife/venvs/openviking-0.4.22",
     "reuse_expected_from_phase05e": true,
     "reuse_flag_serialized": false,
     "openviking": "0.4.22 (fail-closed metadata gate passed)",
@@ -51,7 +51,7 @@
     "model": "bge-small-zh-v1.5-f16",
     "dimension": 512,
     "runtime": "CPU-only llama-cpp-python",
-    "cache": "/media/volume/jisheng3_volume/memlife/model_cache/openviking/embedding",
+    "cache": "/__memo_public__/volume/memlife/model_cache/openviking/embedding",
     "load_result": "PASS (readiness check embedding=ok)"
   },
   "service": {

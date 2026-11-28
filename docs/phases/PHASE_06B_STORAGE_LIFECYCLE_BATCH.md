@@ -108,9 +108,9 @@ The local preparation verified the frozen configuration-hash evidence:
 
 ## Managed lifecycle and cleanup
 
-The lifecycle began with `jisheng3` (`5baeeae7-4c29-4903-89fe-2e9df0a8eced`)
+The lifecycle began with `memo-example-instance` (`00000000-0000-4000-8000-000000000001`)
 SHELVED. It unshelved the VM, created and associated one owned temporary
-floating IP, verified `/dev/sdb` at `/media/volume/jisheng3_volume`, synchronized
+floating IP, verified `/dev/sdb` at `/__memo_public__/volume`, synchronized
 the exact prepared commit, and stopped at the remote freeze hash gate.
 
 The controller then disassociated and deleted the owned floating IP, shelved

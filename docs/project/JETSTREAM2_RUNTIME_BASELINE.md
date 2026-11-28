@@ -6,11 +6,11 @@ recorded the final lifecycle SHELVED_OFFLOADED → ACTIVE → SHELVED on Novembe
 scientific outcomes and preservation details. This newer observation supersedes
 older September mount and state assumptions; recheck dynamic properties before use.
 
-The observed existing `jisheng3` instance in project `CIS261698` on
-Jetstream2/Exosphere ran Ubuntu 24.04 x86_64; the remote user was `exouser`.
+The observed existing `memo-example-instance` instance in project `memo-example-project` on
+Jetstream2/Exosphere ran Ubuntu 24.04 x86_64; the remote user was `memo-example-operator`.
 Persistent `/dev/sdb` was ext4, UUID
 `979b8eac-118a-44f1-aba1-56ce136c8cb8`, mounted at
-`/media/volume/jisheng3_volume_2`. Never format it. The accepted Linux runtime
+`/__memo_public__/volume`. Never format it. The accepted Linux runtime
 reported Python 3.12.3, SQLite 3.45.1 and OpenSSL 3.0.13. The last inference
 used Jetstream2 Direct's `qwen-3.8-27b` chat-completions endpoint, with thinking
 explicitly disabled under the V3 contract. Coding-agent choice does not change a

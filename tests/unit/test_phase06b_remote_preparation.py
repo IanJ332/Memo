@@ -74,13 +74,10 @@ def test_explicit_harness_environment_is_forwarded_to_remote_launch(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     module = _controller_module()
-    monkeypatch.setenv(
-        "PHASE06B_HARNESS_VENV",
-        "/media/volume/jisheng3_volume/memlife/venvs/phase 06b explicit",
-    )
+    venv = "/memo-fixtures/volume/memlife/venvs/phase 06b explicit"
+    monkeypatch.setenv("PHASE06B_HARNESS_VENV", venv)
     command = module._remote_batch_command("a" * 40, ATTEMPT_ONE)
-    assert "PHASE06B_HARNESS_VENV='/media/volume/" in command
-    assert "phase 06b explicit'" in command
+    assert f"PHASE06B_HARNESS_VENV='{venv}'" in command
     assert f"PHASE06B_ATTEMPT_ID={ATTEMPT_ONE}" in command
 
 

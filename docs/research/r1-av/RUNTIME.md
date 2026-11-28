@@ -42,7 +42,7 @@ model admission. An unsuccessful manipulation remains observed exposure, not a
 license to repair or rerun.
 
 On October 26, 2026, an offline read-only `connect_sources(...).verify()` check
-passed against the existing private `/Users/ian/.codex/worktrees/3109/Memo`
+passed against the existing private `/__memo_public__/worktree/Memo`
 closure and its retained qualification artifacts. This is source/dependency and
 custody verification, not a current Docker, endpoint, instance or provider probe.
 No live operation follows from it. Public reproduction may lack this private

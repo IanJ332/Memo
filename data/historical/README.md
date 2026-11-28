@@ -39,3 +39,13 @@ associated reports.
 The adoption of current Host custody in the final application follows these
 findings. Each historical population keeps its original status and
 denominators. See the [research narrative](../../research/RESEARCH.md).
+
+## Public evidence derivatives
+
+The [publication disposition](PUBLICATION_DERIVATIVES.json) maps every changed
+historical blob to its original Git identity, original SHA-256 and public
+SHA-256. It identifies the copies with generalized infrastructure or
+personal filesystem data. The four historical artifact derivatives have
+separate paths. Where a legacy operational manifest needs the original bytes,
+use the preserved original identified by the manifest. The released
+Freeze v1 scientific contract and the archived combined run rows remain exact.

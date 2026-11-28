@@ -306,7 +306,7 @@ is no majority voting and no replacement of errors.
   verified `SHELVED` with no external address; no retry attempted.
 - Original coverage plus supplement coverage combined is **42 / 42 / 41 / 1 / 0** and OpenViking S0 r2
   remains the frozen `ERROR`.
-- Evidence: `artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-result.json`.
+- Evidence: `data/historical/publication-derivatives/artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-result.json`.
 
 ## Phase 06B Closeout — Final Storage-Batch Inventory
 

@@ -40,7 +40,7 @@ COMPLETE_RECONCILED`). Model identity and endpoint were correct in all three.
 ## Consumed reservations
 
 Canonical ledger, unchanged path and identity across all three runs:
-`/media/volume/jisheng3_volume_2/memo-phase2b5-20261102T193828Z/governance/first-cell-reservations.sqlite`.
+`/__memo_public__/volume/memo-phase2b5-20261102T193828Z/governance/first-cell-reservations.sqlite`.
 Integrity `ok`, schema `(protocol TEXT PRIMARY KEY, cell TEXT)`, seven rows
 total after the V6 run:
 
@@ -162,7 +162,7 @@ performed solely to recreate a PR; the commit content is unaffected.
 
 ## Resource state
 
-VM `5baeeae7-4c29-4903-89fe-2e9df0a8eced` (`jisheng3`) lifecycle for the V6 run:
+VM `00000000-0000-4000-8000-000000000001` (`memo-example-instance`) lifecycle for the V6 run:
 `SHELVED_OFFLOADED → ACTIVE → SHELVED`, final state `SHELVED` confirmed.
 Task-owned floating IP `a7c5e554-83bc-420c-9311-0bc00aa76770` deleted. Persistent
 volume `/dev/sdb` (UUID `979b8eac-118a-44f1-aba1-56ce136c8cb8`) untouched;

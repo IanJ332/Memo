@@ -9,7 +9,7 @@ import subprocess
 from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
 
-REMOTE_REPO = "/home/exouser/Memo"
+REMOTE_REPO = "/__memo_public__/remote-user/Memo"
 BRANCH = "phase-04-hindsight-bringup"
 RESULT_PREFIX = "PHASE04_RESULT_B64="
 LOCAL_RESULT = Path(__file__).resolve().parents[2] / "runtime_reports" / "phase-04-hindsight" / "result.json"

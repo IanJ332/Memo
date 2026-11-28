@@ -44,7 +44,7 @@
     "forbidden_packages": []
   },
   "openviking_environment": {
-    "path": "/media/volume/jisheng3_volume/memlife/venvs/openviking-0.4.22",
+    "path": "/__memo_public__/volume/memlife/venvs/openviking-0.4.22",
     "python": "3.12.3 target; provider-venv patch string not serialized",
     "pip": "NOT_RETURNED",
     "openviking": "0.4.22 verified before service startup",
@@ -54,8 +54,8 @@
     "retained": true
   },
   "jetstream": {
-    "instance_name": "jisheng3",
-    "instance_uuid": "5baeeae7-4c29-4903-89fe-2e9df0a8eced",
+    "instance_name": "memo-example-instance",
+    "instance_uuid": "00000000-0000-4000-8000-000000000001",
     "initial_state": "SHELVED",
     "unshelve": "PASS",
     "temporary_floating_ip_created": true,
@@ -70,25 +70,25 @@
     "python": "3.12.3",
     "volume_device": "/dev/sdb",
     "filesystem": "ext4 (persistent context; filesystem value not repeated in the run payload)",
-    "mount": "/media/volume/jisheng3_volume",
+    "mount": "/__memo_public__/volume",
     "volume_capacity": "49G",
-    "memlife_data_root": "/media/volume/jisheng3_volume/memlife",
+    "memlife_data_root": "/__memo_public__/volume/memlife",
     "free_space_before_after": "NOT_RETURNED",
     "remote_sync": "PASS",
     "remote_execution_head": "8104aa682650393a9d36c881c7224721ff7bc252"
   },
   "protected_runtime_config": {
-    "path": "/home/exouser/Memo/.local/phase05_openviking.env",
-    "owner": "exouser",
+    "path": "/__memo_public__/remote-user/Memo/.local/phase05_openviking.env",
+    "owner": "memo-example-operator",
     "mode": "600",
     "automatic_provisioning": "PASS",
     "contents_serialized": false
   },
   "provider_paths": {
-    "state": "/media/volume/jisheng3_volume/memlife/providers/openviking",
-    "config": "/media/volume/jisheng3_volume/memlife/providers/openviking/ov.conf",
-    "embedding_cache": "/media/volume/jisheng3_volume/memlife/model_cache/openviking/embedding",
-    "run_root": "/media/volume/jisheng3_volume/memlife/runs/phase-05-openviking",
+    "state": "/__memo_public__/volume/memlife/providers/openviking",
+    "config": "/__memo_public__/volume/memlife/providers/openviking/ov.conf",
+    "embedding_cache": "/__memo_public__/volume/memlife/model_cache/openviking/embedding",
+    "run_root": "/__memo_public__/volume/memlife/runs/phase-05-openviking",
     "config_mode": "600 by tracked writer",
     "config_hash": "NOT_RETURNED"
   },
