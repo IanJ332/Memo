@@ -120,3 +120,19 @@ first. Extensions can veto ALLOW.
 Add rule tests under `tests/nlip_phase1/` with the existing synthetic fixture
 and sink. Add native adapter regressions under `tests/nlip_phase2a/` with a
 mocked transport. Add separate fixture identities for new scientific coverage.
+
+## Historical Freeze v1 source reconciliation
+
+Read the committed original-derived, supplement and combined JSONL rows.
+This command checks exact per-run identity and equality across the sources
+and preserves the original OpenViking S0 r2 error.
+
+~~~sh
+review_dir=$(mktemp -d)
+.venv/bin/python -I -B scripts/research/summarize_lifecycle_history.py \
+  --output "$review_dir/freeze-v1.json"
+~~~
+
+The historical rows measure provider lifecycle surfaces. The
+[study index](data/historical/README.md) records private-original access
+prerequisites and which questions remain unresolved.

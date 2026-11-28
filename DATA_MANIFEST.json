@@ -486,6 +486,49 @@
         "original_raw": "PRIVATE_ARCHIVE",
         "registration_identities_in": "docs/project/PHASE2_PUBLICATION.md"
       }
+    },
+    {
+      "study_id": "FREEZE-V1-LIFECYCLE",
+      "research_question": "What lifecycle behavior is visible in qualified native provider surfaces?",
+      "source_revision": "231235e11ba5b4a86504cb414bb411f246933c37",
+      "source_revision_kind": "read-only reconciliation implementation; tested run revisions are in each evidence row",
+      "paths": [
+        "experiments/freeze/experiment-freeze-v1.json",
+        "artifacts/phase06b/derived/20261001T183940Z-1fc4c4929532/freeze-v1-raw-runs.provenance-repaired.jsonl",
+        "artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-raw-runs.jsonl",
+        "artifacts/phase06b/supplements/derived/20261002T000350Z-c272b34d2cc3/combined-derived-runs.jsonl"
+      ],
+      "observation_counts": {
+        "registered_rows": 42,
+        "native_outcome_counts": {
+          "ERROR": 1,
+          "SUCCESS": 41
+        },
+        "rq3_calls": 0
+      },
+      "schema": "Historical per-run JSONL and attempt-scoped provenance",
+      "conditions": [
+        "Mem0",
+        "Hindsight",
+        "OpenViking"
+      ],
+      "measurement_units": [
+        "registered run",
+        "provider outcome"
+      ],
+      "environment": "Original and supplemental qualified provider phases; exact source, attempt and origin per row.",
+      "reproduction": "python offline reader scripts/research/summarize_lifecycle_history.py --output NEW_JSON; see REPRODUCE.md.",
+      "limitations": "The original OpenViking S0 r2 ERROR is retained. Counts do not establish selected context, model effects or physical erasure.",
+      "release_classification": "PUBLIC_DERIVATIVE_ONLY",
+      "evidence": {
+        "freeze_sha256": "0e02a86deb1864ecfc0627d4f313642454101b73fa02acdbe6bbc34479fd349b",
+        "published_inputs_sha256": {
+          "artifacts/phase06b/derived/20261001T183940Z-1fc4c4929532/freeze-v1-raw-runs.provenance-repaired.jsonl": "84f0ac4e0b96730a0b59999573fce2c3e00b5e568bc831b6171e29544fbe2b7c",
+          "artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-raw-runs.jsonl": "435fd4a78b7748f3f3972fe64be811bbbf07dac30931a6034b171c2ff1d46ea4",
+          "artifacts/phase06b/supplements/derived/20261002T000350Z-c272b34d2cc3/combined-derived-runs.jsonl": "e07fff3d91b2211d72549d2985f61c304378eeb465c7bc8f1967387197b3513e"
+        },
+        "original_raw": "PRIVATE_ARCHIVE where retained; provenance repairs and supplement are distinct."
+      }
     }
   ],
   "sha256": {
@@ -528,7 +571,10 @@
     "docs/research/q1-downstream-custody-20261028/DOWNSTREAM_REPLAY.json": "1d91e7431d471043a86c5fc8649851a9e1769ab4a61805f9ff0e02169a747832",
     "CITATION.cff": "d13e6d1ac81332820720f8271443f86d31bc4dfbfddb5cd67fea754a0cb95751",
     "research/literature/REFERENCES.bib": "c784c729c5c7224fba4d32752828deaab09c5e60f3883efe52a89e17a3634567",
-    "research/literature/PAPER_REGISTRY.csv": "5dc46ef06fb954c0b0ee08f2e054c01a5d1f2dbfb06d1ba65b6904633a79113c"
+    "research/literature/PAPER_REGISTRY.csv": "5dc46ef06fb954c0b0ee08f2e054c01a5d1f2dbfb06d1ba65b6904633a79113c",
+    "artifacts/phase06b/derived/20261001T183940Z-1fc4c4929532/freeze-v1-raw-runs.provenance-repaired.jsonl": "84f0ac4e0b96730a0b59999573fce2c3e00b5e568bc831b6171e29544fbe2b7c",
+    "artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-raw-runs.jsonl": "435fd4a78b7748f3f3972fe64be811bbbf07dac30931a6034b171c2ff1d46ea4",
+    "artifacts/phase06b/supplements/derived/20261002T000350Z-c272b34d2cc3/combined-derived-runs.jsonl": "e07fff3d91b2211d72549d2985f61c304378eeb465c7bc8f1967387197b3513e"
   },
   "claim_bindings": [
     {
