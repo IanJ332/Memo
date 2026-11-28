@@ -7,11 +7,11 @@ identity so direct callers cannot admit another instance.
 """
 from .protocol import need
 
-INSTANCE = '5baeeae7-4c29-4903-89fe-2e9df0a8eced'
+INSTANCE = '00000000-0000-4000-8000-000000000001'
 
 
 def verify_flavor(cloud, server):
-    need(server['id'] == INSTANCE and server['name'] == 'jisheng3'
+    need(server['id'] == INSTANCE and server['name'] == 'memo-example-instance'
          and server['tenant_id'] == cloud.project == cloud.grant['expected_keystone_project_id']
          and server['user_id'] == cloud.grant['expected_keystone_user_id'],
          'EXACT_SERVER_PROJECT_IDENTITY')

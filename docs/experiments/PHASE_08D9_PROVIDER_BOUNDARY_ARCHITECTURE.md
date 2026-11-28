@@ -6,7 +6,7 @@ D3 PARTIAL; D4 BLOCKED; D5 PARTIAL.**
 
 CONVERSATION: Phase 08D-9 provider boundary architecture design review.
 MODEL: GPT-6 Codex runtime; no independent model-variant receipt.
-EXECUTION TARGET: local worktree `/Users/ian/.codex/worktrees/812d/Memo`,
+EXECUTION TARGET: local worktree `/__memo_public__/worktree/Memo`,
 documentation only. JETSTREAM ACTION: none; remains SHELVED without querying
 infrastructure. Date: 2026-10-13, America/Chicago.
 

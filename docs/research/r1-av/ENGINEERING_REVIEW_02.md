@@ -5,7 +5,7 @@ Reviewer `/root/engineering_review`, separate from implementation authors, Octob
 Independent focused command:
 
 ```sh
-MEMLIFE_R1_TEST_ACCEPTED_ROOT=/Users/ian/.codex/worktrees/3109/Memo /Users/ian/.codex/worktrees/424f/Memo/.venv/bin/python -I -B -m pytest -q tests/research/test_r1_av.py tests/research/test_r1_av_runtime.py tests/research/test_r1.py tests/research/test_r1_access_compat.py tests/research/test_r1_volume_admission.py
+MEMLIFE_R1_TEST_ACCEPTED_ROOT=/__memo_public__/worktree/Memo /__memo_public__/worktree/Memo/.venv/bin/python -I -B -m pytest -q tests/research/test_r1_av.py tests/research/test_r1_av_runtime.py tests/research/test_r1.py tests/research/test_r1_access_compat.py tests/research/test_r1_volume_admission.py
 ```
 
 Result: **130 passed, 20 subtests passed, zero failed/errors/skipped** in 17.53 seconds. These are deterministic engineering controls, not scientific observations. An initial invocation's remaining output was not captured by the review tool wrapper; the bounded command was repeated to obtain this complete result. No passing-count inflation is claimed.

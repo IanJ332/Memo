@@ -5,15 +5,15 @@ Last verified: 2026-09-28 by the Phase 02B-0 automated live acceptance cycle.
 ## Sanitized identity and compute
 
 - Platform: Jetstream2 / Exosphere
-- Allocation/project: `CIS261698`
-- Instance: `jisheng3`
-- Server UUID: `5baeeae7-4c29-4903-89fe-2e9df0a8eced`
+- Allocation/project: `memo-example-project`
+- Instance: `memo-example-instance`
+- Server UUID: `00000000-0000-4000-8000-000000000001`
 - Flavor: `m3.small`
 - Compute: 2 vCPU, approximately 5.78 GiB RAM, no GPU
 - OS: Ubuntu 24.04.x
-- Remote user: `exouser`
-- Repository: `/home/exouser/Memo`
-- DNS hostname: `jisheng3.cis261698.projects.jetstream-cloud.org`
+- Remote user: `memo-example-operator`
+- Repository: `/__memo_public__/remote-user/Memo`
+- DNS hostname: `memo-history.example.invalid`
 
 Numeric public addresses are ephemeral and are released while the instance is
 shelved. Never store or hardcode one. Query OpenStack networking on every run,
@@ -31,8 +31,8 @@ runtime_root="${actual_mount}/memlife"
 ```
 
 The 2026-09-28 live probe resolved `/dev/sdb` to
-`/media/volume/jisheng3_volume`, reported `49G` capacity, and derived
-`/media/volume/jisheng3_volume/memlife` as the MemLife data root. A future live
+`/__memo_public__/volume`, reported `49G` capacity, and derived
+`/__memo_public__/volume/memlife` as the MemLife data root. A future live
 `findmnt` result supersedes this cached value.
 
 Do not format, detach, or migrate `/dev/sdb` as part of lifecycle automation.
@@ -40,12 +40,12 @@ Phase 02B-0 did not create provider data or the derived MemLife directory.
 
 ## Runtime and safety policy
 
-Keep source and lightweight configuration under `/home/exouser/Memo`. Put
+Keep source and lightweight configuration under `/__memo_public__/remote-user/Memo`. Put
 datasets, model caches, databases, logs, traces, and large experiment artifacts
 under the dynamically derived MemLife runtime root. The root disk is small; do
 not perform broad cleanup to reclaim it.
 
-Use `/home/exouser/Memo/.venv/bin/python` for project Python work. Never install
+Use `/__memo_public__/remote-user/Memo/.venv/bin/python` for project Python work. Never install
 project dependencies globally or with `pip install --user`.
 
 Exosphere manages Guacamole Docker containers on this VM. Never run Docker
@@ -69,7 +69,7 @@ From the repository root on Windows:
 
 The acceptance command discovers the external network before unshelving,
 records lifecycle and floating-IP ownership separately, and associates a new
-temporary IP only with jisheng3's exact port. Cleanup disassociates and deletes
+temporary IP only with memo-example-instance's exact port. Cleanup disassociates and deletes
 only a floating IP created by that same run. The VM is auto-shelved only when
 the same run changed it from `SHELVED` to `ACTIVE`.
 
@@ -84,7 +84,7 @@ The authorized corrective cycle is `PASS`:
 - Temporary floating IP allocation and exact-port association: pass
 - External address visibility: pass; numeric address not persisted
 - TCP 22: pass in 0.049 seconds
-- Public-key SSH and identity (`exouser` / `jisheng3`): pass
+- Public-key SSH and identity (`memo-example-operator` / `memo-example-instance`): pass
 - Read-only repository, Python, and storage probe: pass
 - Owned floating-IP disassociation, deletion, and absence verification: pass
 - Final state: `SHELVED`

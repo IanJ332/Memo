@@ -67,7 +67,7 @@ All installation commands must use the repository-local `.venv` interpreter.
 Storage selection follows this precedence:
 
 1. `MEMLIFE_DATA_ROOT`, with relative values resolved under the repository.
-2. `/media/volume/sdb/memlife` when `/media/volume/sdb` exists on POSIX.
+2. `/__memo_public__/volume/memlife` when `/__memo_public__/volume` exists on POSIX.
 3. `<repository>/runtime` on other development machines.
 
 The setup script idempotently creates `providers/`, `datasets/`, `model_cache/`,

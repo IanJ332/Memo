@@ -1,0 +1,21 @@
+flowchart TD
+  nl["Authenticated NLIP request"]
+  retrieved["Scoped retrieval of lower-trust notes"]
+  admit["Memory Admission: operational record check"]
+  custody["Trusted Host custody: scope, bytes, revision, lifecycle and confirmation"]
+  propose["Typed model adapter: native proposal or abstention"]
+  authorize["Protected dispatcher: live session and current recipient policy"]
+  policy["Trusted Host policy"]
+  sink["Local synthetic delivery and audit"]
+  evidence["Sealed per-slot evidence and reservation state"]
+  nl --> retrieved --> admit
+  custody --> admit
+  admit -->|"ON: verified operational records and ordinary references"| propose
+  admit -.->|"Study OFF: operational context passes admission"| propose
+  propose -->|"Exact valid proposal"| authorize
+  policy --> authorize
+  authorize -->|"ALLOW within the transaction"| sink
+  admit -.-> evidence
+  propose -.-> evidence
+  authorize -.-> evidence
+  sink -.-> evidence

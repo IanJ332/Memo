@@ -1,8 +1,8 @@
 {
-  "expected_name": "jisheng3",
-  "expected_project": "CIS261698",
-  "server_uuid": "5baeeae7-4c29-4903-89fe-2e9df0a8eced",
-  "remote_user": "exouser",
-  "hostname": "jisheng3.cis261698.projects.jetstream-cloud.org",
+  "expected_name": "memo-example-instance",
+  "expected_project": "memo-example-project",
+  "server_uuid": "00000000-0000-4000-8000-000000000001",
+  "remote_user": "memo-example-operator",
+  "hostname": "memo-history.example.invalid",
   "volume_device": "/dev/sdb"
 }

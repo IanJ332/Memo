@@ -169,7 +169,7 @@ returns the original text when no successor selector is present).
 
 Qualification: `LINUX_PACKAGE_VERIFIED` and `V5_HOSTED_CLOSED_GATE_QUALIFIED`
 (closed gate enforced, buffered fixture denied, zero reservations consumed), on
-the existing `jisheng3` volume with the canonical ledger at integrity `ok`. No
+the existing `memo-example-instance` volume with the canonical ledger at integrity `ok`. No
 new empty ledger, no synthetic path substitution.
 
 Exactly one real compatibility request was then sent and its reservation is

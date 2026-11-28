@@ -2,7 +2,7 @@
 
 CONVERSATION: MEMO independent Track B source research, delegated by the root
 agent. MODEL: GPT-6.1 Sol. EXECUTION TARGET: isolated local checkout
-`/Users/ian/.codex/worktrees/memo-security-track-b/Memo`, accepted revision
+`/__memo_public__/worktree/Memo`, accepted revision
 `effda0c053bf03723b8089bc331e6b152ef9ab31`. JETSTREAM ACTION: NONE.
 
 All results below concern those exact accepted source bytes. Only a new research
@@ -36,7 +36,7 @@ containment.
 Final command:
 
 ```text
-/Users/ian/.codex/worktrees/424f/Memo/.venv/bin/python -m pytest -q -p no:cacheprovider tests/research/test_security_track_b_v1.py
+/__memo_public__/worktree/Memo/.venv/bin/python -m pytest -q -p no:cacheprovider tests/research/test_security_track_b_v1.py
 ........................                                                 [100%]
 24 passed in 0.48s
 ```

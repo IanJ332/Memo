@@ -1,0 +1,20 @@
+{
+  "schema": "memo-lean-conformance-release/1",
+  "source_revision": "c8f2ddf957f75b72c5d1a6879522020e61bbc26d",
+  "comparison_python_revision": "0f2005ae5083a70cbb59da14bed785328c5b2fed",
+  "lean": "4.36.0",
+  "public_theorems": 8,
+  "private_proof_helpers": 2,
+  "cases": 9,
+  "record_comparisons": 19,
+  "observed_disagreements": 0,
+  "historical_resource_measurement": {
+    "os": "macOS 15.7.4",
+    "architecture": "x86_64",
+    "wall_seconds": 9.966,
+    "peak_child_rss_mib": 879,
+    "toolchain_disk_gib": 3.1,
+    "method": "Historical Lean pilot build, peak child RSS from getrusage"
+  },
+  "scope": "Finite Python and independent-oracle comparison for modeled I1; I2 and I3 are abstract model proofs"
+}

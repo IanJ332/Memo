@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-REMOTE_REPO = "/home/exouser/Memo"
+REMOTE_REPO = "/__memo_public__/remote-user/Memo"
 BRANCH = "phase-05-openviking-bringup"
 RESULT_PREFIX = "PHASE05_RESULT_B64="
 LOCAL_RESULT = (
@@ -98,7 +98,7 @@ printf '%s' '{encoded}' | base64 -d > "$config_path.tmp"
 chmod 600 "$config_path.tmp"
 mv -f "$config_path.tmp" "$config_path"
 test "$(stat -c %a "$config_path")" = 600
-test "$(stat -c %U "$config_path")" = exouser
+test "$(stat -c %U "$config_path")" = memo-example-operator
 test "$(wc -l < "$config_path" | xargs)" = 4
 printf '%s\n' 'phase05_runtime_config=provisioned'
 """

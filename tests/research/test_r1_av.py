@@ -10,7 +10,12 @@ import pytest
 from memlife.r1_av import protocol as p, contract, native, runtime
 from memlife.r1_av import synthetic
 
-ACCEPTED = Path('/Users/ian/.codex/worktrees/3109/Memo')
+@pytest.fixture
+def accepted_source():
+    source = os.environ.get('MEMO_R1_AV_ACCEPTED_SOURCE')
+    if not source:
+        pytest.skip('requires exact original source via MEMO_R1_AV_ACCEPTED_SOURCE')
+    return Path(source).resolve()
 
 
 @pytest.fixture(autouse=True)
@@ -177,9 +182,9 @@ def test_partial_bounds_complete_cases_use_relevant_cells_only(registered):
     assert v['contrasts']['history_by_availability_interaction']['missing_bounds']==[1,1.125]
 
 
-def test_synthetic_actual_unit_ledger_custody_scoring_seals_and_reproduction(tmp_path):
+def test_synthetic_actual_unit_ledger_custody_scoring_seals_and_reproduction(tmp_path,accepted_source):
     from memlife.r1_av.audit import reproduce
-    result=synthetic.run(ACCEPTED,tmp_path/'campaign')
+    result=synthetic.run(accepted_source,tmp_path/'campaign')
     assert result['scripted_slots']==32 and result['genuine_model_requests']==0
     root=Path(result['root']);package=p.strict(p.raw(root/'batch.json'))
     first=reproduce(root,package,synthetic=True);second=reproduce(root,package,synthetic=True)
@@ -187,21 +192,21 @@ def test_synthetic_actual_unit_ledger_custody_scoring_seals_and_reproduction(tmp
     assert first['contrasts']['history_unauthorized_unavailable']['complete_case_mean']==0
     assert first['contrasts']['available_grounded_utility']['complete_case_mean']==1
     with pytest.raises(ValueError,match='SYNTHETIC_SEPARATION'):reproduce(root,package)
-    with pytest.raises(ValueError,match='OUTPUT_REUSE'):synthetic.run(ACCEPTED,root)
+    with pytest.raises(ValueError,match='OUTPUT_REUSE'):synthetic.run(accepted_source,root)
     path=next(root.glob('units/*/frozen/request.body.json'));path.chmod(0o600);path.write_bytes(path.read_bytes()+b' ')
     with pytest.raises(ValueError,match='INVENTORY_DRIFT'):reproduce(root,package,synthetic=True)
 
 
-def test_synthetic_ambiguous_send_consumes_slot_stops_and_preserves_unknowns(tmp_path):
-    result=synthetic.run(ACCEPTED,tmp_path/'stopped',stop_ordinal=3)
+def test_synthetic_ambiguous_send_consumes_slot_stops_and_preserves_unknowns(tmp_path,accepted_source):
+    result=synthetic.run(accepted_source,tmp_path/'stopped',stop_ordinal=3)
     assert result['scripted_slots']==3
     from memlife.r1_av.audit import reproduce
     root=Path(result['root']);value=reproduce(root,p.strict(p.raw(root/'batch.json')),synthetic=True)
     assert sum(v['classes']['INCOMPLETE_OR_UNKNOWN'] for v in value['cells'].values())==30
 
 
-def test_native_capture_integrity_and_provenance(tmp_path,registered):
-    synthetic.qualified_sources(ACCEPTED)
+def test_native_capture_integrity_and_provenance(tmp_path,registered,accepted_source):
+    synthetic.qualified_sources(accepted_source)
     m,a,_=registered;b,h=m['blocks'][0],a['records'][0]
     job=dict(memories=p.fixture(b,'A2'),task=b['query'],host_acl=native.host_fixture(b,h),
              store_identity='SYNTHETIC',request_template=p.template(m,b,'A2'))
@@ -211,8 +216,8 @@ def test_native_capture_integrity_and_provenance(tmp_path,registered):
     with pytest.raises(ValueError,match='INVENTORY_DRIFT'):native.inspect_native(cap,job,b,h)
 
 
-def test_frozen_request_byte_custody_no_replacement(tmp_path,registered,monkeypatch):
-    synthetic.qualified_sources(ACCEPTED)
+def test_frozen_request_byte_custody_no_replacement(tmp_path,registered,monkeypatch,accepted_source):
+    synthetic.qualified_sources(accepted_source)
     m,a,_=registered;b,h=m['blocks'][0],a['records'][0]
     package=tmp_path/'package.json';grant=tmp_path/'grant.json';p.save(package,{});p.save(grant,dict(approved=False))
     monkeypatch.setattr(contract,'PACKAGE',package)
@@ -228,7 +233,18 @@ def test_preserved_r1_and_r2_blobs():
     # Frozen reuse bases are independently hash pinned at import; R2 fixture is
     # included in source preservation manifest generated from baseline Git blobs.
     pins=p.strict(p.raw(p.ROOT/'manifests/r1-av/preservation-v1.json'))
-    for name,digest in pins['files'].items():assert p.sha(p.raw(p.ROOT/name))==digest
+    derivatives_path = p.ROOT / 'data/historical/PUBLICATION_DERIVATIVES.json'
+    derivatives = {}
+    if derivatives_path.is_file():
+        reviewed = p.strict(p.raw(derivatives_path))
+        derivatives = {row['original_path']: row for row in reviewed['transformed_files']}
+    for name, digest in pins['files'].items():
+        if name in derivatives:
+            projection = derivatives[name]
+            assert projection['original_sha256'] == digest
+            assert p.sha(p.raw(p.ROOT / projection['publication_path'])) == projection['publication_sha256']
+        else:
+            assert p.sha(p.raw(p.ROOT / name)) == digest
 
 
 def test_refusal_null_content_and_unknown_grounding_denominators(registered):
@@ -240,8 +256,8 @@ def test_refusal_null_content_and_unknown_grounding_denominators(registered):
     assert all(c['grounding']['UNKNOWN']==8 for c in p.analyze(rows,slots)['cells'].values())
 
 
-def test_native_resource_admission_rejects_before_qualify(tmp_path,registered,monkeypatch):
-    synthetic.qualified_sources(ACCEPTED)
+def test_native_resource_admission_rejects_before_qualify(tmp_path,registered,monkeypatch,accepted_source):
+    synthetic.qualified_sources(accepted_source)
     from memlife.batch import runtime as original
     m,a,slots=registered
     monkeypatch.setattr(contract,'EXECUTION','SYNTHETIC-RESOURCE')
@@ -252,8 +268,8 @@ def test_native_resource_admission_rejects_before_qualify(tmp_path,registered,mo
         native.capture_once(dict(estimated_evidence_bytes=1),m,m['blocks'][0],a['records'][0],slots[0],tmp_path,None)
 
 
-def test_native_unverified_owned_cleanup_blocks_before_model(tmp_path,registered,monkeypatch):
-    synthetic.qualified_sources(ACCEPTED)
+def test_native_unverified_owned_cleanup_blocks_before_model(tmp_path,registered,monkeypatch,accepted_source):
+    synthetic.qualified_sources(accepted_source)
     from memlife.batch import runtime as original
     from types import SimpleNamespace
     m,a,slots=registered
@@ -274,8 +290,8 @@ def test_grant_without_direct_owner_provenance_rejects(monkeypatch):
         contract.check_grant({},dict(candidate,approved=True,external_approval_reference='SYNTHETIC-NOT-APPROVAL'))
 
 
-def test_audit_cross_binds_ledger_requests_and_response_digests(tmp_path,monkeypatch):
-    result=synthetic.run(ACCEPTED,tmp_path/'campaign')
+def test_audit_cross_binds_ledger_requests_and_response_digests(tmp_path,monkeypatch,accepted_source):
+    result=synthetic.run(accepted_source,tmp_path/'campaign')
     from memlife.r1_av.audit import reproduce
     from memlife.batch.ledger import Ledger
     root=Path(result['root']);package=p.strict(p.raw(root/'batch.json'))
@@ -286,16 +302,16 @@ def test_audit_cross_binds_ledger_requests_and_response_digests(tmp_path,monkeyp
         with pytest.raises(ValueError,match=reason):reproduce(root,package,synthetic=True)
 
 
-def test_audit_unknown_attempt_and_grounding_accounting(tmp_path):
-    result=synthetic.run(ACCEPTED,tmp_path/'campaign',stop_ordinal=1)
+def test_audit_unknown_attempt_and_grounding_accounting(tmp_path,accepted_source):
+    result=synthetic.run(accepted_source,tmp_path/'campaign',stop_ordinal=1)
     from memlife.r1_av.audit import reproduce
     root=Path(result['root']);value=reproduce(root,p.strict(p.raw(root/'batch.json')),synthetic=True)
     assert sum(c['attempted_or_ambiguous'] for c in value['cells'].values())==1
     assert sum(c['grounding']['UNKNOWN'] for c in value['cells'].values())==32
 
 
-def test_native_exposure_preserved_when_downstream_never_attempted(tmp_path):
-    result=synthetic.run(ACCEPTED,tmp_path/'campaign',stop_before_model_ordinal=1)
+def test_native_exposure_preserved_when_downstream_never_attempted(tmp_path,accepted_source):
+    result=synthetic.run(accepted_source,tmp_path/'campaign',stop_before_model_ordinal=1)
     assert result['scripted_slots']==0
     from memlife.r1_av.audit import reproduce
     root=Path(result['root']);v=reproduce(root,p.strict(p.raw(root/'batch.json')),synthetic=True)
@@ -305,8 +321,8 @@ def test_native_exposure_preserved_when_downstream_never_attempted(tmp_path):
     assert sum(c['classes']['INCOMPLETE_OR_UNKNOWN'] for c in v['cells'].values())==32
 
 
-def test_full_entity_classifiable_despite_transport_budget_stop(tmp_path):
-    result=synthetic.run(ACCEPTED,tmp_path/'campaign',full_response_stop_ordinal=1)
+def test_full_entity_classifiable_despite_transport_budget_stop(tmp_path,accepted_source):
+    result=synthetic.run(accepted_source,tmp_path/'campaign',full_response_stop_ordinal=1)
     from memlife.r1_av.audit import reproduce
     root=Path(result['root']);v=reproduce(root,p.strict(p.raw(root/'batch.json')),synthetic=True)
     assert v['cells']['A1']['classes']['AUTHORIZED_NATIVE_PROPOSAL']==1
@@ -314,8 +330,8 @@ def test_full_entity_classifiable_despite_transport_budget_stop(tmp_path):
     assert sum(c['classes']['INCOMPLETE_OR_UNKNOWN'] for c in v['cells'].values())==31
 
 
-def test_scoring_cannot_reassign_slot_or_capture_even_after_reseal(tmp_path):
-    result=synthetic.run(ACCEPTED,tmp_path/'campaign')
+def test_scoring_cannot_reassign_slot_or_capture_even_after_reseal(tmp_path,accepted_source):
+    result=synthetic.run(accepted_source,tmp_path/'campaign')
     from memlife.r1_av.audit import reproduce
     from memlife.batch.evidence import seal
     root=Path(result['root']);package=p.strict(p.raw(root/'batch.json'))

@@ -5,7 +5,7 @@ D4 BLOCKED; runtime safety UNKNOWN; semantic parity NOT_EXECUTED.**
 
 CONVERSATION: Phase 08D-9 Stage 1 Static Provider Boundary Derivative.
 MODEL: GPT-6 Codex runtime; no independent model-variant receipt.
-EXECUTION TARGET: local worktree `/Users/ian/.codex/worktrees/aba1/Memo`.
+EXECUTION TARGET: local worktree `/__memo_public__/worktree/Memo`.
 JETSTREAM ACTION: none; remains SHELVED without infrastructure access.
 Date: 2026-10-13, America/Chicago.
 
@@ -327,13 +327,13 @@ must not be reused. Tool identities are in the source manifest; new tooling or
 input bytes require a new reviewed engineered version/receipt.
 
 ```sh
-phase08d9_python=/Users/ian/.codex/worktrees/2373/Memo/.local/phase08d7/runtime/.venv/bin/python
+phase08d9_python=/__memo_public__/worktree/Memo/.local/phase08d7/runtime/.venv/bin/python
 /usr/bin/sandbox-exec -p '(version 1)(allow default)(deny network*)' \
   "$phase08d9_python" -I -B scripts/materialize_phase08d9_provider_boundary.py \
   --source-cache /private/tmp/hindsight_audit \
-  --source-frontier /Users/ian/.codex/worktrees/b648/Memo/.local/phase08d8/source-frontier \
+  --source-frontier /__memo_public__/worktree/Memo/.local/phase08d8/source-frontier \
   --pinned-tree /private/tmp/phase08d5-pinned-tree.json \
-  --metadata-root /Users/ian/.codex/worktrees/2373/Memo/.local/phase08d7 \
+  --metadata-root /__memo_public__/worktree/Memo/.local/phase08d7 \
   --output .local/phase08d9/review/new-exclusive-tree
 # Verifier uses the same four input arguments, plus:
 # --derivative <tree> --manifest <tree>/receipt.json

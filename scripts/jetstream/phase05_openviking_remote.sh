@@ -8,7 +8,7 @@ printf '%s\n' 'JETSTREAM ACTION: managed unshelve/work/collect/owned-FIP-delete/
 
 test "${MEMLIFE_AUTHORIZE_PHASE05_LIVE:-}" = YES
 
-REPO=/home/exouser/Memo
+REPO=/__memo_public__/remote-user/Memo
 LIVE_CONFIG="$REPO/.local/phase05_openviking.env"
 test -f "$LIVE_CONFIG"
 LIVE_CONFIG_MODE="$(stat -c %a "$LIVE_CONFIG")"

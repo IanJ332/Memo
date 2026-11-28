@@ -5,28 +5,28 @@
 Status: `PASS`
 
 The single authorized corrective acceptance cycle ran on 2026-09-28 UTC
-against only `jisheng3` (`5baeeae7-4c29-4903-89fe-2e9df0a8eced`). OpenStack
+against only `memo-example-instance` (`00000000-0000-4000-8000-000000000001`). OpenStack
 authentication, exact-target validation, unshelving, temporary floating-IP
 management, TCP 22, public-key SSH, the remote read-only probe, owned-resource
 cleanup, and shelving all succeeded. The final verified VM state is `SHELVED`.
 
 Read-only discovery found exactly one external network, `public`
-(`3fe22c05-6206-4db2-9a13-44f04b6796e6`). No floating IP was associated with
+(`00000000-0000-4000-8000-000000000002`). No floating IP was associated with
 the target before the cycle, so the controller allocated one temporary
-floating IP, associated it with jisheng3's exact port, and waited for both the
+floating IP, associated it with memo-example-instance's exact port, and waited for both the
 port association and server address view to agree. The numeric address was
 used only in process memory and is not stored in Git.
 
 TCP 22 was ready 0.049 seconds after address visibility. SSH succeeded with
 the existing workstation public key, and the read-only probe verified:
 
-- remote identity: `exouser` on `jisheng3`;
-- repository: `/home/exouser/Memo`, branch `main`, clean at
+- remote identity: `memo-example-operator` on `memo-example-instance`;
+- repository: `/__memo_public__/remote-user/Memo`, branch `main`, clean at
   `3a1988815ec9c453f56aa892792e82334c572654`;
 - project Python: `Python 3.12.3`;
 - persistent device: `/dev/sdb`;
-- live mount: `/media/volume/jisheng3_volume` with `49G` capacity; and
-- derived MemLife root: `/media/volume/jisheng3_volume/memlife`.
+- live mount: `/__memo_public__/volume` with `49G` capacity; and
+- derived MemLife root: `/__memo_public__/volume/memlife`.
 
 Cleanup first disassociated the run-owned floating IP, verified that the port
 association was gone, deleted that exact resource, and verified its absence.
@@ -37,7 +37,7 @@ post-run read-only check reconfirmed `SHELVED`.
 
 ## Correct lifecycle architecture
 
-Shelving releases jisheng3's public address. Future CLI-driven work therefore
+Shelving releases memo-example-instance's public address. Future CLI-driven work therefore
 uses this ownership-aware sequence:
 
 1. authenticate and validate the exact server UUID;
@@ -45,7 +45,7 @@ uses this ownership-aware sequence:
 3. unshelve only when the initial state is `SHELVED`;
 4. reuse an already-associated floating IP without taking ownership, or
    allocate one dedicated temporary IP when none is associated;
-5. associate a run-created IP only with jisheng3's exact port;
+5. associate a run-created IP only with memo-example-instance's exact port;
 6. use the dynamically discovered numeric address for TCP and SSH without
    persisting it;
 7. disassociate and delete only an IP created by the same run; and

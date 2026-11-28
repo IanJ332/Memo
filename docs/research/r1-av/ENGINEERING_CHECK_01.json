@@ -1,5 +1,5 @@
 {
-  "command": "/Users/ian/.codex/worktrees/424f/Memo/.venv/bin/python -I -B -m pytest -q tests/research/test_r1_av.py tests/research/test_r1_av_runtime.py",
+  "command": "/__memo_public__/worktree/Memo/.venv/bin/python -I -B -m pytest -q tests/research/test_r1_av.py tests/research/test_r1_av_runtime.py",
   "errors": 27,
   "failed": 2,
   "failure_reason": "All nonpasses stopped at expected concurrent registration design-v1.json drift; no runtime diagnosis inferred. Do not count as final validation.",

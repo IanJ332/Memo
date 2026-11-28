@@ -1,0 +1,27 @@
+{
+  "style": "ACM-Reference-Format",
+  "style_version": "2.1, distributed with acmart v1.83",
+  "style_url": "https://raw.githubusercontent.com/borisveytsman/acmart/v1.83/ACM-Reference-Format.bst",
+  "style_sha256": "3dda77860fde8c479a3646287325664cf567f09eea37236b5cd9739d46dc68f6",
+  "resolved_keys": [
+    "agentdojo",
+    "camel",
+    "deploymentmemorization",
+    "ecma430",
+    "ecma431",
+    "ecma434",
+    "lean4",
+    "memlineage",
+    "memmorph",
+    "memtrace",
+    "mpbench",
+    "oauthbcp",
+    "oidc",
+    "rdforget",
+    "revoked",
+    "safemem",
+    "saltzer",
+    "supersede"
+  ],
+  "paper_sha256": "c546cd5663cd2f7cda8d44c3e11459e46486fc630296602645780eb04d401402"
+}

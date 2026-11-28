@@ -5,7 +5,7 @@ offline. D5's owned fake completions boundary does not establish native coverage
 
 CONVERSATION: Phase 08D-6 native runtime boundary qualification. MODEL: GPT-6
 Codex runtime; no independent model-variant receipt. EXECUTION TARGET: assigned
-local worktree `/Users/ian/.codex/worktrees/e1a4/Memo`. JETSTREAM ACTION: none;
+local worktree `/__memo_public__/worktree/Memo`. JETSTREAM ACTION: none;
 remains SHELVED without querying infrastructure. Date: 2026-10-12,
 America/Chicago.
 

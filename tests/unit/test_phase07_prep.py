@@ -13,6 +13,12 @@ from memlife.runner.tracked_text import materialize_tracked_jsonl, materialize_t
 REPO_ROOT = Path(__file__).resolve().parents[2]
 ARTIFACTS_P07 = REPO_ROOT / "artifacts" / "phase07" / "prep"
 DOCS_EXP = REPO_ROOT / "docs" / "experiments"
+SCIENTIFIC_DECISIONS = ARTIFACTS_P07 / "scientific-decisions.json"
+if not SCIENTIFIC_DECISIONS.is_file():
+    SCIENTIFIC_DECISIONS = (
+        REPO_ROOT / "data" / "historical" / "publication-derivatives"
+        / SCIENTIFIC_DECISIONS.relative_to(REPO_ROOT)
+    )
 
 FREEZE_EXPECTED_SHA = "0e02a86deb1864ecfc0627d4f313642454101b73fa02acdbe6bbc34479fd349b"
 ORIG_RAW_EXPECTED_SHA = "fe6f8cca390fa30b714e7635b9e7e56b987bd8303611f625c3258e90eaea2ef4"
@@ -37,9 +43,6 @@ def test_phase06b_source_artifacts_integrity() -> None:
         / "20261001T183940Z-1fc4c4929532"
         / "freeze-v1-raw-runs.jsonl"
     )
-    assert orig_raw_path.is_file()
-    assert hashlib.sha256(orig_raw_path.read_bytes()).hexdigest() == ORIG_RAW_EXPECTED_SHA
-
     # 3. Derived original canonical SHA (CRLF-materialized JSONL)
     derived_orig_path = (
         REPO_ROOT
@@ -65,6 +68,10 @@ def test_phase06b_source_artifacts_integrity() -> None:
     )
     assert supp_raw_path.is_file()
     assert hashlib.sha256(supp_raw_path.read_bytes()).hexdigest() == SUPPLEMENT_RAW_EXPECTED_SHA
+
+    if orig_raw_path.is_file():
+        assert hashlib.sha256(orig_raw_path.read_bytes()).hexdigest() == ORIG_RAW_EXPECTED_SHA
+
 
 
 def test_residual_cell_set_and_s0_exclusion() -> None:
@@ -209,7 +216,7 @@ def test_phase07_scientific_decisions_artifact_and_doc() -> None:
     assert "27" in doc_text
 
     # Verify machine-readable JSON artifact
-    json_path = ARTIFACTS_P07 / "scientific-decisions.json"
+    json_path = SCIENTIFIC_DECISIONS
     assert json_path.is_file()
     data = json.loads(json_path.read_text(encoding="utf-8"))
 
@@ -404,7 +411,7 @@ def test_no_secrets_in_phase07_prep_artifacts() -> None:
     for path in [
         ARTIFACTS_P07 / "root-cause-evidence.json",
         ARTIFACTS_P07 / "rq3-context-candidates.json",
-        ARTIFACTS_P07 / "scientific-decisions.json",
+        SCIENTIFIC_DECISIONS,
         REPO_ROOT / "artifacts" / "phase07" / "hindsight-s1-recovery-review.json",
         DOCS_EXP / "PHASE_07A_ROOT_CAUSE_EVIDENCE.md",
         DOCS_EXP / "PHASE_07B_RQ3_CONTEXT_CANDIDATES.md",

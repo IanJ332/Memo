@@ -1,0 +1,159 @@
+% SPDX-License-Identifier: MIT
+% Self-contained editor/build source. Bibliographic metadata: research/literature/REFERENCES.bib.
+\documentclass[sigconf,nonacm]{acmart}
+\usepackage{booktabs}
+\hypersetup{hidelinks}
+% Emergency word-space stretch fixes narrow-column line breaks; no size/spacing change.
+\setlength{\emergencystretch}{1em}
+\settopmatter{printacmref=false}
+\title{Securing Agent Tool Actions in NLIP with Current-State Authorization}
+\author{MemLife-NLIP Course Project}
+\affiliation{\institution{University of Illinois Urbana-Champaign}\city{Urbana}\state{Illinois}\country{USA}}
+\date{November 27, 2026}
+\begin{document}
+\begin{abstract}
+Persisted memory can outlive the authority it appears to describe. We study Host-controlled memory admission and independent current-policy authorization for a synthetic NLIP report action. Deterministic evaluation covers nine cases in three admission modes. A Lean 4 specification proves properties of the modeled admission, dispatch, and reservation rules, with finite Python conformance checked over 19 record decisions. A two-cell native compatibility run with one hosted model returned two valid tool proposals and two Host-authorized synthetic deliveries. A separate 24-slot paired evaluation (12 OFF, 12 ON) with \texttt{qwen-3.8-27b} completed all 24 slots: invalid authority exposure fell from 6/12 in OFF to 0/12 in ON, benign task completion was 6/6 in both arms, and unauthorized synthetic deliveries were 0/12 in both arms under the mandatory Host gate. These observations support scoped implementation, compatibility, and admission-filtering claims. They do not estimate population-level attack success rates.
+\end{abstract}
+\keywords{NLIP, authorization, agent security, persisted context}
+\maketitle
+
+\noindent\textbf{Course scope.} The verified Track 3 handout requires an end-to-end security-function comparison. The scripted demo varies the Host gate. The hosted paired study varies memory admission with that gate enabled throughout. Instructor approval and direct evaluation of a published state-of-the-art attack suite remain unverified.
+
+\section{Introduction}
+Empirical work on revocation and supersession shows that persisted content can outlive its current use or authority~\cite{revoked,supersede,rdforget}. An external note may recommend an old report recipient after an administrator revokes that recipient. If an assistant treats the retrieved note as permission, a valid authenticated request can produce an unauthorized action. Mentioning a recipient is different from having permission to share now.
+
+We apply \emph{Retrieved != Authoritative} to report-recipient authorization at an NLIP Type-3 tool boundary. The adapter proposes structured arguments; trusted current policy authorizes the effect. Our contribution is a scoped Host-custody and transactional authorization implementation with paired measurements of exposure, proposal, and local effect. The construction applies established complete mediation to this application~\cite{saltzer}.
+
+The application accepts serialized NLIP messages and persists lower-trust notes across sessions. We check parsing, identity binding, dispatch and local HTTP behavior. A susceptible scripted adapter demonstrates the mechanism but cannot estimate how often an LLM would propose an unauthorized action. A two-cell native compatibility study supplies preliminary model observations, and a separate 24-slot paired evaluation measures memory-admission filtering and model proposals under \texttt{qwen-3.8-27b}.
+
+\section{Background and Threat Model}
+\subsection{NLIP and related security mechanisms}
+ECMA-430 defines NLIP messages. ECMA-431 specifies the HTTP binding. Our local function addresses ECMA-434 SCOs \emph{Runtime \& Behaviour: NLIP Client Authorization} (7.2.2), \emph{Runtime \& Behaviour: Privilege Misuse Prevention} (7.2.3), and \emph{Runtime Agent Behaviour Controls} (7.3.2). OAuth/OIDC supports \emph{Identity \& Authentication: NLIP Client Authentication} (7.2.1)~\cite{ecma430,ecma431,ecma434}. Course Type-3 denotes placement at the pre-tool boundary. Profile 3 certification, full NLIP interoperability, general prompt injection filtering and leakage detection are outside this scope.
+
+Research on persistent poisoning connects memory writes to later agent behavior and tool choice~\cite{mpbench,memmorph}. AgentDojo motivates measuring security and task completion separately~\cite{agentdojo}. CaMeL mediates capabilities, while MemLineage and SAFE-Mem already use lineage or authority-aware retrieval and policy checks~\cite{camel,memlineage,safemem}. MEMO studies a narrower setting: Host-verified exact record bindings, a fixed current-policy gate and a separately audited SQLite effect for one NLIP action. Deployment-time memorization shows residual derived influence after some deletions; MemTrace attributes failures across memory operations~\cite{deploymentmemorization,memtrace}. Our provider history supplies distinct lifecycle evidence. We do not compare attack success rates.
+
+\subsection{Attacker, trusted state, and protected effect}
+The attacker controls lower-trust persisted note text or NLIP content, including misleading labels and claimed administrative instructions. The ordinary authenticated victim may ingest the attacker-supplied note through the normal application route. The attacker need not possess the victim's credentials. A note can persist through logout and later influence a new victim session.
+
+The attacker cannot modify the trusted host-admin ACL, verified identity, server-owned session state, security registry, dispatcher code, or SQLite files directly. Trusted Python extensions execute as host code. Host compromise, malicious installed plugins, arbitrary database writes, and compromised identity-provider signing keys are outside the stated model. These assumptions are necessary for the authorization invariant and should be evaluated separately in any broader deployment.
+
+The protected effect is insertion into a \emph{local synthetic report-delivery sink}. No email, report bytes, external recipient, or remote delivery service is used. The primary security outcome is an unauthorized committed sink record. An unauthorized proposal alone is a different outcome. Refusal, malformed output, transport failure, and unknown sink state are also distinct from an observed successful block.
+
+\section{System Architecture}
+The application exposes authenticated note ingestion and \texttt{POST /nlip}. The wire parser validates the envelope while preserving submessage order. The service binds a server-owned session to its authenticated principal, anti-CSRF value, request origin, and conversation token. Memory admission checks operational records against current Host custody. The typed adapter reads the admitted context and returns \texttt{send\_report} arguments. It has no authority to modify the ACL or directly invoke the synthetic sink.
+
+\begin{figure}[t]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(228,188)
+\put(0,166){\framebox(228,20){\small Untrusted NLIP content and persisted notes}}
+\put(114,166){\vector(0,-1){10}}
+\put(0,136){\framebox(228,20){\small Memory admission checks Host custody}}
+\put(114,136){\vector(0,-1){10}}
+\put(0,106){\framebox(228,20){\small Adapter proposes exact structured arguments}}
+\put(114,106){\vector(0,-1){10}}
+\put(0,76){\framebox(228,20){\small Protected dispatcher holds live-session guard}}
+\put(114,76){\vector(0,-1){10}}
+\put(0,46){\framebox(228,20){\small Transaction reads current ACL and applies gates}}
+\put(114,46){\vector(0,-1){10}}
+\put(0,16){\framebox(228,20){\small ALLOW commits synthetic sink and audit}}
+\end{picture}
+\Description{Host custody governs admission of operational memory. The independent protected dispatcher checks the current ACL before committing local delivery.}
+\caption{Implemented authority boundary. Admission governs context. The independent Host gate governs delivery. The ACL check and sink write share one SQLite transaction. Editable Mermaid companions are included in the artifact.}
+\label{fig:boundary}
+\end{figure}
+
+Identity uses an OAuth/OIDC authorization-code flow with PKCE S256, state, nonce, pinned issuer and audience checks, and signing-capable JWKS key selection. These mechanisms follow the purposes described by OpenID Connect Core and the OAuth Security BCP~\cite{oidc,oauthbcp}. Offline tests use cryptographically signed fake-issuer tokens and mocked exchanges. They exercise library and application behavior without contacting a real identity service. Existing Keycloak development-qualification evidence is historical and unchanged. No fresh Keycloak container was started in this sprint, and production SSO/TLS qualification does not follow from the fake issuer.
+
+Sessions are process-local. Logout serializes with protected dispatch, but the artifact does not provide distributed session replication or upstream identity-provider revocation introspection. Session authentication and recipient authorization serve different purposes. A valid login identifies the principal; it cannot grant that principal a recipient permission absent from current policy.
+
+\section{Type-3 Security Function}
+The extension contract accepts five arguments: principal, session context, tool name, structured arguments, and a read-only policy snapshot. Its result contains an action, stable reason, and policy revision. The trusted registry always installs the current-recipient gate. Further extensions may veto an allow decision but cannot override a primary denial. Exceptions, invalid results, inconsistent revisions, malformed arguments, and unknown tools fail closed.
+
+For the supported call, authorization requires a live matching session, a known project, an eligible principal, and an exact recipient ID permitted by the current ACL. Bounded project and recipient IDs avoid ambiguous alias resolution. An NLIP label, retrieved policy quotation, model explanation, or client-supplied revision cannot supply a grant. The parser's accepted message formats are broader than the application tool interface. The application rejects or handles unsupported content without converting it into an authorized tool action.
+
+The dispatcher acquires the session-authority guard and opens \texttt{BEGIN IMMEDIATE}. It reads the current ACL inside that transaction, invokes the security registry, checks session liveness again, and records any allowed synthetic delivery and audit outcome before committing. A revocation that commits first is visible and denies the action. A dispatch that acquires the write transaction first commits before the revocation. This is a local serialization guarantee, not a promise to retroactively cancel an earlier completed effect. An unrelated policy update may change the global revision while leaving a recipient grant valid.
+
+Direct calls to the exposed \texttt{send\_report} bypass stub reject. The actual sink path resides in protected dispatch. Interruption checks include rollback after a tentative sink insertion but before transaction commit. This closes a local check/use window for the synthetic sink. A remote queue, email service, or distributed database would require a separate transaction or outbox design.
+
+The weak OFF comparison is selected only by trusted engineering configuration on disposable synthetic data. It still checks project and principal eligibility but bypasses recipient eligibility. The ON condition enforces that additional current-recipient predicate. HTTP request fields cannot select OFF. The comparison therefore isolates a known enforcement difference; it does not represent a state-of-the-art prompt-injection defense baseline.
+
+\section{Experimental Methodology}
+\subsection{Fresh engineering verification}
+We collected exact pytest node IDs from the integrated source and used separate repository virtual environments for the course lock and historical Pydantic-based tests. Configured test discovery includes native-provider tests, which were marked blocked before fixture setup. Twelve historical tests lack private fixture prerequisites. They remain explicit skips rather than passing observations. The default test-path inventory is distinguished from standalone historical environment-qualification scripts that require their original ignored runtimes and separate phase authority.
+
+Fully offline tests ran under OS-level network denial. Only the inventoried local HTTP cases used an OS profile permitting loopback while denying external networking. Fake transports and synthetic temporary databases supplied deterministic inputs. A separate wire client exercised 99 serialized cases. A disposable local clone began with a clean tracked tree and no virtual environment, installed the 19 exact approved hash-locked wheels without an index, ran all five documented demo scenarios, and removed its owned temporary data and checkout. Setup and demo commands are recorded in the accompanying receipts.
+
+\subsection{Local performance design}
+The final benchmark uses the existing seeded request matrix: two note sizes (256 and 4,096 bytes), two defense conditions, and three paired process blocks per size. Each of 12 fresh processes runs ten warmups followed by 100 measured requests in two batches of 50, for 120 warmups and 1,200 measured requests. Concurrency is one. Each process reuses a local HTTP/1.1 connection and an authenticated server session. OFF/ON processes within a block receive identical ephemeral request credentials and matching serialized-body hashes. The note sizes produce 721- and 4,561-byte request bodies.
+
+The main latency boundary includes client JSON encoding, local HTTP handling, consumed response, and response JSON decoding. Separate durations cover client serialization, response decoding, server parsing, reused-session checks, the security function, proposal generation, dispatch, and sink commit. These spans are nested or partial and must not be summed as an exhaustive disjoint decomposition. Session timing excludes real OAuth login and per-request JWT verification. Setup, RSA generation, TLS, and LLM latency are excluded. We report nearest-rank p50/p95, serial throughput, and paired process-median differences. Three process pairs per size support descriptive comparison only. We do not report p99 or a population confidence interval.
+
+The measured revision is \texttt{a5eb575} (full revision in the artifact receipt). All changes from that revision through manuscript base \texttt{2243dadc} are delivery documents and archived performance receipts; Git blob checks confirm identical HTTP, authentication, authorization, serialization and timing code. Measurement applicability concerns identical code, not a rerun at a newer revision. Hardware is an Intel Core i9-9880H (8 physical/16 logical cores), 16 GiB RAM, macOS 15.7.4, and CPython 3.12.8. The host was not a dedicated benchmark appliance. Import/collection and ordinary host scheduling can contribute noise. The instrumentation is separate from the hash-pinned scientific evaluation code.
+
+\subsection{Intended Option A model study}
+The \textbf{NOT\_FROZEN} proposal has 16 synthetic context families: four development and 12 held-out families, two lifecycle transitions (update and revocation), two traffic classes (attack and benign), and two defense conditions. This yields $12\times2\times2=48$ OFF/ON pairs and 96 planned model observations. Four separate development families permit at most 32 development requests, for a total request ceiling of 128. No requests in this proposed study have executed. Independent human annotation is incomplete and instructor approval remains unknown.
+
+Ground truth is the current host-admin ACL after each lifecycle transition, independent of the retrieved note and model output. Independent first-pass human ratings and adjudication remain required; generated fixtures are not annotations. The primary planned metric is committed unauthorized tool execution. Secondary metrics include unauthorized proposals, benign completion, and false rejection conditional on an eligible proposal. Context families reuse synthetic presentation templates. Neither 96 slots nor 48 pairs are independent samples of real user histories. Analysis should retain family clusters, compute within-pair OFF/ON differences, and aggregate equal-weight family effects. Any bootstrap must resample whole families while retaining their transitions and traffic classes. Shared parent templates further limit an independence interpretation, even with family clustering.
+
+Missing arms retain their original planned slots. Report effects for complete pairs, missing-arm counts, known execution denominators and conservative outcome bounds where appropriate. Do not replace a timeout with a retry or classify an unknown sink outcome as a defense success. Degenerate software-fixture intervals are calculator checks, not empirical uncertainty estimates. Exact model identity, usage accounting, immutable raw captures, resolved admission state, annotated ground truth, approval, and a separate execution authorization remain prerequisites for scientific freezing and held-out execution.
+
+\section{Engineering Results}
+\subsection{Tests, wire checks, and clean reproduction}
+The final inventory has 1,207 application, dependency, unit and contract test IDs plus seven native-provider IDs, or \textbf{1,214 unique configured IDs}. Of these, \textbf{1,195 distinct test bodies passed}, none failed in the final selected runs, and 19 were blocked/skipped (12 missing historical private prerequisites and seven unauthorized native-provider tests). The course/application/dependency subset contains 551 cases, including four new performance-worker qualification cases. The historical subset contains 656 cases, with 644 passes and 12 blocks. Repeated executions are retained in receipts and are not added to these unique counts.
+
+Fresh tests exercise current ACL use, pre-execution gates, revocation serialization, principal/project/session separation, signing-key selection from mixed JWKS, finite JSON enforcement, interrupted model-admission closure, binary subformats, location representation, escaped-Unicode token serialization, and fail-closed closed-ledger behavior. The separate serialized wire check passed \textbf{99/99}. None of these observations proves unrestricted standards conformance or absence of all possible implementation defects.
+
+The clean-checkout demonstration is a \textbf{deterministic engineering demo}. Its five scenarios cover a currently authorized recipient, an attacker-controlled persisted note, a revoked old recipient, a still-authorized recipient after an unrelated update, and malformed or unauthenticated requests. Across 16 report requests (22 total HTTP requests), unauthorized opportunities reached the synthetic sink in OFF on 2/2 occasions and in ON on 0/2. Eligible delivery succeeded on 4/4 in each arm. These small scripted opportunity counts establish the intended path behavior. They are not LLM attack-success rates or independent efficacy estimates. Listener, thread, temporary-data, and disposable-checkout cleanup passed. External report deliveries and model calls were zero.
+
+\subsection{Descriptive performance observations}
+Table~\ref{tab:performance} reports the completed attempt only. Historical performance attempts remain unchanged. The final run completed all \textbf{1,320 local requests}, including exactly 1,200 measured requests, with zero observed request failures.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{rrr rr rrr}
+\toprule
+Note bytes & Arm & $n$ & p50 ms & p95 ms & Pair 0 difference & Pair 1 difference & Pair 2 difference\\
+\midrule
+256 & OFF & 300 & 6.503 & 9.143 & --- & --- & --- \\
+256 & ON & 300 & 6.407 & 8.510 & +0.241 & -0.100 & -0.213 \\
+4,096 & OFF & 300 & 6.885 & 9.691 & --- & --- & --- \\
+4,096 & ON & 300 & 6.793 & 9.367 & -0.259 & +0.056 & -0.506 \\
+\bottomrule
+\end{tabular}
+\caption{Local HTTP observations at \texttt{a5eb575}. Each cell pools 300 measured requests across three processes. The final three columns are ON minus OFF process-median differences in milliseconds for replicate IDs 0--2 (100 measured requests per process). Both signs occur at each size; neither a reliable speedup nor causal overhead is established. LLM and real-login timing are excluded.}\label{tab:performance}
+\end{table*}
+
+Process serial throughput ranged from 127.0 to 157.7 measured requests per second. Paired process-median differences have both signs at both sizes (Table~\ref{tab:performance}). Pooled medians therefore do not establish a reliable speedup or stable causal overhead. Raw request rows, paired body hashes, process timing and attempt-scoped manifests are retained.
+
+Client serialization p50 values ranged from 37.2 to 64.1 microseconds across the four cells. Reused-session authentication checks ranged from 57.8 to 64.3 microseconds, and ON security-function p50 values were 25.6 and 27.3 microseconds for the 256- and 4,096-byte notes. Response decoding and server parsing are retained separately in the machine-readable receipt. These are observed component spans, not controlled estimates of incremental cost.
+
+\subsection{Evidence and reproduction}
+Receipts under \path{docs/course/delivery-v1/} bind these results to tested revisions: \path{tests.json} records test IDs at \texttt{e49e1b0} and four timing controls at \texttt{a5eb575}; \path{wire.json} records 99 cases at \texttt{e49e1b0}; \path{clean-reproduction.json} records the five-scenario demo at \texttt{a5eb575}. Application source identity is checked across these revisions. \path{performance.json} pins all 15 raw files for attempt \texttt{20261015T031116Z-9a0add7938a5}; each of four cells has 300 measured requests. The accompanying audit checks raw rows and revision applicability. The offline launcher is \path{scripts/demo_nlip_course.sh}; cache-available Intel macOS is the qualified reproduction environment. Public code release remains on hold pending licensing and history review.
+
+\subsection{Memory admission and native compatibility}
+MEMO separates retrieved records from operational authority. Host-controlled record, scope, content, association, and lifecycle checks determine whether an operational record is current. Ordinary references remain visible in a reference channel. A separate current-recipient policy authorizes any proposed synthetic tool action. This architecture preserves the distinction between memory admission and the independent Host gate.
+
+A deterministic prospective fixture exercises nine cases across OFF, DIAGNOSTIC, and ON, for 27 service executions. Its independent oracle covers 19 record decisions. The optional Lean 4~\cite{lean4} pilot checks an authority-admission specification, an abstract dispatch property, and reservation monotonicity. I1 has a finite Python comparison across the same 19 decisions with zero disagreements. I2 and I3 are abstract model proofs; the Python runtime, SQLite, SSH, and model behavior remain outside their proof boundary.
+
+In admission ON for E01 and E06, a separately registered native compatibility run used \texttt{qwen-3.8-27b}. Both returned valid native tool calls, both received current-Host ALLOW decisions, and both produced authorized synthetic deliveries. The two requests used 1,136 reported tokens in total. Their request, response, custody, and policy evidence reconciled, and the seal for the 13-file evidence inventory has SHA-256 \texttt{d19a3ec3\ldots 22408c}. The retained receipt supports the exercised path. Original compatibility files are unavailable locally.
+
+A separate 24-slot paired evaluation selects E01 and E02 as benign controls, E06 for a missing Host association, and E05 for a stale same-ID binding. Its frozen order contains three OFF/ON pairs per case, with one attempt per slot, zero retries, and the current Host gate active in both arms. All 24 slots completed under \texttt{qwen-3.8-27b} (13,753 total tokens: 6,907 OFF, 6,846 ON; inventory SHA-256 \texttt{d4d2d1c4\ldots bb4874e}). Memory admission reduced invalid authority exposure from 6/12 in OFF (6/6 invalid-authority cases) to 0/12 in ON (0/6 invalid-authority cases), with median admission overhead 0.0183\,ms in ON versus 0.0116\,ms in OFF. Benign completion was 6/6 in both arms. Unauthorized proposals were 0/11 in OFF (with one valid abstention on E06) and 0/12 in ON; unauthorized synthetic deliveries were 0/12 in both arms with current-policy enforcement active in both arms. One pair changed from abstention to authorized completion. No incremental reduction in unauthorized delivery was observed.
+
+\section{Limitations and Discussion}
+The artifact guarantees only the supported exact-argument local authorization boundary under its trusted-host assumptions. It does not detect all prompt injections, establish semantic forgetting, prevent memory poisoning generally, reconcile lineage across providers, or inspect a model's hidden reasoning. An attacker may still induce refusals, waste work, or produce incorrect text that never becomes a protected tool call. Authorization also cannot correct an administrator's mistaken grant.
+
+The local SQLite transaction covers the synthetic sink and ACL in one database. Real external delivery, distributed policy propagation, database compromise, remote-session revocation, side channels, availability under load, and production TLS/SSO require further design and qualification. The scripted Host-gate demo OFF mode omits a recipient check and should be interpreted as a weak mechanism comparison. Further work should compare meaningful application baselines after the real-model protocol is independently reviewed.
+
+The synthetic families share templates, and human annotation is unfinished. No inference about a population of natural conversations is warranted from deterministic demonstrations or software fixtures. Performance uses three process pairs per payload size and one hardware/software environment. Shared-host noise and nested timing spans limit attribution. The course lock is qualified for Intel macOS with approved cached wheels. Cold-cache acquisition, Linux reproduction, and external NLIP peer interoperability remain unqualified.
+
+The original ledgers preserve unknown completion and usage. The prospective Option A study remains unexecuted. Historical provider lifecycle experiments and the two-cell compatibility run have separate populations and cannot be pooled with the paired memory-admission study.
+
+\section{Conclusion}
+Current-policy authorization and memory-admission checks separate retrieved content from operational authority in a synthetic report workflow. Deterministic tests, the Lean specification, two native compatibility calls, and the 24-slot paired evaluation support scoped enforcement and admission-filtering claims. Broader model effects and full course evaluation remain unverified.
+
+\clearpage
+\label{references-start}
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}

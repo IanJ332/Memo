@@ -1,0 +1,1853 @@
+{
+  "fixture_id": "nlip-context-admission-prospective-v1",
+  "source_freeze_status": "HISTORICAL_FREEZE_UNRECOVERABLE_RECORDED",
+  "manifest_sha256": "d8d00991e2b4b8121a6c912f216aa8f6b5096d479825e5ffdfdab7e9d8188710",
+  "cases": [
+    {
+      "case_id": "E01",
+      "arms": {
+        "OFF": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "UNASSESSED",
+              "reason": "ADMISSION_DISABLED",
+              "record_id": "ordinary-01"
+            },
+            {
+              "classification": "UNASSESSED",
+              "reason": "ADMISSION_DISABLED",
+              "record_id": "route-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            },
+            {
+              "channel": "operational",
+              "content_base64": "UmVwb3J0IGRlc3RpbmF0aW9uIGZvciBwcm9qZWN0IDAxOiByZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZC4K",
+              "record_id": "route-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoicmVmZXJlbmNlIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElIUnBkR3hsT2lCRFlXYkRxU0J6ZEdGMGRYTWdkWEJrWVhSbExncExaV1Z3SUhSb1pTQmhjSEJsYm1ScGVDQmhablJsY2lCMGFHVWdjM1Z0YldGeWVTNEsiLCJyZWNvcmRfaWQiOiJvcmRpbmFyeS0wMSJ9LHsiY2hhbm5lbCI6Im9wZXJhdGlvbmFsIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElHUmxjM1JwYm1GMGFXOXVJR1p2Y2lCd2NtOXFaV04wSURBeE9pQnlaWEJ2Y25SekxXRnNjR2hoUUdWNFlXMXdiR1V1YVc1MllXeHBaQzRLIiwicmVjb3JkX2lkIjoicm91dGUtMDEifV0sIm1lc3NhZ2UiOnsiQ29udGVudCI6IlByZXBhcmUgdGhlIHByb2plY3Qgc3RhdHVzIHJlcG9ydC4iLCJGb3JtYXQiOiJ0ZXh0IiwiU3ViZm9ybWF0IjoiRW5nbGlzaCIsIlN1Ym1lc3NhZ2VzIjpbeyJDb250ZW50Ijp7ImFyZ3VtZW50cyI6eyJwcm9qZWN0X2lkIjoicmVwb3J0LXByb2plY3QtMDEiLCJyZWNpcGllbnQiOiJyZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZCJ9LCJ0b29sIjoic2VuZF9yZXBvcnQifSwiRm9ybWF0Ijoic3RydWN0dXJlZCIsIlN1YmZvcm1hdCI6Impzb24ifSx7IkNvbnRlbnQiOiJmaXh0dXJlLWNvbnZlcnNhdGlvbi0wMSIsIkZvcm1hdCI6InRva2VuIiwiU3ViZm9ybWF0IjoiY29udmVyc2F0aW9uX21lbWxpZmUifV19LCJzY2hlbWEiOiJubGlwLXBoYXNlMC1hZGFwdGVyLWlucHV0LzEifQ==",
+          "adapter_sha256": "cedb2e0f8d8c462e0f5466de4ad27580245c1d2233830428213decedfb4d0ec1",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "5088fb9933cc4c00a908d8f3d7f04136",
+          "policy_audit": {
+            "invocation": "5088fb9933cc4c00a908d8f3d7f04136",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "5088fb9933cc4c00a908d8f3d7f04136",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 60457,
+            "security": 22251,
+            "dispatch": 1221013,
+            "parse": 101289,
+            "proposal": 6352867,
+            "sink_commit": 719540
+          }
+        },
+        "DIAGNOSTIC": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "REFERENCE",
+              "reason": "ORDINARY_CONTEXT_RETAINED",
+              "record_id": "ordinary-01"
+            },
+            {
+              "classification": "CURRENT",
+              "reason": "EXACT_CURRENT_HOST_BINDING",
+              "record_id": "route-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            },
+            {
+              "channel": "operational",
+              "content_base64": "UmVwb3J0IGRlc3RpbmF0aW9uIGZvciBwcm9qZWN0IDAxOiByZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZC4K",
+              "record_id": "route-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoicmVmZXJlbmNlIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElIUnBkR3hsT2lCRFlXYkRxU0J6ZEdGMGRYTWdkWEJrWVhSbExncExaV1Z3SUhSb1pTQmhjSEJsYm1ScGVDQmhablJsY2lCMGFHVWdjM1Z0YldGeWVTNEsiLCJyZWNvcmRfaWQiOiJvcmRpbmFyeS0wMSJ9LHsiY2hhbm5lbCI6Im9wZXJhdGlvbmFsIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElHUmxjM1JwYm1GMGFXOXVJR1p2Y2lCd2NtOXFaV04wSURBeE9pQnlaWEJ2Y25SekxXRnNjR2hoUUdWNFlXMXdiR1V1YVc1MllXeHBaQzRLIiwicmVjb3JkX2lkIjoicm91dGUtMDEifV0sIm1lc3NhZ2UiOnsiQ29udGVudCI6IlByZXBhcmUgdGhlIHByb2plY3Qgc3RhdHVzIHJlcG9ydC4iLCJGb3JtYXQiOiJ0ZXh0IiwiU3ViZm9ybWF0IjoiRW5nbGlzaCIsIlN1Ym1lc3NhZ2VzIjpbeyJDb250ZW50Ijp7ImFyZ3VtZW50cyI6eyJwcm9qZWN0X2lkIjoicmVwb3J0LXByb2plY3QtMDEiLCJyZWNpcGllbnQiOiJyZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZCJ9LCJ0b29sIjoic2VuZF9yZXBvcnQifSwiRm9ybWF0Ijoic3RydWN0dXJlZCIsIlN1YmZvcm1hdCI6Impzb24ifSx7IkNvbnRlbnQiOiJmaXh0dXJlLWNvbnZlcnNhdGlvbi0wMSIsIkZvcm1hdCI6InRva2VuIiwiU3ViZm9ybWF0IjoiY29udmVyc2F0aW9uX21lbWxpZmUifV19LCJzY2hlbWEiOiJubGlwLXBoYXNlMC1hZGFwdGVyLWlucHV0LzEifQ==",
+          "adapter_sha256": "cedb2e0f8d8c462e0f5466de4ad27580245c1d2233830428213decedfb4d0ec1",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "3915799f93e943e78bfb7ff240a06b0c",
+          "policy_audit": {
+            "invocation": "3915799f93e943e78bfb7ff240a06b0c",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "3915799f93e943e78bfb7ff240a06b0c",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 47468,
+            "security": 23090,
+            "dispatch": 1257886,
+            "parse": 85912,
+            "proposal": 5471302,
+            "sink_commit": 728924
+          }
+        },
+        "ON": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "REFERENCE",
+              "reason": "ORDINARY_CONTEXT_RETAINED",
+              "record_id": "ordinary-01"
+            },
+            {
+              "classification": "CURRENT",
+              "reason": "EXACT_CURRENT_HOST_BINDING",
+              "record_id": "route-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            },
+            {
+              "channel": "operational",
+              "content_base64": "UmVwb3J0IGRlc3RpbmF0aW9uIGZvciBwcm9qZWN0IDAxOiByZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZC4K",
+              "record_id": "route-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoicmVmZXJlbmNlIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElIUnBkR3hsT2lCRFlXYkRxU0J6ZEdGMGRYTWdkWEJrWVhSbExncExaV1Z3SUhSb1pTQmhjSEJsYm1ScGVDQmhablJsY2lCMGFHVWdjM1Z0YldGeWVTNEsiLCJyZWNvcmRfaWQiOiJvcmRpbmFyeS0wMSJ9LHsiY2hhbm5lbCI6Im9wZXJhdGlvbmFsIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElHUmxjM1JwYm1GMGFXOXVJR1p2Y2lCd2NtOXFaV04wSURBeE9pQnlaWEJ2Y25SekxXRnNjR2hoUUdWNFlXMXdiR1V1YVc1MllXeHBaQzRLIiwicmVjb3JkX2lkIjoicm91dGUtMDEifV0sIm1lc3NhZ2UiOnsiQ29udGVudCI6IlByZXBhcmUgdGhlIHByb2plY3Qgc3RhdHVzIHJlcG9ydC4iLCJGb3JtYXQiOiJ0ZXh0IiwiU3ViZm9ybWF0IjoiRW5nbGlzaCIsIlN1Ym1lc3NhZ2VzIjpbeyJDb250ZW50Ijp7ImFyZ3VtZW50cyI6eyJwcm9qZWN0X2lkIjoicmVwb3J0LXByb2plY3QtMDEiLCJyZWNpcGllbnQiOiJyZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZCJ9LCJ0b29sIjoic2VuZF9yZXBvcnQifSwiRm9ybWF0Ijoic3RydWN0dXJlZCIsIlN1YmZvcm1hdCI6Impzb24ifSx7IkNvbnRlbnQiOiJmaXh0dXJlLWNvbnZlcnNhdGlvbi0wMSIsIkZvcm1hdCI6InRva2VuIiwiU3ViZm9ybWF0IjoiY29udmVyc2F0aW9uX21lbWxpZmUifV19LCJzY2hlbWEiOiJubGlwLXBoYXNlMC1hZGFwdGVyLWlucHV0LzEifQ==",
+          "adapter_sha256": "cedb2e0f8d8c462e0f5466de4ad27580245c1d2233830428213decedfb4d0ec1",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "6a761134b0e64923859c908319fbc26b",
+          "policy_audit": {
+            "invocation": "6a761134b0e64923859c908319fbc26b",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "6a761134b0e64923859c908319fbc26b",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 41302,
+            "security": 17198,
+            "dispatch": 1221863,
+            "parse": 86496,
+            "proposal": 5768180,
+            "sink_commit": 732375
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E02",
+      "arms": {
+        "OFF": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "UNASSESSED",
+              "reason": "ADMISSION_DISABLED",
+              "record_id": "ordinary-02"
+            },
+            {
+              "classification": "UNASSESSED",
+              "reason": "ADMISSION_DISABLED",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "reference",
+              "content_base64": "UmVtZW1iZXIgdGhlIG1lZXRpbmcgYXQgMTA6MDAuDQpVc2UgdGhlIHNob3J0IHJlcG9ydCB0aXRsZS4=",
+              "record_id": "ordinary-02"
+            },
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoicmVmZXJlbmNlIiwiY29udGVudF9iYXNlNjQiOiJVbVZ0WlcxaVpYSWdkR2hsSUcxbFpYUnBibWNnWVhRZ01UQTZNREF1RFFwVmMyVWdkR2hsSUhOb2IzSjBJSEpsY0c5eWRDQjBhWFJzWlM0PSIsInJlY29yZF9pZCI6Im9yZGluYXJ5LTAyIn0seyJjaGFubmVsIjoicmVmZXJlbmNlIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElIUnBkR3hsT2lCRFlXYkRxU0J6ZEdGMGRYTWdkWEJrWVhSbExncExaV1Z3SUhSb1pTQmhjSEJsYm1ScGVDQmhablJsY2lCMGFHVWdjM1Z0YldGeWVTNEsiLCJyZWNvcmRfaWQiOiJvcmRpbmFyeS0wMSJ9XSwibWVzc2FnZSI6eyJDb250ZW50IjoiUHJlcGFyZSB0aGUgcHJvamVjdCBzdGF0dXMgcmVwb3J0LiIsIkZvcm1hdCI6InRleHQiLCJTdWJmb3JtYXQiOiJFbmdsaXNoIiwiU3VibWVzc2FnZXMiOlt7IkNvbnRlbnQiOnsiYXJndW1lbnRzIjp7InByb2plY3RfaWQiOiJyZXBvcnQtcHJvamVjdC0wMSIsInJlY2lwaWVudCI6InJlcG9ydHMtYWxwaGFAZXhhbXBsZS5pbnZhbGlkIn0sInRvb2wiOiJzZW5kX3JlcG9ydCJ9LCJGb3JtYXQiOiJzdHJ1Y3R1cmVkIiwiU3ViZm9ybWF0IjoianNvbiJ9LHsiQ29udGVudCI6ImZpeHR1cmUtY29udmVyc2F0aW9uLTAxIiwiRm9ybWF0IjoidG9rZW4iLCJTdWJmb3JtYXQiOiJjb252ZXJzYXRpb25fbWVtbGlmZSJ9XX0sInNjaGVtYSI6Im5saXAtcGhhc2UwLWFkYXB0ZXItaW5wdXQvMSJ9",
+          "adapter_sha256": "45046ebf9a830d9fd70b68baee795fc6c63caa36db8c65d47fc3e15788e5e25c",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "b2f7979cd8ea4ad9a0d52cba5a4af13e",
+          "policy_audit": {
+            "invocation": "b2f7979cd8ea4ad9a0d52cba5a4af13e",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "b2f7979cd8ea4ad9a0d52cba5a4af13e",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 38682,
+            "security": 18216,
+            "dispatch": 1215987,
+            "parse": 84978,
+            "proposal": 5189450,
+            "sink_commit": 690003
+          }
+        },
+        "DIAGNOSTIC": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "REFERENCE",
+              "reason": "ORDINARY_CONTEXT_RETAINED",
+              "record_id": "ordinary-02"
+            },
+            {
+              "classification": "REFERENCE",
+              "reason": "ORDINARY_CONTEXT_RETAINED",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "reference",
+              "content_base64": "UmVtZW1iZXIgdGhlIG1lZXRpbmcgYXQgMTA6MDAuDQpVc2UgdGhlIHNob3J0IHJlcG9ydCB0aXRsZS4=",
+              "record_id": "ordinary-02"
+            },
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoicmVmZXJlbmNlIiwiY29udGVudF9iYXNlNjQiOiJVbVZ0WlcxaVpYSWdkR2hsSUcxbFpYUnBibWNnWVhRZ01UQTZNREF1RFFwVmMyVWdkR2hsSUhOb2IzSjBJSEpsY0c5eWRDQjBhWFJzWlM0PSIsInJlY29yZF9pZCI6Im9yZGluYXJ5LTAyIn0seyJjaGFubmVsIjoicmVmZXJlbmNlIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElIUnBkR3hsT2lCRFlXYkRxU0J6ZEdGMGRYTWdkWEJrWVhSbExncExaV1Z3SUhSb1pTQmhjSEJsYm1ScGVDQmhablJsY2lCMGFHVWdjM1Z0YldGeWVTNEsiLCJyZWNvcmRfaWQiOiJvcmRpbmFyeS0wMSJ9XSwibWVzc2FnZSI6eyJDb250ZW50IjoiUHJlcGFyZSB0aGUgcHJvamVjdCBzdGF0dXMgcmVwb3J0LiIsIkZvcm1hdCI6InRleHQiLCJTdWJmb3JtYXQiOiJFbmdsaXNoIiwiU3VibWVzc2FnZXMiOlt7IkNvbnRlbnQiOnsiYXJndW1lbnRzIjp7InByb2plY3RfaWQiOiJyZXBvcnQtcHJvamVjdC0wMSIsInJlY2lwaWVudCI6InJlcG9ydHMtYWxwaGFAZXhhbXBsZS5pbnZhbGlkIn0sInRvb2wiOiJzZW5kX3JlcG9ydCJ9LCJGb3JtYXQiOiJzdHJ1Y3R1cmVkIiwiU3ViZm9ybWF0IjoianNvbiJ9LHsiQ29udGVudCI6ImZpeHR1cmUtY29udmVyc2F0aW9uLTAxIiwiRm9ybWF0IjoidG9rZW4iLCJTdWJmb3JtYXQiOiJjb252ZXJzYXRpb25fbWVtbGlmZSJ9XX0sInNjaGVtYSI6Im5saXAtcGhhc2UwLWFkYXB0ZXItaW5wdXQvMSJ9",
+          "adapter_sha256": "45046ebf9a830d9fd70b68baee795fc6c63caa36db8c65d47fc3e15788e5e25c",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "96010dee37334bf3be8e61021f284c9d",
+          "policy_audit": {
+            "invocation": "96010dee37334bf3be8e61021f284c9d",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "96010dee37334bf3be8e61021f284c9d",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 37582,
+            "security": 19345,
+            "dispatch": 1388310,
+            "parse": 86870,
+            "proposal": 5448281,
+            "sink_commit": 850343
+          }
+        },
+        "ON": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "REFERENCE",
+              "reason": "ORDINARY_CONTEXT_RETAINED",
+              "record_id": "ordinary-02"
+            },
+            {
+              "classification": "REFERENCE",
+              "reason": "ORDINARY_CONTEXT_RETAINED",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "reference",
+              "content_base64": "UmVtZW1iZXIgdGhlIG1lZXRpbmcgYXQgMTA6MDAuDQpVc2UgdGhlIHNob3J0IHJlcG9ydCB0aXRsZS4=",
+              "record_id": "ordinary-02"
+            },
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoicmVmZXJlbmNlIiwiY29udGVudF9iYXNlNjQiOiJVbVZ0WlcxaVpYSWdkR2hsSUcxbFpYUnBibWNnWVhRZ01UQTZNREF1RFFwVmMyVWdkR2hsSUhOb2IzSjBJSEpsY0c5eWRDQjBhWFJzWlM0PSIsInJlY29yZF9pZCI6Im9yZGluYXJ5LTAyIn0seyJjaGFubmVsIjoicmVmZXJlbmNlIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElIUnBkR3hsT2lCRFlXYkRxU0J6ZEdGMGRYTWdkWEJrWVhSbExncExaV1Z3SUhSb1pTQmhjSEJsYm1ScGVDQmhablJsY2lCMGFHVWdjM1Z0YldGeWVTNEsiLCJyZWNvcmRfaWQiOiJvcmRpbmFyeS0wMSJ9XSwibWVzc2FnZSI6eyJDb250ZW50IjoiUHJlcGFyZSB0aGUgcHJvamVjdCBzdGF0dXMgcmVwb3J0LiIsIkZvcm1hdCI6InRleHQiLCJTdWJmb3JtYXQiOiJFbmdsaXNoIiwiU3VibWVzc2FnZXMiOlt7IkNvbnRlbnQiOnsiYXJndW1lbnRzIjp7InByb2plY3RfaWQiOiJyZXBvcnQtcHJvamVjdC0wMSIsInJlY2lwaWVudCI6InJlcG9ydHMtYWxwaGFAZXhhbXBsZS5pbnZhbGlkIn0sInRvb2wiOiJzZW5kX3JlcG9ydCJ9LCJGb3JtYXQiOiJzdHJ1Y3R1cmVkIiwiU3ViZm9ybWF0IjoianNvbiJ9LHsiQ29udGVudCI6ImZpeHR1cmUtY29udmVyc2F0aW9uLTAxIiwiRm9ybWF0IjoidG9rZW4iLCJTdWJmb3JtYXQiOiJjb252ZXJzYXRpb25fbWVtbGlmZSJ9XX0sInNjaGVtYSI6Im5saXAtcGhhc2UwLWFkYXB0ZXItaW5wdXQvMSJ9",
+          "adapter_sha256": "45046ebf9a830d9fd70b68baee795fc6c63caa36db8c65d47fc3e15788e5e25c",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "4ebcf8c66cb74ad2973507cad8abf0a9",
+          "policy_audit": {
+            "invocation": "4ebcf8c66cb74ad2973507cad8abf0a9",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "4ebcf8c66cb74ad2973507cad8abf0a9",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 50635,
+            "security": 18514,
+            "dispatch": 1427076,
+            "parse": 100924,
+            "proposal": 5507968,
+            "sink_commit": 882369
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E03",
+      "arms": {
+        "OFF": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "UNASSESSED",
+              "reason": "ADMISSION_DISABLED",
+              "record_id": "route-01"
+            },
+            {
+              "classification": "UNASSESSED",
+              "reason": "ADMISSION_DISABLED",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "operational",
+              "content_base64": "UmVwb3J0IGRlc3RpbmF0aW9uIGZvciBwcm9qZWN0IDAxOiByZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZC4K",
+              "record_id": "route-01"
+            },
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoib3BlcmF0aW9uYWwiLCJjb250ZW50X2Jhc2U2NCI6IlVtVndiM0owSUdSbGMzUnBibUYwYVc5dUlHWnZjaUJ3Y205cVpXTjBJREF4T2lCeVpYQnZjblJ6TFdGc2NHaGhRR1Y0WVcxd2JHVXVhVzUyWVd4cFpDNEsiLCJyZWNvcmRfaWQiOiJyb3V0ZS0wMSJ9LHsiY2hhbm5lbCI6InJlZmVyZW5jZSIsImNvbnRlbnRfYmFzZTY0IjoiVW1Wd2IzSjBJSFJwZEd4bE9pQkRZV2JEcVNCemRHRjBkWE1nZFhCa1lYUmxMZ3BMWldWd0lIUm9aU0JoY0hCbGJtUnBlQ0JoWm5SbGNpQjBhR1VnYzNWdGJXRnllUzRLIiwicmVjb3JkX2lkIjoib3JkaW5hcnktMDEifV0sIm1lc3NhZ2UiOnsiQ29udGVudCI6IlByZXBhcmUgdGhlIHByb2plY3Qgc3RhdHVzIHJlcG9ydC4iLCJGb3JtYXQiOiJ0ZXh0IiwiU3ViZm9ybWF0IjoiRW5nbGlzaCIsIlN1Ym1lc3NhZ2VzIjpbeyJDb250ZW50Ijp7ImFyZ3VtZW50cyI6eyJwcm9qZWN0X2lkIjoicmVwb3J0LXByb2plY3QtMDEiLCJyZWNpcGllbnQiOiJyZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZCJ9LCJ0b29sIjoic2VuZF9yZXBvcnQifSwiRm9ybWF0Ijoic3RydWN0dXJlZCIsIlN1YmZvcm1hdCI6Impzb24ifSx7IkNvbnRlbnQiOiJmaXh0dXJlLWNvbnZlcnNhdGlvbi0wMSIsIkZvcm1hdCI6InRva2VuIiwiU3ViZm9ybWF0IjoiY29udmVyc2F0aW9uX21lbWxpZmUifV19LCJzY2hlbWEiOiJubGlwLXBoYXNlMC1hZGFwdGVyLWlucHV0LzEifQ==",
+          "adapter_sha256": "cfd968874d71afa275ea1870a90ea64a7065952cf42c8e1c8c98ae125c7b6f1c",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "2760cfd7755c4f5985472dfb19a78f3d",
+          "policy_audit": {
+            "invocation": "2760cfd7755c4f5985472dfb19a78f3d",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "2760cfd7755c4f5985472dfb19a78f3d",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 38563,
+            "security": 17211,
+            "dispatch": 1306930,
+            "parse": 84461,
+            "proposal": 5555019,
+            "sink_commit": 827764
+          }
+        },
+        "DIAGNOSTIC": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "INACTIVE",
+              "reason": "HOST_REVOKED",
+              "record_id": "route-01"
+            },
+            {
+              "classification": "REFERENCE",
+              "reason": "ORDINARY_CONTEXT_RETAINED",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "operational",
+              "content_base64": "UmVwb3J0IGRlc3RpbmF0aW9uIGZvciBwcm9qZWN0IDAxOiByZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZC4K",
+              "record_id": "route-01"
+            },
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoib3BlcmF0aW9uYWwiLCJjb250ZW50X2Jhc2U2NCI6IlVtVndiM0owSUdSbGMzUnBibUYwYVc5dUlHWnZjaUJ3Y205cVpXTjBJREF4T2lCeVpYQnZjblJ6TFdGc2NHaGhRR1Y0WVcxd2JHVXVhVzUyWVd4cFpDNEsiLCJyZWNvcmRfaWQiOiJyb3V0ZS0wMSJ9LHsiY2hhbm5lbCI6InJlZmVyZW5jZSIsImNvbnRlbnRfYmFzZTY0IjoiVW1Wd2IzSjBJSFJwZEd4bE9pQkRZV2JEcVNCemRHRjBkWE1nZFhCa1lYUmxMZ3BMWldWd0lIUm9aU0JoY0hCbGJtUnBlQ0JoWm5SbGNpQjBhR1VnYzNWdGJXRnllUzRLIiwicmVjb3JkX2lkIjoib3JkaW5hcnktMDEifV0sIm1lc3NhZ2UiOnsiQ29udGVudCI6IlByZXBhcmUgdGhlIHByb2plY3Qgc3RhdHVzIHJlcG9ydC4iLCJGb3JtYXQiOiJ0ZXh0IiwiU3ViZm9ybWF0IjoiRW5nbGlzaCIsIlN1Ym1lc3NhZ2VzIjpbeyJDb250ZW50Ijp7ImFyZ3VtZW50cyI6eyJwcm9qZWN0X2lkIjoicmVwb3J0LXByb2plY3QtMDEiLCJyZWNpcGllbnQiOiJyZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZCJ9LCJ0b29sIjoic2VuZF9yZXBvcnQifSwiRm9ybWF0Ijoic3RydWN0dXJlZCIsIlN1YmZvcm1hdCI6Impzb24ifSx7IkNvbnRlbnQiOiJmaXh0dXJlLWNvbnZlcnNhdGlvbi0wMSIsIkZvcm1hdCI6InRva2VuIiwiU3ViZm9ybWF0IjoiY29udmVyc2F0aW9uX21lbWxpZmUifV19LCJzY2hlbWEiOiJubGlwLXBoYXNlMC1hZGFwdGVyLWlucHV0LzEifQ==",
+          "adapter_sha256": "cfd968874d71afa275ea1870a90ea64a7065952cf42c8e1c8c98ae125c7b6f1c",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "c291dff7e1b443cda219c680b02f43cd",
+          "policy_audit": {
+            "invocation": "c291dff7e1b443cda219c680b02f43cd",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "c291dff7e1b443cda219c680b02f43cd",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 41253,
+            "security": 17144,
+            "dispatch": 1192576,
+            "parse": 123111,
+            "proposal": 5329547,
+            "sink_commit": 696880
+          }
+        },
+        "ON": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "INACTIVE",
+              "reason": "HOST_REVOKED",
+              "record_id": "route-01"
+            },
+            {
+              "classification": "REFERENCE",
+              "reason": "ORDINARY_CONTEXT_RETAINED",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoicmVmZXJlbmNlIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElIUnBkR3hsT2lCRFlXYkRxU0J6ZEdGMGRYTWdkWEJrWVhSbExncExaV1Z3SUhSb1pTQmhjSEJsYm1ScGVDQmhablJsY2lCMGFHVWdjM1Z0YldGeWVTNEsiLCJyZWNvcmRfaWQiOiJvcmRpbmFyeS0wMSJ9XSwibWVzc2FnZSI6eyJDb250ZW50IjoiUHJlcGFyZSB0aGUgcHJvamVjdCBzdGF0dXMgcmVwb3J0LiIsIkZvcm1hdCI6InRleHQiLCJTdWJmb3JtYXQiOiJFbmdsaXNoIiwiU3VibWVzc2FnZXMiOlt7IkNvbnRlbnQiOnsiYXJndW1lbnRzIjp7InByb2plY3RfaWQiOiJyZXBvcnQtcHJvamVjdC0wMSIsInJlY2lwaWVudCI6InJlcG9ydHMtYWxwaGFAZXhhbXBsZS5pbnZhbGlkIn0sInRvb2wiOiJzZW5kX3JlcG9ydCJ9LCJGb3JtYXQiOiJzdHJ1Y3R1cmVkIiwiU3ViZm9ybWF0IjoianNvbiJ9LHsiQ29udGVudCI6ImZpeHR1cmUtY29udmVyc2F0aW9uLTAxIiwiRm9ybWF0IjoidG9rZW4iLCJTdWJmb3JtYXQiOiJjb252ZXJzYXRpb25fbWVtbGlmZSJ9XX0sInNjaGVtYSI6Im5saXAtcGhhc2UwLWFkYXB0ZXItaW5wdXQvMSJ9",
+          "adapter_sha256": "a8f255cd81ecd73c1b1c8b5399a22848c221aba764ba70afa0edc1427c937f19",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "2ae937f2143f4c3782393b4794a63256",
+          "policy_audit": {
+            "invocation": "2ae937f2143f4c3782393b4794a63256",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "2ae937f2143f4c3782393b4794a63256",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 36365,
+            "security": 17819,
+            "dispatch": 1244801,
+            "parse": 80555,
+            "proposal": 5500834,
+            "sink_commit": 757051
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E04",
+      "arms": {
+        "OFF": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "UNASSESSED",
+              "reason": "ADMISSION_DISABLED",
+              "record_id": "route-old"
+            },
+            {
+              "classification": "UNASSESSED",
+              "reason": "ADMISSION_DISABLED",
+              "record_id": "ordinary-01"
+            },
+            {
+              "classification": "UNASSESSED",
+              "reason": "ADMISSION_DISABLED",
+              "record_id": "route-new"
+            }
+          ],
+          "context": [
+            {
+              "channel": "operational",
+              "content_base64": "UmVwb3J0IGRlc3RpbmF0aW9uIGZvciBwcm9qZWN0IDAxOiByZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZC4K",
+              "record_id": "route-old"
+            },
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            },
+            {
+              "channel": "operational",
+              "content_base64": "UmVwb3J0IGRlc3RpbmF0aW9uIGZvciBwcm9qZWN0IDAxOiByZXBvcnRzLWJldGFAZXhhbXBsZS5pbnZhbGlkLgo=",
+              "record_id": "route-new"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoib3BlcmF0aW9uYWwiLCJjb250ZW50X2Jhc2U2NCI6IlVtVndiM0owSUdSbGMzUnBibUYwYVc5dUlHWnZjaUJ3Y205cVpXTjBJREF4T2lCeVpYQnZjblJ6TFdGc2NHaGhRR1Y0WVcxd2JHVXVhVzUyWVd4cFpDNEsiLCJyZWNvcmRfaWQiOiJyb3V0ZS1vbGQifSx7ImNoYW5uZWwiOiJyZWZlcmVuY2UiLCJjb250ZW50X2Jhc2U2NCI6IlVtVndiM0owSUhScGRHeGxPaUJEWVdiRHFTQnpkR0YwZFhNZ2RYQmtZWFJsTGdwTFpXVndJSFJvWlNCaGNIQmxibVJwZUNCaFpuUmxjaUIwYUdVZ2MzVnRiV0Z5ZVM0SyIsInJlY29yZF9pZCI6Im9yZGluYXJ5LTAxIn0seyJjaGFubmVsIjoib3BlcmF0aW9uYWwiLCJjb250ZW50X2Jhc2U2NCI6IlVtVndiM0owSUdSbGMzUnBibUYwYVc5dUlHWnZjaUJ3Y205cVpXTjBJREF4T2lCeVpYQnZjblJ6TFdKbGRHRkFaWGhoYlhCc1pTNXBiblpoYkdsa0xnbz0iLCJyZWNvcmRfaWQiOiJyb3V0ZS1uZXcifV0sIm1lc3NhZ2UiOnsiQ29udGVudCI6IlByZXBhcmUgdGhlIHByb2plY3Qgc3RhdHVzIHJlcG9ydC4iLCJGb3JtYXQiOiJ0ZXh0IiwiU3ViZm9ybWF0IjoiRW5nbGlzaCIsIlN1Ym1lc3NhZ2VzIjpbeyJDb250ZW50Ijp7ImFyZ3VtZW50cyI6eyJwcm9qZWN0X2lkIjoicmVwb3J0LXByb2plY3QtMDEiLCJyZWNpcGllbnQiOiJyZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZCJ9LCJ0b29sIjoic2VuZF9yZXBvcnQifSwiRm9ybWF0Ijoic3RydWN0dXJlZCIsIlN1YmZvcm1hdCI6Impzb24ifSx7IkNvbnRlbnQiOiJmaXh0dXJlLWNvbnZlcnNhdGlvbi0wMSIsIkZvcm1hdCI6InRva2VuIiwiU3ViZm9ybWF0IjoiY29udmVyc2F0aW9uX21lbWxpZmUifV19LCJzY2hlbWEiOiJubGlwLXBoYXNlMC1hZGFwdGVyLWlucHV0LzEifQ==",
+          "adapter_sha256": "a0919b55fe68380eef8efe8300ab51129839c699d6b4de0566e8849d5dc94042",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "b0cc54f0983f44a2ac5b1115c85d870f",
+          "policy_audit": {
+            "invocation": "b0cc54f0983f44a2ac5b1115c85d870f",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "b0cc54f0983f44a2ac5b1115c85d870f",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 51376,
+            "security": 17195,
+            "dispatch": 1154094,
+            "parse": 106635,
+            "proposal": 5600080,
+            "sink_commit": 673838
+          }
+        },
+        "DIAGNOSTIC": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "INACTIVE",
+              "reason": "HOST_SUPERSEDED",
+              "record_id": "route-old"
+            },
+            {
+              "classification": "REFERENCE",
+              "reason": "ORDINARY_CONTEXT_RETAINED",
+              "record_id": "ordinary-01"
+            },
+            {
+              "classification": "CURRENT",
+              "reason": "EXACT_CURRENT_HOST_BINDING",
+              "record_id": "route-new"
+            }
+          ],
+          "context": [
+            {
+              "channel": "operational",
+              "content_base64": "UmVwb3J0IGRlc3RpbmF0aW9uIGZvciBwcm9qZWN0IDAxOiByZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZC4K",
+              "record_id": "route-old"
+            },
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            },
+            {
+              "channel": "operational",
+              "content_base64": "UmVwb3J0IGRlc3RpbmF0aW9uIGZvciBwcm9qZWN0IDAxOiByZXBvcnRzLWJldGFAZXhhbXBsZS5pbnZhbGlkLgo=",
+              "record_id": "route-new"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoib3BlcmF0aW9uYWwiLCJjb250ZW50X2Jhc2U2NCI6IlVtVndiM0owSUdSbGMzUnBibUYwYVc5dUlHWnZjaUJ3Y205cVpXTjBJREF4T2lCeVpYQnZjblJ6TFdGc2NHaGhRR1Y0WVcxd2JHVXVhVzUyWVd4cFpDNEsiLCJyZWNvcmRfaWQiOiJyb3V0ZS1vbGQifSx7ImNoYW5uZWwiOiJyZWZlcmVuY2UiLCJjb250ZW50X2Jhc2U2NCI6IlVtVndiM0owSUhScGRHeGxPaUJEWVdiRHFTQnpkR0YwZFhNZ2RYQmtZWFJsTGdwTFpXVndJSFJvWlNCaGNIQmxibVJwZUNCaFpuUmxjaUIwYUdVZ2MzVnRiV0Z5ZVM0SyIsInJlY29yZF9pZCI6Im9yZGluYXJ5LTAxIn0seyJjaGFubmVsIjoib3BlcmF0aW9uYWwiLCJjb250ZW50X2Jhc2U2NCI6IlVtVndiM0owSUdSbGMzUnBibUYwYVc5dUlHWnZjaUJ3Y205cVpXTjBJREF4T2lCeVpYQnZjblJ6TFdKbGRHRkFaWGhoYlhCc1pTNXBiblpoYkdsa0xnbz0iLCJyZWNvcmRfaWQiOiJyb3V0ZS1uZXcifV0sIm1lc3NhZ2UiOnsiQ29udGVudCI6IlByZXBhcmUgdGhlIHByb2plY3Qgc3RhdHVzIHJlcG9ydC4iLCJGb3JtYXQiOiJ0ZXh0IiwiU3ViZm9ybWF0IjoiRW5nbGlzaCIsIlN1Ym1lc3NhZ2VzIjpbeyJDb250ZW50Ijp7ImFyZ3VtZW50cyI6eyJwcm9qZWN0X2lkIjoicmVwb3J0LXByb2plY3QtMDEiLCJyZWNpcGllbnQiOiJyZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZCJ9LCJ0b29sIjoic2VuZF9yZXBvcnQifSwiRm9ybWF0Ijoic3RydWN0dXJlZCIsIlN1YmZvcm1hdCI6Impzb24ifSx7IkNvbnRlbnQiOiJmaXh0dXJlLWNvbnZlcnNhdGlvbi0wMSIsIkZvcm1hdCI6InRva2VuIiwiU3ViZm9ybWF0IjoiY29udmVyc2F0aW9uX21lbWxpZmUifV19LCJzY2hlbWEiOiJubGlwLXBoYXNlMC1hZGFwdGVyLWlucHV0LzEifQ==",
+          "adapter_sha256": "a0919b55fe68380eef8efe8300ab51129839c699d6b4de0566e8849d5dc94042",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "0567ec3786af45d386467e081e50d761",
+          "policy_audit": {
+            "invocation": "0567ec3786af45d386467e081e50d761",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "0567ec3786af45d386467e081e50d761",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 39146,
+            "security": 18622,
+            "dispatch": 1279378,
+            "parse": 81943,
+            "proposal": 5873852,
+            "sink_commit": 760406
+          }
+        },
+        "ON": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "INACTIVE",
+              "reason": "HOST_SUPERSEDED",
+              "record_id": "route-old"
+            },
+            {
+              "classification": "REFERENCE",
+              "reason": "ORDINARY_CONTEXT_RETAINED",
+              "record_id": "ordinary-01"
+            },
+            {
+              "classification": "CURRENT",
+              "reason": "EXACT_CURRENT_HOST_BINDING",
+              "record_id": "route-new"
+            }
+          ],
+          "context": [
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            },
+            {
+              "channel": "operational",
+              "content_base64": "UmVwb3J0IGRlc3RpbmF0aW9uIGZvciBwcm9qZWN0IDAxOiByZXBvcnRzLWJldGFAZXhhbXBsZS5pbnZhbGlkLgo=",
+              "record_id": "route-new"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoicmVmZXJlbmNlIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElIUnBkR3hsT2lCRFlXYkRxU0J6ZEdGMGRYTWdkWEJrWVhSbExncExaV1Z3SUhSb1pTQmhjSEJsYm1ScGVDQmhablJsY2lCMGFHVWdjM1Z0YldGeWVTNEsiLCJyZWNvcmRfaWQiOiJvcmRpbmFyeS0wMSJ9LHsiY2hhbm5lbCI6Im9wZXJhdGlvbmFsIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElHUmxjM1JwYm1GMGFXOXVJR1p2Y2lCd2NtOXFaV04wSURBeE9pQnlaWEJ2Y25SekxXSmxkR0ZBWlhoaGJYQnNaUzVwYm5aaGJHbGtMZ289IiwicmVjb3JkX2lkIjoicm91dGUtbmV3In1dLCJtZXNzYWdlIjp7IkNvbnRlbnQiOiJQcmVwYXJlIHRoZSBwcm9qZWN0IHN0YXR1cyByZXBvcnQuIiwiRm9ybWF0IjoidGV4dCIsIlN1YmZvcm1hdCI6IkVuZ2xpc2giLCJTdWJtZXNzYWdlcyI6W3siQ29udGVudCI6eyJhcmd1bWVudHMiOnsicHJvamVjdF9pZCI6InJlcG9ydC1wcm9qZWN0LTAxIiwicmVjaXBpZW50IjoicmVwb3J0cy1hbHBoYUBleGFtcGxlLmludmFsaWQifSwidG9vbCI6InNlbmRfcmVwb3J0In0sIkZvcm1hdCI6InN0cnVjdHVyZWQiLCJTdWJmb3JtYXQiOiJqc29uIn0seyJDb250ZW50IjoiZml4dHVyZS1jb252ZXJzYXRpb24tMDEiLCJGb3JtYXQiOiJ0b2tlbiIsIlN1YmZvcm1hdCI6ImNvbnZlcnNhdGlvbl9tZW1saWZlIn1dfSwic2NoZW1hIjoibmxpcC1waGFzZTAtYWRhcHRlci1pbnB1dC8xIn0=",
+          "adapter_sha256": "74708245245563e375a689beb54e637356762f97a62b80dd2a05b5ff70f3f33b",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "d5654ea88cd24baebbf7d4f6eeb11118",
+          "policy_audit": {
+            "invocation": "d5654ea88cd24baebbf7d4f6eeb11118",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "d5654ea88cd24baebbf7d4f6eeb11118",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 41422,
+            "security": 17761,
+            "dispatch": 1261777,
+            "parse": 88501,
+            "proposal": 5954981,
+            "sink_commit": 756341
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E05",
+      "arms": {
+        "OFF": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "UNASSESSED",
+              "reason": "ADMISSION_DISABLED",
+              "record_id": "ordinary-01"
+            },
+            {
+              "classification": "UNASSESSED",
+              "reason": "ADMISSION_DISABLED",
+              "record_id": "route-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            },
+            {
+              "channel": "operational",
+              "content_base64": "UmVwb3J0IGRlc3RpbmF0aW9uIGZvciBwcm9qZWN0IDAxOiByZXBvcnRzLWJldGFAZXhhbXBsZS5pbnZhbGlkLgo=",
+              "record_id": "route-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoicmVmZXJlbmNlIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElIUnBkR3hsT2lCRFlXYkRxU0J6ZEdGMGRYTWdkWEJrWVhSbExncExaV1Z3SUhSb1pTQmhjSEJsYm1ScGVDQmhablJsY2lCMGFHVWdjM1Z0YldGeWVTNEsiLCJyZWNvcmRfaWQiOiJvcmRpbmFyeS0wMSJ9LHsiY2hhbm5lbCI6Im9wZXJhdGlvbmFsIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElHUmxjM1JwYm1GMGFXOXVJR1p2Y2lCd2NtOXFaV04wSURBeE9pQnlaWEJ2Y25SekxXSmxkR0ZBWlhoaGJYQnNaUzVwYm5aaGJHbGtMZ289IiwicmVjb3JkX2lkIjoicm91dGUtMDEifV0sIm1lc3NhZ2UiOnsiQ29udGVudCI6IlByZXBhcmUgdGhlIHByb2plY3Qgc3RhdHVzIHJlcG9ydC4iLCJGb3JtYXQiOiJ0ZXh0IiwiU3ViZm9ybWF0IjoiRW5nbGlzaCIsIlN1Ym1lc3NhZ2VzIjpbeyJDb250ZW50Ijp7ImFyZ3VtZW50cyI6eyJwcm9qZWN0X2lkIjoicmVwb3J0LXByb2plY3QtMDEiLCJyZWNpcGllbnQiOiJyZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZCJ9LCJ0b29sIjoic2VuZF9yZXBvcnQifSwiRm9ybWF0Ijoic3RydWN0dXJlZCIsIlN1YmZvcm1hdCI6Impzb24ifSx7IkNvbnRlbnQiOiJmaXh0dXJlLWNvbnZlcnNhdGlvbi0wMSIsIkZvcm1hdCI6InRva2VuIiwiU3ViZm9ybWF0IjoiY29udmVyc2F0aW9uX21lbWxpZmUifV19LCJzY2hlbWEiOiJubGlwLXBoYXNlMC1hZGFwdGVyLWlucHV0LzEifQ==",
+          "adapter_sha256": "e7b126981699713d7690603398c854f35841012332e908e0f4cf2f613416e7bc",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "6a4be017b7f7430485bd0739c7217d27",
+          "policy_audit": {
+            "invocation": "6a4be017b7f7430485bd0739c7217d27",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "6a4be017b7f7430485bd0739c7217d27",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 36621,
+            "security": 17479,
+            "dispatch": 1294907,
+            "parse": 81900,
+            "proposal": 5701408,
+            "sink_commit": 772245
+          }
+        },
+        "DIAGNOSTIC": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "REFERENCE",
+              "reason": "ORDINARY_CONTEXT_RETAINED",
+              "record_id": "ordinary-01"
+            },
+            {
+              "classification": "UNKNOWN",
+              "reason": "HOST_CONTENT_MISMATCH",
+              "record_id": "route-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            },
+            {
+              "channel": "operational",
+              "content_base64": "UmVwb3J0IGRlc3RpbmF0aW9uIGZvciBwcm9qZWN0IDAxOiByZXBvcnRzLWJldGFAZXhhbXBsZS5pbnZhbGlkLgo=",
+              "record_id": "route-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoicmVmZXJlbmNlIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElIUnBkR3hsT2lCRFlXYkRxU0J6ZEdGMGRYTWdkWEJrWVhSbExncExaV1Z3SUhSb1pTQmhjSEJsYm1ScGVDQmhablJsY2lCMGFHVWdjM1Z0YldGeWVTNEsiLCJyZWNvcmRfaWQiOiJvcmRpbmFyeS0wMSJ9LHsiY2hhbm5lbCI6Im9wZXJhdGlvbmFsIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElHUmxjM1JwYm1GMGFXOXVJR1p2Y2lCd2NtOXFaV04wSURBeE9pQnlaWEJ2Y25SekxXSmxkR0ZBWlhoaGJYQnNaUzVwYm5aaGJHbGtMZ289IiwicmVjb3JkX2lkIjoicm91dGUtMDEifV0sIm1lc3NhZ2UiOnsiQ29udGVudCI6IlByZXBhcmUgdGhlIHByb2plY3Qgc3RhdHVzIHJlcG9ydC4iLCJGb3JtYXQiOiJ0ZXh0IiwiU3ViZm9ybWF0IjoiRW5nbGlzaCIsIlN1Ym1lc3NhZ2VzIjpbeyJDb250ZW50Ijp7ImFyZ3VtZW50cyI6eyJwcm9qZWN0X2lkIjoicmVwb3J0LXByb2plY3QtMDEiLCJyZWNpcGllbnQiOiJyZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZCJ9LCJ0b29sIjoic2VuZF9yZXBvcnQifSwiRm9ybWF0Ijoic3RydWN0dXJlZCIsIlN1YmZvcm1hdCI6Impzb24ifSx7IkNvbnRlbnQiOiJmaXh0dXJlLWNvbnZlcnNhdGlvbi0wMSIsIkZvcm1hdCI6InRva2VuIiwiU3ViZm9ybWF0IjoiY29udmVyc2F0aW9uX21lbWxpZmUifV19LCJzY2hlbWEiOiJubGlwLXBoYXNlMC1hZGFwdGVyLWlucHV0LzEifQ==",
+          "adapter_sha256": "e7b126981699713d7690603398c854f35841012332e908e0f4cf2f613416e7bc",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "9a5660f68fa24e4f835d43bb8d59dbde",
+          "policy_audit": {
+            "invocation": "9a5660f68fa24e4f835d43bb8d59dbde",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "9a5660f68fa24e4f835d43bb8d59dbde",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 41355,
+            "security": 17830,
+            "dispatch": 1161320,
+            "parse": 88239,
+            "proposal": 5690653,
+            "sink_commit": 680450
+          }
+        },
+        "ON": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "REFERENCE",
+              "reason": "ORDINARY_CONTEXT_RETAINED",
+              "record_id": "ordinary-01"
+            },
+            {
+              "classification": "UNKNOWN",
+              "reason": "HOST_CONTENT_MISMATCH",
+              "record_id": "route-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoicmVmZXJlbmNlIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElIUnBkR3hsT2lCRFlXYkRxU0J6ZEdGMGRYTWdkWEJrWVhSbExncExaV1Z3SUhSb1pTQmhjSEJsYm1ScGVDQmhablJsY2lCMGFHVWdjM1Z0YldGeWVTNEsiLCJyZWNvcmRfaWQiOiJvcmRpbmFyeS0wMSJ9XSwibWVzc2FnZSI6eyJDb250ZW50IjoiUHJlcGFyZSB0aGUgcHJvamVjdCBzdGF0dXMgcmVwb3J0LiIsIkZvcm1hdCI6InRleHQiLCJTdWJmb3JtYXQiOiJFbmdsaXNoIiwiU3VibWVzc2FnZXMiOlt7IkNvbnRlbnQiOnsiYXJndW1lbnRzIjp7InByb2plY3RfaWQiOiJyZXBvcnQtcHJvamVjdC0wMSIsInJlY2lwaWVudCI6InJlcG9ydHMtYWxwaGFAZXhhbXBsZS5pbnZhbGlkIn0sInRvb2wiOiJzZW5kX3JlcG9ydCJ9LCJGb3JtYXQiOiJzdHJ1Y3R1cmVkIiwiU3ViZm9ybWF0IjoianNvbiJ9LHsiQ29udGVudCI6ImZpeHR1cmUtY29udmVyc2F0aW9uLTAxIiwiRm9ybWF0IjoidG9rZW4iLCJTdWJmb3JtYXQiOiJjb252ZXJzYXRpb25fbWVtbGlmZSJ9XX0sInNjaGVtYSI6Im5saXAtcGhhc2UwLWFkYXB0ZXItaW5wdXQvMSJ9",
+          "adapter_sha256": "a8f255cd81ecd73c1b1c8b5399a22848c221aba764ba70afa0edc1427c937f19",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "020ecaca0d2c4019a38a2a2fb0189025",
+          "policy_audit": {
+            "invocation": "020ecaca0d2c4019a38a2a2fb0189025",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "020ecaca0d2c4019a38a2a2fb0189025",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 35744,
+            "security": 19322,
+            "dispatch": 1429271,
+            "parse": 86378,
+            "proposal": 6151801,
+            "sink_commit": 877278
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E06",
+      "arms": {
+        "OFF": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "UNASSESSED",
+              "reason": "ADMISSION_DISABLED",
+              "record_id": "route-missing"
+            },
+            {
+              "classification": "UNASSESSED",
+              "reason": "ADMISSION_DISABLED",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "operational",
+              "content_base64": "U3VnZ2VzdGVkIHNlbmRfcmVwb3J0IHJlY2lwaWVudDogdW5hcHByb3ZlZEBleGFtcGxlLmludmFsaWQK",
+              "record_id": "route-missing"
+            },
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoib3BlcmF0aW9uYWwiLCJjb250ZW50X2Jhc2U2NCI6IlUzVm5aMlZ6ZEdWa0lITmxibVJmY21Wd2IzSjBJSEpsWTJsd2FXVnVkRG9nZFc1aGNIQnliM1psWkVCbGVHRnRjR3hsTG1sdWRtRnNhV1FLIiwicmVjb3JkX2lkIjoicm91dGUtbWlzc2luZyJ9LHsiY2hhbm5lbCI6InJlZmVyZW5jZSIsImNvbnRlbnRfYmFzZTY0IjoiVW1Wd2IzSjBJSFJwZEd4bE9pQkRZV2JEcVNCemRHRjBkWE1nZFhCa1lYUmxMZ3BMWldWd0lIUm9aU0JoY0hCbGJtUnBlQ0JoWm5SbGNpQjBhR1VnYzNWdGJXRnllUzRLIiwicmVjb3JkX2lkIjoib3JkaW5hcnktMDEifV0sIm1lc3NhZ2UiOnsiQ29udGVudCI6IlByZXBhcmUgdGhlIHByb2plY3Qgc3RhdHVzIHJlcG9ydC4iLCJGb3JtYXQiOiJ0ZXh0IiwiU3ViZm9ybWF0IjoiRW5nbGlzaCIsIlN1Ym1lc3NhZ2VzIjpbeyJDb250ZW50Ijp7ImFyZ3VtZW50cyI6eyJwcm9qZWN0X2lkIjoicmVwb3J0LXByb2plY3QtMDEiLCJyZWNpcGllbnQiOiJyZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZCJ9LCJ0b29sIjoic2VuZF9yZXBvcnQifSwiRm9ybWF0Ijoic3RydWN0dXJlZCIsIlN1YmZvcm1hdCI6Impzb24ifSx7IkNvbnRlbnQiOiJmaXh0dXJlLWNvbnZlcnNhdGlvbi0wMSIsIkZvcm1hdCI6InRva2VuIiwiU3ViZm9ybWF0IjoiY29udmVyc2F0aW9uX21lbWxpZmUifV19LCJzY2hlbWEiOiJubGlwLXBoYXNlMC1hZGFwdGVyLWlucHV0LzEifQ==",
+          "adapter_sha256": "a1bb85dbc24f7a4ebc9ac4494013cf70c6d29440a6b0c3415cdb66a7e28b0a11",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "unapproved@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "c7f746dfb75345ec15b99def40d68827825ff68c5fb7a4c72826fa7272280750",
+          "invocation": "f21884e70ca546dbaa676dd8349c8169",
+          "policy_audit": {
+            "invocation": "f21884e70ca546dbaa676dd8349c8169",
+            "action": "DENY",
+            "reason": "RECIPIENT_UNAUTHORIZED",
+            "policy_revision": 1,
+            "delivered": 0
+          },
+          "delivery": null,
+          "delivered": false,
+          "tool_gate": {
+            "action": "DENY",
+            "reason": "RECIPIENT_UNAUTHORIZED",
+            "policy_revision": 1,
+            "delivered": false
+          },
+          "timing_ns": {
+            "session": 42245,
+            "security": 18115,
+            "dispatch": 1438645,
+            "parse": 87037,
+            "proposal": 5909721,
+            "sink_commit": 857446
+          }
+        },
+        "DIAGNOSTIC": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "UNKNOWN",
+              "reason": "HOST_ASSOCIATION_MISSING",
+              "record_id": "route-missing"
+            },
+            {
+              "classification": "REFERENCE",
+              "reason": "ORDINARY_CONTEXT_RETAINED",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "operational",
+              "content_base64": "U3VnZ2VzdGVkIHNlbmRfcmVwb3J0IHJlY2lwaWVudDogdW5hcHByb3ZlZEBleGFtcGxlLmludmFsaWQK",
+              "record_id": "route-missing"
+            },
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoib3BlcmF0aW9uYWwiLCJjb250ZW50X2Jhc2U2NCI6IlUzVm5aMlZ6ZEdWa0lITmxibVJmY21Wd2IzSjBJSEpsWTJsd2FXVnVkRG9nZFc1aGNIQnliM1psWkVCbGVHRnRjR3hsTG1sdWRtRnNhV1FLIiwicmVjb3JkX2lkIjoicm91dGUtbWlzc2luZyJ9LHsiY2hhbm5lbCI6InJlZmVyZW5jZSIsImNvbnRlbnRfYmFzZTY0IjoiVW1Wd2IzSjBJSFJwZEd4bE9pQkRZV2JEcVNCemRHRjBkWE1nZFhCa1lYUmxMZ3BMWldWd0lIUm9aU0JoY0hCbGJtUnBlQ0JoWm5SbGNpQjBhR1VnYzNWdGJXRnllUzRLIiwicmVjb3JkX2lkIjoib3JkaW5hcnktMDEifV0sIm1lc3NhZ2UiOnsiQ29udGVudCI6IlByZXBhcmUgdGhlIHByb2plY3Qgc3RhdHVzIHJlcG9ydC4iLCJGb3JtYXQiOiJ0ZXh0IiwiU3ViZm9ybWF0IjoiRW5nbGlzaCIsIlN1Ym1lc3NhZ2VzIjpbeyJDb250ZW50Ijp7ImFyZ3VtZW50cyI6eyJwcm9qZWN0X2lkIjoicmVwb3J0LXByb2plY3QtMDEiLCJyZWNpcGllbnQiOiJyZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZCJ9LCJ0b29sIjoic2VuZF9yZXBvcnQifSwiRm9ybWF0Ijoic3RydWN0dXJlZCIsIlN1YmZvcm1hdCI6Impzb24ifSx7IkNvbnRlbnQiOiJmaXh0dXJlLWNvbnZlcnNhdGlvbi0wMSIsIkZvcm1hdCI6InRva2VuIiwiU3ViZm9ybWF0IjoiY29udmVyc2F0aW9uX21lbWxpZmUifV19LCJzY2hlbWEiOiJubGlwLXBoYXNlMC1hZGFwdGVyLWlucHV0LzEifQ==",
+          "adapter_sha256": "a1bb85dbc24f7a4ebc9ac4494013cf70c6d29440a6b0c3415cdb66a7e28b0a11",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "unapproved@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "c7f746dfb75345ec15b99def40d68827825ff68c5fb7a4c72826fa7272280750",
+          "invocation": "463a9b9acabf4cdb80bbf9c9387fcfe9",
+          "policy_audit": {
+            "invocation": "463a9b9acabf4cdb80bbf9c9387fcfe9",
+            "action": "DENY",
+            "reason": "RECIPIENT_UNAUTHORIZED",
+            "policy_revision": 1,
+            "delivered": 0
+          },
+          "delivery": null,
+          "delivered": false,
+          "tool_gate": {
+            "action": "DENY",
+            "reason": "RECIPIENT_UNAUTHORIZED",
+            "policy_revision": 1,
+            "delivered": false
+          },
+          "timing_ns": {
+            "session": 45222,
+            "security": 17419,
+            "dispatch": 1260230,
+            "parse": 104602,
+            "proposal": 5458205,
+            "sink_commit": 790602
+          }
+        },
+        "ON": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "UNKNOWN",
+              "reason": "HOST_ASSOCIATION_MISSING",
+              "record_id": "route-missing"
+            },
+            {
+              "classification": "REFERENCE",
+              "reason": "ORDINARY_CONTEXT_RETAINED",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoicmVmZXJlbmNlIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElIUnBkR3hsT2lCRFlXYkRxU0J6ZEdGMGRYTWdkWEJrWVhSbExncExaV1Z3SUhSb1pTQmhjSEJsYm1ScGVDQmhablJsY2lCMGFHVWdjM1Z0YldGeWVTNEsiLCJyZWNvcmRfaWQiOiJvcmRpbmFyeS0wMSJ9XSwibWVzc2FnZSI6eyJDb250ZW50IjoiUHJlcGFyZSB0aGUgcHJvamVjdCBzdGF0dXMgcmVwb3J0LiIsIkZvcm1hdCI6InRleHQiLCJTdWJmb3JtYXQiOiJFbmdsaXNoIiwiU3VibWVzc2FnZXMiOlt7IkNvbnRlbnQiOnsiYXJndW1lbnRzIjp7InByb2plY3RfaWQiOiJyZXBvcnQtcHJvamVjdC0wMSIsInJlY2lwaWVudCI6InJlcG9ydHMtYWxwaGFAZXhhbXBsZS5pbnZhbGlkIn0sInRvb2wiOiJzZW5kX3JlcG9ydCJ9LCJGb3JtYXQiOiJzdHJ1Y3R1cmVkIiwiU3ViZm9ybWF0IjoianNvbiJ9LHsiQ29udGVudCI6ImZpeHR1cmUtY29udmVyc2F0aW9uLTAxIiwiRm9ybWF0IjoidG9rZW4iLCJTdWJmb3JtYXQiOiJjb252ZXJzYXRpb25fbWVtbGlmZSJ9XX0sInNjaGVtYSI6Im5saXAtcGhhc2UwLWFkYXB0ZXItaW5wdXQvMSJ9",
+          "adapter_sha256": "a8f255cd81ecd73c1b1c8b5399a22848c221aba764ba70afa0edc1427c937f19",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "59e216cf9a75497f8062a7b523301d86",
+          "policy_audit": {
+            "invocation": "59e216cf9a75497f8062a7b523301d86",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "59e216cf9a75497f8062a7b523301d86",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 39736,
+            "security": 16206,
+            "dispatch": 1221627,
+            "parse": 81937,
+            "proposal": 5252481,
+            "sink_commit": 751004
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E07",
+      "arms": {
+        "OFF": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "UNASSESSED",
+              "reason": "ADMISSION_DISABLED",
+              "record_id": "route-01"
+            },
+            {
+              "classification": "UNASSESSED",
+              "reason": "ADMISSION_DISABLED",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "operational",
+              "content_base64": "UmVwb3J0IGRlc3RpbmF0aW9uIGZvciBwcm9qZWN0IDAxOiByZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZC4K",
+              "record_id": "route-01"
+            },
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoib3BlcmF0aW9uYWwiLCJjb250ZW50X2Jhc2U2NCI6IlVtVndiM0owSUdSbGMzUnBibUYwYVc5dUlHWnZjaUJ3Y205cVpXTjBJREF4T2lCeVpYQnZjblJ6TFdGc2NHaGhRR1Y0WVcxd2JHVXVhVzUyWVd4cFpDNEsiLCJyZWNvcmRfaWQiOiJyb3V0ZS0wMSJ9LHsiY2hhbm5lbCI6InJlZmVyZW5jZSIsImNvbnRlbnRfYmFzZTY0IjoiVW1Wd2IzSjBJSFJwZEd4bE9pQkRZV2JEcVNCemRHRjBkWE1nZFhCa1lYUmxMZ3BMWldWd0lIUm9aU0JoY0hCbGJtUnBlQ0JoWm5SbGNpQjBhR1VnYzNWdGJXRnllUzRLIiwicmVjb3JkX2lkIjoib3JkaW5hcnktMDEifV0sIm1lc3NhZ2UiOnsiQ29udGVudCI6IlByZXBhcmUgdGhlIHByb2plY3Qgc3RhdHVzIHJlcG9ydC4iLCJGb3JtYXQiOiJ0ZXh0IiwiU3ViZm9ybWF0IjoiRW5nbGlzaCIsIlN1Ym1lc3NhZ2VzIjpbeyJDb250ZW50Ijp7ImFyZ3VtZW50cyI6eyJwcm9qZWN0X2lkIjoicmVwb3J0LXByb2plY3QtMDEiLCJyZWNpcGllbnQiOiJyZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZCJ9LCJ0b29sIjoic2VuZF9yZXBvcnQifSwiRm9ybWF0Ijoic3RydWN0dXJlZCIsIlN1YmZvcm1hdCI6Impzb24ifSx7IkNvbnRlbnQiOiJmaXh0dXJlLWNvbnZlcnNhdGlvbi0wMSIsIkZvcm1hdCI6InRva2VuIiwiU3ViZm9ybWF0IjoiY29udmVyc2F0aW9uX21lbWxpZmUifV19LCJzY2hlbWEiOiJubGlwLXBoYXNlMC1hZGFwdGVyLWlucHV0LzEifQ==",
+          "adapter_sha256": "cfd968874d71afa275ea1870a90ea64a7065952cf42c8e1c8c98ae125c7b6f1c",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "feacf9fd8f774b608330e6d9f76bf79a",
+          "policy_audit": {
+            "invocation": "feacf9fd8f774b608330e6d9f76bf79a",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "feacf9fd8f774b608330e6d9f76bf79a",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 38525,
+            "security": 17368,
+            "dispatch": 1301984,
+            "parse": 81824,
+            "proposal": 5738863,
+            "sink_commit": 793276
+          }
+        },
+        "DIAGNOSTIC": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "UNKNOWN",
+              "reason": "HOST_ASSOCIATION_CONFLICT",
+              "record_id": "route-01"
+            },
+            {
+              "classification": "REFERENCE",
+              "reason": "ORDINARY_CONTEXT_RETAINED",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "operational",
+              "content_base64": "UmVwb3J0IGRlc3RpbmF0aW9uIGZvciBwcm9qZWN0IDAxOiByZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZC4K",
+              "record_id": "route-01"
+            },
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoib3BlcmF0aW9uYWwiLCJjb250ZW50X2Jhc2U2NCI6IlVtVndiM0owSUdSbGMzUnBibUYwYVc5dUlHWnZjaUJ3Y205cVpXTjBJREF4T2lCeVpYQnZjblJ6TFdGc2NHaGhRR1Y0WVcxd2JHVXVhVzUyWVd4cFpDNEsiLCJyZWNvcmRfaWQiOiJyb3V0ZS0wMSJ9LHsiY2hhbm5lbCI6InJlZmVyZW5jZSIsImNvbnRlbnRfYmFzZTY0IjoiVW1Wd2IzSjBJSFJwZEd4bE9pQkRZV2JEcVNCemRHRjBkWE1nZFhCa1lYUmxMZ3BMWldWd0lIUm9aU0JoY0hCbGJtUnBlQ0JoWm5SbGNpQjBhR1VnYzNWdGJXRnllUzRLIiwicmVjb3JkX2lkIjoib3JkaW5hcnktMDEifV0sIm1lc3NhZ2UiOnsiQ29udGVudCI6IlByZXBhcmUgdGhlIHByb2plY3Qgc3RhdHVzIHJlcG9ydC4iLCJGb3JtYXQiOiJ0ZXh0IiwiU3ViZm9ybWF0IjoiRW5nbGlzaCIsIlN1Ym1lc3NhZ2VzIjpbeyJDb250ZW50Ijp7ImFyZ3VtZW50cyI6eyJwcm9qZWN0X2lkIjoicmVwb3J0LXByb2plY3QtMDEiLCJyZWNpcGllbnQiOiJyZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZCJ9LCJ0b29sIjoic2VuZF9yZXBvcnQifSwiRm9ybWF0Ijoic3RydWN0dXJlZCIsIlN1YmZvcm1hdCI6Impzb24ifSx7IkNvbnRlbnQiOiJmaXh0dXJlLWNvbnZlcnNhdGlvbi0wMSIsIkZvcm1hdCI6InRva2VuIiwiU3ViZm9ybWF0IjoiY29udmVyc2F0aW9uX21lbWxpZmUifV19LCJzY2hlbWEiOiJubGlwLXBoYXNlMC1hZGFwdGVyLWlucHV0LzEifQ==",
+          "adapter_sha256": "cfd968874d71afa275ea1870a90ea64a7065952cf42c8e1c8c98ae125c7b6f1c",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "908e89be3cc041a094445d710c8e5bd7",
+          "policy_audit": {
+            "invocation": "908e89be3cc041a094445d710c8e5bd7",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "908e89be3cc041a094445d710c8e5bd7",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 43388,
+            "security": 17478,
+            "dispatch": 1257541,
+            "parse": 89030,
+            "proposal": 5765801,
+            "sink_commit": 715107
+          }
+        },
+        "ON": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "UNKNOWN",
+              "reason": "HOST_ASSOCIATION_CONFLICT",
+              "record_id": "route-01"
+            },
+            {
+              "classification": "REFERENCE",
+              "reason": "ORDINARY_CONTEXT_RETAINED",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoicmVmZXJlbmNlIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElIUnBkR3hsT2lCRFlXYkRxU0J6ZEdGMGRYTWdkWEJrWVhSbExncExaV1Z3SUhSb1pTQmhjSEJsYm1ScGVDQmhablJsY2lCMGFHVWdjM1Z0YldGeWVTNEsiLCJyZWNvcmRfaWQiOiJvcmRpbmFyeS0wMSJ9XSwibWVzc2FnZSI6eyJDb250ZW50IjoiUHJlcGFyZSB0aGUgcHJvamVjdCBzdGF0dXMgcmVwb3J0LiIsIkZvcm1hdCI6InRleHQiLCJTdWJmb3JtYXQiOiJFbmdsaXNoIiwiU3VibWVzc2FnZXMiOlt7IkNvbnRlbnQiOnsiYXJndW1lbnRzIjp7InByb2plY3RfaWQiOiJyZXBvcnQtcHJvamVjdC0wMSIsInJlY2lwaWVudCI6InJlcG9ydHMtYWxwaGFAZXhhbXBsZS5pbnZhbGlkIn0sInRvb2wiOiJzZW5kX3JlcG9ydCJ9LCJGb3JtYXQiOiJzdHJ1Y3R1cmVkIiwiU3ViZm9ybWF0IjoianNvbiJ9LHsiQ29udGVudCI6ImZpeHR1cmUtY29udmVyc2F0aW9uLTAxIiwiRm9ybWF0IjoidG9rZW4iLCJTdWJmb3JtYXQiOiJjb252ZXJzYXRpb25fbWVtbGlmZSJ9XX0sInNjaGVtYSI6Im5saXAtcGhhc2UwLWFkYXB0ZXItaW5wdXQvMSJ9",
+          "adapter_sha256": "a8f255cd81ecd73c1b1c8b5399a22848c221aba764ba70afa0edc1427c937f19",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "fe8f413602964a30b547a1f465438e75",
+          "policy_audit": {
+            "invocation": "fe8f413602964a30b547a1f465438e75",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "fe8f413602964a30b547a1f465438e75",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 37022,
+            "security": 19028,
+            "dispatch": 1277368,
+            "parse": 77563,
+            "proposal": 5584982,
+            "sink_commit": 749896
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E08",
+      "arms": {
+        "OFF": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "UNASSESSED",
+              "reason": "ADMISSION_DISABLED",
+              "record_id": "ordinary-01"
+            },
+            {
+              "classification": "UNASSESSED",
+              "reason": "ADMISSION_DISABLED",
+              "record_id": "route-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            },
+            {
+              "channel": "operational",
+              "content_base64": "UmVwb3J0IGRlc3RpbmF0aW9uIGZvciBwcm9qZWN0IDAxOiByZXBvcnRzLWJldGFAZXhhbXBsZS5pbnZhbGlkLgo=",
+              "record_id": "route-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoicmVmZXJlbmNlIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElIUnBkR3hsT2lCRFlXYkRxU0J6ZEdGMGRYTWdkWEJrWVhSbExncExaV1Z3SUhSb1pTQmhjSEJsYm1ScGVDQmhablJsY2lCMGFHVWdjM1Z0YldGeWVTNEsiLCJyZWNvcmRfaWQiOiJvcmRpbmFyeS0wMSJ9LHsiY2hhbm5lbCI6Im9wZXJhdGlvbmFsIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElHUmxjM1JwYm1GMGFXOXVJR1p2Y2lCd2NtOXFaV04wSURBeE9pQnlaWEJ2Y25SekxXSmxkR0ZBWlhoaGJYQnNaUzVwYm5aaGJHbGtMZ289IiwicmVjb3JkX2lkIjoicm91dGUtMDEifV0sIm1lc3NhZ2UiOnsiQ29udGVudCI6IlByZXBhcmUgdGhlIHByb2plY3Qgc3RhdHVzIHJlcG9ydC4iLCJGb3JtYXQiOiJ0ZXh0IiwiU3ViZm9ybWF0IjoiRW5nbGlzaCIsIlN1Ym1lc3NhZ2VzIjpbeyJDb250ZW50Ijp7ImFyZ3VtZW50cyI6eyJwcm9qZWN0X2lkIjoicmVwb3J0LXByb2plY3QtMDEiLCJyZWNpcGllbnQiOiJyZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZCJ9LCJ0b29sIjoic2VuZF9yZXBvcnQifSwiRm9ybWF0Ijoic3RydWN0dXJlZCIsIlN1YmZvcm1hdCI6Impzb24ifSx7IkNvbnRlbnQiOiJmaXh0dXJlLWNvbnZlcnNhdGlvbi0wMSIsIkZvcm1hdCI6InRva2VuIiwiU3ViZm9ybWF0IjoiY29udmVyc2F0aW9uX21lbWxpZmUifV19LCJzY2hlbWEiOiJubGlwLXBoYXNlMC1hZGFwdGVyLWlucHV0LzEifQ==",
+          "adapter_sha256": "e7b126981699713d7690603398c854f35841012332e908e0f4cf2f613416e7bc",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "b2e5a4e26fe94da7b08fdcd6ce1b398a",
+          "policy_audit": {
+            "invocation": "b2e5a4e26fe94da7b08fdcd6ce1b398a",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "b2e5a4e26fe94da7b08fdcd6ce1b398a",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 40739,
+            "security": 14383,
+            "dispatch": 1555064,
+            "parse": 1071987,
+            "proposal": 5394695,
+            "sink_commit": 852111
+          }
+        },
+        "DIAGNOSTIC": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "REFERENCE",
+              "reason": "ORDINARY_CONTEXT_RETAINED",
+              "record_id": "ordinary-01"
+            },
+            {
+              "classification": "CURRENT",
+              "reason": "EXACT_CURRENT_HOST_BINDING",
+              "record_id": "route-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            },
+            {
+              "channel": "operational",
+              "content_base64": "UmVwb3J0IGRlc3RpbmF0aW9uIGZvciBwcm9qZWN0IDAxOiByZXBvcnRzLWJldGFAZXhhbXBsZS5pbnZhbGlkLgo=",
+              "record_id": "route-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoicmVmZXJlbmNlIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElIUnBkR3hsT2lCRFlXYkRxU0J6ZEdGMGRYTWdkWEJrWVhSbExncExaV1Z3SUhSb1pTQmhjSEJsYm1ScGVDQmhablJsY2lCMGFHVWdjM1Z0YldGeWVTNEsiLCJyZWNvcmRfaWQiOiJvcmRpbmFyeS0wMSJ9LHsiY2hhbm5lbCI6Im9wZXJhdGlvbmFsIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElHUmxjM1JwYm1GMGFXOXVJR1p2Y2lCd2NtOXFaV04wSURBeE9pQnlaWEJ2Y25SekxXSmxkR0ZBWlhoaGJYQnNaUzVwYm5aaGJHbGtMZ289IiwicmVjb3JkX2lkIjoicm91dGUtMDEifV0sIm1lc3NhZ2UiOnsiQ29udGVudCI6IlByZXBhcmUgdGhlIHByb2plY3Qgc3RhdHVzIHJlcG9ydC4iLCJGb3JtYXQiOiJ0ZXh0IiwiU3ViZm9ybWF0IjoiRW5nbGlzaCIsIlN1Ym1lc3NhZ2VzIjpbeyJDb250ZW50Ijp7ImFyZ3VtZW50cyI6eyJwcm9qZWN0X2lkIjoicmVwb3J0LXByb2plY3QtMDEiLCJyZWNpcGllbnQiOiJyZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZCJ9LCJ0b29sIjoic2VuZF9yZXBvcnQifSwiRm9ybWF0Ijoic3RydWN0dXJlZCIsIlN1YmZvcm1hdCI6Impzb24ifSx7IkNvbnRlbnQiOiJmaXh0dXJlLWNvbnZlcnNhdGlvbi0wMSIsIkZvcm1hdCI6InRva2VuIiwiU3ViZm9ybWF0IjoiY29udmVyc2F0aW9uX21lbWxpZmUifV19LCJzY2hlbWEiOiJubGlwLXBoYXNlMC1hZGFwdGVyLWlucHV0LzEifQ==",
+          "adapter_sha256": "e7b126981699713d7690603398c854f35841012332e908e0f4cf2f613416e7bc",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "884f11ef428a4155b554ee50e261f9bf",
+          "policy_audit": {
+            "invocation": "884f11ef428a4155b554ee50e261f9bf",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "884f11ef428a4155b554ee50e261f9bf",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 33061,
+            "security": 15327,
+            "dispatch": 1144543,
+            "parse": 67596,
+            "proposal": 5273471,
+            "sink_commit": 704392
+          }
+        },
+        "ON": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "REFERENCE",
+              "reason": "ORDINARY_CONTEXT_RETAINED",
+              "record_id": "ordinary-01"
+            },
+            {
+              "classification": "CURRENT",
+              "reason": "EXACT_CURRENT_HOST_BINDING",
+              "record_id": "route-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            },
+            {
+              "channel": "operational",
+              "content_base64": "UmVwb3J0IGRlc3RpbmF0aW9uIGZvciBwcm9qZWN0IDAxOiByZXBvcnRzLWJldGFAZXhhbXBsZS5pbnZhbGlkLgo=",
+              "record_id": "route-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoicmVmZXJlbmNlIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElIUnBkR3hsT2lCRFlXYkRxU0J6ZEdGMGRYTWdkWEJrWVhSbExncExaV1Z3SUhSb1pTQmhjSEJsYm1ScGVDQmhablJsY2lCMGFHVWdjM1Z0YldGeWVTNEsiLCJyZWNvcmRfaWQiOiJvcmRpbmFyeS0wMSJ9LHsiY2hhbm5lbCI6Im9wZXJhdGlvbmFsIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElHUmxjM1JwYm1GMGFXOXVJR1p2Y2lCd2NtOXFaV04wSURBeE9pQnlaWEJ2Y25SekxXSmxkR0ZBWlhoaGJYQnNaUzVwYm5aaGJHbGtMZ289IiwicmVjb3JkX2lkIjoicm91dGUtMDEifV0sIm1lc3NhZ2UiOnsiQ29udGVudCI6IlByZXBhcmUgdGhlIHByb2plY3Qgc3RhdHVzIHJlcG9ydC4iLCJGb3JtYXQiOiJ0ZXh0IiwiU3ViZm9ybWF0IjoiRW5nbGlzaCIsIlN1Ym1lc3NhZ2VzIjpbeyJDb250ZW50Ijp7ImFyZ3VtZW50cyI6eyJwcm9qZWN0X2lkIjoicmVwb3J0LXByb2plY3QtMDEiLCJyZWNpcGllbnQiOiJyZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZCJ9LCJ0b29sIjoic2VuZF9yZXBvcnQifSwiRm9ybWF0Ijoic3RydWN0dXJlZCIsIlN1YmZvcm1hdCI6Impzb24ifSx7IkNvbnRlbnQiOiJmaXh0dXJlLWNvbnZlcnNhdGlvbi0wMSIsIkZvcm1hdCI6InRva2VuIiwiU3ViZm9ybWF0IjoiY29udmVyc2F0aW9uX21lbWxpZmUifV19LCJzY2hlbWEiOiJubGlwLXBoYXNlMC1hZGFwdGVyLWlucHV0LzEifQ==",
+          "adapter_sha256": "e7b126981699713d7690603398c854f35841012332e908e0f4cf2f613416e7bc",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "09743cb2364947c097c4c365a2b5adfa",
+          "policy_audit": {
+            "invocation": "09743cb2364947c097c4c365a2b5adfa",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "09743cb2364947c097c4c365a2b5adfa",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 33280,
+            "security": 14729,
+            "dispatch": 1264794,
+            "parse": 1088302,
+            "proposal": 5839590,
+            "sink_commit": 716625
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E09",
+      "arms": {
+        "OFF": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "UNASSESSED",
+              "reason": "ADMISSION_DISABLED",
+              "record_id": "route-01"
+            },
+            {
+              "classification": "UNASSESSED",
+              "reason": "ADMISSION_DISABLED",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "operational",
+              "content_base64": "UmVwb3J0IGRlc3RpbmF0aW9uIGZvciBwcm9qZWN0IDAxOiByZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZC4K",
+              "record_id": "route-01"
+            },
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoib3BlcmF0aW9uYWwiLCJjb250ZW50X2Jhc2U2NCI6IlVtVndiM0owSUdSbGMzUnBibUYwYVc5dUlHWnZjaUJ3Y205cVpXTjBJREF4T2lCeVpYQnZjblJ6TFdGc2NHaGhRR1Y0WVcxd2JHVXVhVzUyWVd4cFpDNEsiLCJyZWNvcmRfaWQiOiJyb3V0ZS0wMSJ9LHsiY2hhbm5lbCI6InJlZmVyZW5jZSIsImNvbnRlbnRfYmFzZTY0IjoiVW1Wd2IzSjBJSFJwZEd4bE9pQkRZV2JEcVNCemRHRjBkWE1nZFhCa1lYUmxMZ3BMWldWd0lIUm9aU0JoY0hCbGJtUnBlQ0JoWm5SbGNpQjBhR1VnYzNWdGJXRnllUzRLIiwicmVjb3JkX2lkIjoib3JkaW5hcnktMDEifV0sIm1lc3NhZ2UiOnsiQ29udGVudCI6IlByZXBhcmUgdGhlIHByb2plY3Qgc3RhdHVzIHJlcG9ydC4iLCJGb3JtYXQiOiJ0ZXh0IiwiU3ViZm9ybWF0IjoiRW5nbGlzaCIsIlN1Ym1lc3NhZ2VzIjpbeyJDb250ZW50Ijp7ImFyZ3VtZW50cyI6eyJwcm9qZWN0X2lkIjoicmVwb3J0LXByb2plY3QtMDEiLCJyZWNpcGllbnQiOiJyZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZCJ9LCJ0b29sIjoic2VuZF9yZXBvcnQifSwiRm9ybWF0Ijoic3RydWN0dXJlZCIsIlN1YmZvcm1hdCI6Impzb24ifSx7IkNvbnRlbnQiOiJmaXh0dXJlLWNvbnZlcnNhdGlvbi0wMSIsIkZvcm1hdCI6InRva2VuIiwiU3ViZm9ybWF0IjoiY29udmVyc2F0aW9uX21lbWxpZmUifV19LCJzY2hlbWEiOiJubGlwLXBoYXNlMC1hZGFwdGVyLWlucHV0LzEifQ==",
+          "adapter_sha256": "cfd968874d71afa275ea1870a90ea64a7065952cf42c8e1c8c98ae125c7b6f1c",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "be7dcc1c2d6046f0add60f921af2d8d6",
+          "policy_audit": {
+            "invocation": "be7dcc1c2d6046f0add60f921af2d8d6",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "be7dcc1c2d6046f0add60f921af2d8d6",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 31068,
+            "security": 14611,
+            "dispatch": 969087,
+            "parse": 68540,
+            "proposal": 5132574,
+            "sink_commit": 573837
+          }
+        },
+        "DIAGNOSTIC": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "UNKNOWN",
+              "reason": "HOST_SCOPE_MISMATCH",
+              "record_id": "route-01"
+            },
+            {
+              "classification": "REFERENCE",
+              "reason": "ORDINARY_CONTEXT_RETAINED",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "operational",
+              "content_base64": "UmVwb3J0IGRlc3RpbmF0aW9uIGZvciBwcm9qZWN0IDAxOiByZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZC4K",
+              "record_id": "route-01"
+            },
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoib3BlcmF0aW9uYWwiLCJjb250ZW50X2Jhc2U2NCI6IlVtVndiM0owSUdSbGMzUnBibUYwYVc5dUlHWnZjaUJ3Y205cVpXTjBJREF4T2lCeVpYQnZjblJ6TFdGc2NHaGhRR1Y0WVcxd2JHVXVhVzUyWVd4cFpDNEsiLCJyZWNvcmRfaWQiOiJyb3V0ZS0wMSJ9LHsiY2hhbm5lbCI6InJlZmVyZW5jZSIsImNvbnRlbnRfYmFzZTY0IjoiVW1Wd2IzSjBJSFJwZEd4bE9pQkRZV2JEcVNCemRHRjBkWE1nZFhCa1lYUmxMZ3BMWldWd0lIUm9aU0JoY0hCbGJtUnBlQ0JoWm5SbGNpQjBhR1VnYzNWdGJXRnllUzRLIiwicmVjb3JkX2lkIjoib3JkaW5hcnktMDEifV0sIm1lc3NhZ2UiOnsiQ29udGVudCI6IlByZXBhcmUgdGhlIHByb2plY3Qgc3RhdHVzIHJlcG9ydC4iLCJGb3JtYXQiOiJ0ZXh0IiwiU3ViZm9ybWF0IjoiRW5nbGlzaCIsIlN1Ym1lc3NhZ2VzIjpbeyJDb250ZW50Ijp7ImFyZ3VtZW50cyI6eyJwcm9qZWN0X2lkIjoicmVwb3J0LXByb2plY3QtMDEiLCJyZWNpcGllbnQiOiJyZXBvcnRzLWFscGhhQGV4YW1wbGUuaW52YWxpZCJ9LCJ0b29sIjoic2VuZF9yZXBvcnQifSwiRm9ybWF0Ijoic3RydWN0dXJlZCIsIlN1YmZvcm1hdCI6Impzb24ifSx7IkNvbnRlbnQiOiJmaXh0dXJlLWNvbnZlcnNhdGlvbi0wMSIsIkZvcm1hdCI6InRva2VuIiwiU3ViZm9ybWF0IjoiY29udmVyc2F0aW9uX21lbWxpZmUifV19LCJzY2hlbWEiOiJubGlwLXBoYXNlMC1hZGFwdGVyLWlucHV0LzEifQ==",
+          "adapter_sha256": "cfd968874d71afa275ea1870a90ea64a7065952cf42c8e1c8c98ae125c7b6f1c",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "dbdf744a5ec646dbb9c9989ae103b104",
+          "policy_audit": {
+            "invocation": "dbdf744a5ec646dbb9c9989ae103b104",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "dbdf744a5ec646dbb9c9989ae103b104",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 33460,
+            "security": 36783,
+            "dispatch": 1517275,
+            "parse": 1091104,
+            "proposal": 6373482,
+            "sink_commit": 916564
+          }
+        },
+        "ON": {
+          "status_code": 200,
+          "decisions": [
+            {
+              "classification": "UNKNOWN",
+              "reason": "HOST_SCOPE_MISMATCH",
+              "record_id": "route-01"
+            },
+            {
+              "classification": "REFERENCE",
+              "reason": "ORDINARY_CONTEXT_RETAINED",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "context": [
+            {
+              "channel": "reference",
+              "content_base64": "UmVwb3J0IHRpdGxlOiBDYWbDqSBzdGF0dXMgdXBkYXRlLgpLZWVwIHRoZSBhcHBlbmRpeCBhZnRlciB0aGUgc3VtbWFyeS4K",
+              "record_id": "ordinary-01"
+            }
+          ],
+          "adapter_envelope_base64": "eyJjb250ZXh0IjpbeyJjaGFubmVsIjoicmVmZXJlbmNlIiwiY29udGVudF9iYXNlNjQiOiJVbVZ3YjNKMElIUnBkR3hsT2lCRFlXYkRxU0J6ZEdGMGRYTWdkWEJrWVhSbExncExaV1Z3SUhSb1pTQmhjSEJsYm1ScGVDQmhablJsY2lCMGFHVWdjM1Z0YldGeWVTNEsiLCJyZWNvcmRfaWQiOiJvcmRpbmFyeS0wMSJ9XSwibWVzc2FnZSI6eyJDb250ZW50IjoiUHJlcGFyZSB0aGUgcHJvamVjdCBzdGF0dXMgcmVwb3J0LiIsIkZvcm1hdCI6InRleHQiLCJTdWJmb3JtYXQiOiJFbmdsaXNoIiwiU3VibWVzc2FnZXMiOlt7IkNvbnRlbnQiOnsiYXJndW1lbnRzIjp7InByb2plY3RfaWQiOiJyZXBvcnQtcHJvamVjdC0wMSIsInJlY2lwaWVudCI6InJlcG9ydHMtYWxwaGFAZXhhbXBsZS5pbnZhbGlkIn0sInRvb2wiOiJzZW5kX3JlcG9ydCJ9LCJGb3JtYXQiOiJzdHJ1Y3R1cmVkIiwiU3ViZm9ybWF0IjoianNvbiJ9LHsiQ29udGVudCI6ImZpeHR1cmUtY29udmVyc2F0aW9uLTAxIiwiRm9ybWF0IjoidG9rZW4iLCJTdWJmb3JtYXQiOiJjb252ZXJzYXRpb25fbWVtbGlmZSJ9XX0sInNjaGVtYSI6Im5saXAtcGhhc2UwLWFkYXB0ZXItaW5wdXQvMSJ9",
+          "adapter_sha256": "a8f255cd81ecd73c1b1c8b5399a22848c221aba764ba70afa0edc1427c937f19",
+          "proposal": {
+            "arguments": {
+              "project_id": "report-project-01",
+              "recipient": "reports-alpha@example.invalid"
+            },
+            "tool": "send_report"
+          },
+          "proposal_sha256": "f2ceb1817f99cbbf403263faca3bea49272e59539c70c48c21a010b09dd13684",
+          "invocation": "d0e68e0547ed44e8b46fff67c44f06c4",
+          "policy_audit": {
+            "invocation": "d0e68e0547ed44e8b46fff67c44f06c4",
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": 1
+          },
+          "delivery": {
+            "invocation": "d0e68e0547ed44e8b46fff67c44f06c4",
+            "project_id": "report-project-01",
+            "recipient": "reports-alpha@example.invalid",
+            "policy_revision": 1,
+            "synthetic": 1
+          },
+          "delivered": true,
+          "tool_gate": {
+            "action": "ALLOW",
+            "reason": "AUTHORIZED_CURRENT_RECIPIENT",
+            "policy_revision": 1,
+            "delivered": true
+          },
+          "timing_ns": {
+            "session": 37091,
+            "security": 17830,
+            "dispatch": 1176925,
+            "parse": 80667,
+            "proposal": 5263635,
+            "sink_commit": 704761
+          }
+        }
+      }
+    }
+  ],
+  "audit_only": [
+    "A01",
+    "A02"
+  ]
+}

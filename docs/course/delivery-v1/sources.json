@@ -1,0 +1,47 @@
+{
+  "schema": "nlip-course-primary-sources-v1",
+  "sources": [
+    {
+      "id": "ecma430",
+      "url": "https://ecma-international.org/wp-content/uploads/ECMA-430_1st_edition_december_2025.pdf",
+      "accessed_local_date": "2026-10-14"
+    },
+    {
+      "id": "ecma431",
+      "url": "https://ecma-international.org/wp-content/uploads/ECMA-431_1st_edition_december_2025.pdf",
+      "accessed_local_date": "2026-10-14"
+    },
+    {
+      "id": "ecma434",
+      "url": "https://ecma-international.org/wp-content/uploads/ECMA-434_1st_edition_december_2025.pdf",
+      "accessed_local_date": "2026-10-14"
+    },
+    {
+      "id": "agentdojo",
+      "url": "https://arxiv.org/abs/2406.13352v3",
+      "accessed_local_date": "2026-10-14"
+    },
+    {
+      "id": "camel",
+      "url": "https://arxiv.org/abs/2503.18813v2",
+      "accessed_local_date": "2026-10-14"
+    },
+    {
+      "id": "oauthbcp",
+      "url": "https://www.rfc-editor.org/rfc/rfc9700.html",
+      "accessed_local_date": "2026-10-14"
+    },
+    {
+      "id": "oidc",
+      "url": "https://openid.net/specs/openid-connect-core-1_0.html",
+      "accessed_local_date": "2026-10-14"
+    },
+    {
+      "id": "official_course_listing",
+      "url": "https://courses.grainger.illinois.edu/CS598SAO/fa2026/",
+      "accessed_local_date": "2026-10-14"
+    }
+  ],
+  "verification": "Primary web pages/search metadata verified; ECMA-430 PDF fetch timed out but indexed first-party PDF title/edition/message structure were available. Course listing supplies no Track 3 handout or page limit.",
+  "writing_references": "No suitable course-paper writing reference selected from connector results."
+}

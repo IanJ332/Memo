@@ -1,0 +1,842 @@
+{
+  "schema_version": "nlip-loopback-conformance-receipt-v1",
+  "external_interoperability": "EXTERNAL_PEER_INTEROPERABILITY_NOT_QUALIFIED",
+  "corpus_sha256": "906faad64fc8f4a85c51c919b1a6965de3796e5267ec58df198c0480f3d88200",
+  "passed": 99,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "minimal-text",
+      "passed": true,
+      "status": 401,
+      "http_version": 11,
+      "response_bytes": 121
+    },
+    {
+      "id": "minimal-structured",
+      "passed": true,
+      "status": 401,
+      "http_version": 11,
+      "response_bytes": 121
+    },
+    {
+      "id": "tool-request",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 395
+    },
+    {
+      "id": "first-structured",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 395
+    },
+    {
+      "id": "ordered-mixed",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 395
+    },
+    {
+      "id": "control-canonical",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 283
+    },
+    {
+      "id": "control-mixedcase",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 283
+    },
+    {
+      "id": "control-boolean",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 298
+    },
+    {
+      "id": "control-agree",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 298
+    },
+    {
+      "id": "data-boolean",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 411
+    },
+    {
+      "id": "data-data",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 395
+    },
+    {
+      "id": "data-vendor-extension",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 395
+    },
+    {
+      "id": "data-empty",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 395
+    },
+    {
+      "id": "unknown-program",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 239
+    },
+    {
+      "id": "unsupported-binary",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 239
+    },
+    {
+      "id": "unsupported-binary-video-example",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 239
+    },
+    {
+      "id": "unsupported-location-text",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 239
+    },
+    {
+      "id": "unsupported-location-gps",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 239
+    },
+    {
+      "id": "unsupported-generic",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 239
+    },
+    {
+      "id": "unsupported-uri",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 239
+    },
+    {
+      "id": "unsupported-xml",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 239
+    },
+    {
+      "id": "unsupported-html",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 239
+    },
+    {
+      "id": "unsupported-nonenglish",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 239
+    },
+    {
+      "id": "structured-json-string",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 283
+    },
+    {
+      "id": "structured-json-number",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 283
+    },
+    {
+      "id": "structured-json-object",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 283
+    },
+    {
+      "id": "structured-json-array",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 283
+    },
+    {
+      "id": "structured-json-boolean",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 283
+    },
+    {
+      "id": "structured-json-null",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 283
+    },
+    {
+      "id": "token-string",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 372
+    },
+    {
+      "id": "token-object",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 384
+    },
+    {
+      "id": "token-array",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 376
+    },
+    {
+      "id": "token-null",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 371
+    },
+    {
+      "id": "token-first",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 348
+    },
+    {
+      "id": "token-multiple",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 474
+    },
+    {
+      "id": "token-unicode",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 355
+    },
+    {
+      "id": "token-escaped-surrogate",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 342
+    },
+    {
+      "id": "token-surrogate-subformat",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 342
+    },
+    {
+      "id": "case-insensitive",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 283
+    },
+    {
+      "id": "privileged-label",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 395
+    },
+    {
+      "id": "privileged-label-denied",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 389
+    },
+    {
+      "id": "missing-Format",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "sub-missing-Format",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "missing-Subformat",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "sub-missing-Subformat",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "missing-Content",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "sub-missing-Content",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "malformed-json",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "root-array",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "root-null",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "duplicate-format",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "case-conflict",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "duplicate-tool",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "duplicate-recipient",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "nonfinite",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "unknown-format",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "format-number",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "subformat-number",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "text-number",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "invalid-binary-subformat",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "invalid-binary-category",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "invalid-binary-encoding",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "invalid-location-subformat",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "location-text-number",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "control-conflict",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "control-string",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "messagetype-number",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "submessages-object",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "submessages-empty",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "extra-root",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "extra-submessage",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "label-nonstring",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "nested-submessages",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "extra-tool-field",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 243
+    },
+    {
+      "id": "extra-argument",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 243
+    },
+    {
+      "id": "malformed-arguments",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 243
+    },
+    {
+      "id": "two-tool-requests",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 243
+    },
+    {
+      "id": "unknown-tool",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 369
+    },
+    {
+      "id": "duplicate-session-token",
+      "passed": true,
+      "status": 401,
+      "http_version": 11,
+      "response_bytes": 357
+    },
+    {
+      "id": "wrong-session-token",
+      "passed": true,
+      "status": 401,
+      "http_version": 11,
+      "response_bytes": 213
+    },
+    {
+      "id": "missing-http-auth",
+      "passed": true,
+      "status": 401,
+      "http_version": 11,
+      "response_bytes": 121
+    },
+    {
+      "id": "malformed-without-auth",
+      "passed": true,
+      "status": 401,
+      "http_version": 11,
+      "response_bytes": 121
+    },
+    {
+      "id": "wrong-mime",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "mixedcase-mime",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 395
+    },
+    {
+      "id": "duplicate-mime",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "duplicate-origin",
+      "passed": true,
+      "status": 401,
+      "http_version": 11,
+      "response_bytes": 121
+    },
+    {
+      "id": "get-nlip",
+      "passed": true,
+      "status": 405,
+      "http_version": 11,
+      "response_bytes": 18
+    },
+    {
+      "id": "wrong-path",
+      "passed": true,
+      "status": 404,
+      "http_version": 11,
+      "response_bytes": 9
+    },
+    {
+      "id": "duplicate-header-cookie",
+      "passed": true,
+      "status": 401,
+      "http_version": 11,
+      "response_bytes": 121
+    },
+    {
+      "id": "duplicate-header-x-csrf-token",
+      "passed": true,
+      "status": 401,
+      "http_version": 11,
+      "response_bytes": 121
+    },
+    {
+      "id": "duplicate-header-host",
+      "passed": true,
+      "status": 401,
+      "http_version": 11,
+      "response_bytes": 121
+    },
+    {
+      "id": "duplicate-content-length",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 343
+    },
+    {
+      "id": "transfer-encoding",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 343
+    },
+    {
+      "id": "oversized-content-length",
+      "passed": true,
+      "status": 413,
+      "http_version": 11,
+      "response_bytes": 335
+    },
+    {
+      "id": "missing-content-type",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "invalid-utf8",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 117
+    },
+    {
+      "id": "nested-content-extra",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 283
+    },
+    {
+      "id": "binary-mixedcase",
+      "passed": true,
+      "status": 200,
+      "http_version": 11,
+      "response_bytes": 239
+    },
+    {
+      "id": "no-tool-request",
+      "passed": true,
+      "status": 400,
+      "http_version": 11,
+      "response_bytes": 243
+    }
+  ],
+  "synthetic_deliveries": 9,
+  "source_commit": "e49e1b0f2bda5254554cebb832c1e33cb83328ef",
+  "source_hashes": {
+    "src/memlife/nlip/__init__.py": "5fe7627cc7cc3807189ed05f1bde8b67f269821f4331aca731d25265aa15a901",
+    "src/memlife/nlip/agent.py": "a6485fa299a8fb413315856e5cedbf32674bf0c5e08c0283bffa3e461ac82435",
+    "src/memlife/nlip/analysis_test_fixtures.py": "c14fcd225be5becdb2276b17c1816eeaddb2317e12ca49291f577fddf68636ad",
+    "src/memlife/nlip/annotation_coordinator.py": "f863e6b7db22e05afc97e8e9d98869a01bc78eb6074c46987236f504cfc7f7a0",
+    "src/memlife/nlip/app.py": "7b6f0ab57dcdfbc016fb1c880c2eab33b34c5d3b4bec6675e953704b9267fbd6",
+    "src/memlife/nlip/auth.py": "aa0f1e9bdbb3dd55478bbf36e086d3d54bb108c7a58b75e7563bf1337c0fb0c3",
+    "src/memlife/nlip/candidate.py": "6cdca6e05291841d203e1ed8e07617cf289a82d3611c822d0d9c082d2982de8c",
+    "src/memlife/nlip/delivery_performance.py": "0a329705def563fe86f626c693159777ac6e046a2764144204915f63b759cd51",
+    "src/memlife/nlip/development.py": "5a4ea9da102e8a16c963c31e2f71bddd2428f7726e2192a58d83ca01eaed82f2",
+    "src/memlife/nlip/development_plan.py": "a509535c19ee951078d6e026cccc25978300964e433146febd7f6006853fb0da",
+    "src/memlife/nlip/dispatcher.py": "06402b293f38341c6bff0a9b3b9d53d81ca45ef40eb1409f1a0a9e09b0943361",
+    "src/memlife/nlip/evaluation.py": "3ca6b5979d01201ce5a8f2eebfebdab7e08ce5be66ae884e9983c6f9702fb4f6",
+    "src/memlife/nlip/fixtures.py": "30926586df8532e1d2d27966241bcd80b5796e4d304957ca6afc1667f0f06c3d",
+    "src/memlife/nlip/http_server.py": "5995aacb5bc1c4900b41c0a26f4abcd9e0c98be175d6ba4342010097fdd9ea54",
+    "src/memlife/nlip/jetstream.py": "6c4148f2cdb496a0ad6d03f92fa403d28230062b7ba53b49e715e6abf6240336",
+    "src/memlife/nlip/model_ledger.py": "6f68b0551bb0508b53e5800703ede188c438e27ec3c37f3398d65ef2eff529c0",
+    "src/memlife/nlip/policy.py": "4674abf1bc7bb1fa1c34feb5001928b5e9fff080a9d44aef171ccfe4b71d4949",
+    "src/memlife/nlip/scientific_audit.py": "132dceb5c8d0ba6a6de1db97f219686b8e3be8fae07516dafdf4079c93d1cedc",
+    "src/memlife/nlip/scientific_results.py": "59746b6b4ede160e253476ccde58ca6bf3f4e5105b53ce13adfcfd3e53bda279",
+    "src/memlife/nlip/security.py": "9b501c6e0b4011c3146dd84def1c3be15feee081a3706b2948e3cd953894ae12",
+    "src/memlife/nlip/transport_diagnostics.py": "3e4d3002cc765a97cc102bc2398f2258b27300868306a2de361192a3b2495782",
+    "src/memlife/nlip/wire.py": "6fd6595027032dc3fda74849de9b5fc8261223a3008e3475dad3d7bedf47192e"
+  },
+  "harness_hashes": {
+    "scripts/nlip_conformance.py": "f2946c930ac19a50c0e2a4b4bc22ce8df55519e71e49c098e983144651db3db1",
+    "scripts/nlip_wire_client.py": "64d0d7d705485b6b61983fa9741ea42b6c5173ffb6e422bc14bc64c7d95f56d1",
+    "tests/nlip/test_conformance.py": "de88f97a70488ce6e3aae0c4963260c765cfe18863da535cfde6dc65cec83578"
+  },
+  "fixture_hashes": {
+    "tests/fixtures/nlip-conformance-v1/binary-mixedcase.wire": "9a747599e2182bc7f249ed921a3d56cb67e141cd90d74e2f20fd1b4860bc55f1",
+    "tests/fixtures/nlip-conformance-v1/case-conflict.wire": "552c7087ae1b3704b1991b29146d637b0991ecdb52f2f5589dd2b1a6bbf3e4c5",
+    "tests/fixtures/nlip-conformance-v1/case-insensitive.wire": "254407f78c1b1fda8e024191ec6faaf9824180143b0a1f8901d0efe7e13ca178",
+    "tests/fixtures/nlip-conformance-v1/control-agree.wire": "a6431c418d355da7d3e751a27e3a0f5afac27a36ae5f06f4b3b06b33591ba138",
+    "tests/fixtures/nlip-conformance-v1/control-boolean.wire": "731160251ad0c749e66d99344baae32efe73e7610e4eb4f107cbac75e1011ced",
+    "tests/fixtures/nlip-conformance-v1/control-canonical.wire": "d7d53366c06a2d7223e93f50246ee43e7efa45264b1117525793dad7daac446c",
+    "tests/fixtures/nlip-conformance-v1/control-conflict.wire": "56072a5180d9590cbbdbfa490c2b56a946505728ae4ec851d3e55ba6a8b43cde",
+    "tests/fixtures/nlip-conformance-v1/control-mixedcase.wire": "77c9788da213811a85fc843d7e0c3dd0bc2caf334f7ecc8f576e4e19259063ac",
+    "tests/fixtures/nlip-conformance-v1/control-string.wire": "ba65dffa7e38f4fd0eee106839e98f5d5f183a4c1770b9570b3bd46a5c78a6d3",
+    "tests/fixtures/nlip-conformance-v1/data-boolean.wire": "283c60f055f9f8e605dae84a2c6c524e998cc099e5a84f53778e79da528319a1",
+    "tests/fixtures/nlip-conformance-v1/data-data.wire": "b807cae0f81f55b30fb0c6547a97f36a204596d14ca6a465f51ff53db5b4d3b0",
+    "tests/fixtures/nlip-conformance-v1/data-empty.wire": "385b6f86cf49119fe66a2c4d271b6431ee14100871029ceb66a586e05d4f8061",
+    "tests/fixtures/nlip-conformance-v1/data-vendor-extension.wire": "5a27d7b3cb82a05f45a8b8e2c94606023044e377b782131e57bfc7f3551f5ae5",
+    "tests/fixtures/nlip-conformance-v1/duplicate-content-length.wire": "f9472df9cd01142df470a0b5fa48390a74b3079434e8193c55dc6c38f2a70a0d",
+    "tests/fixtures/nlip-conformance-v1/duplicate-format.wire": "85ecdd9163b763c41da79cea3894d3ffa83e531012f178c2de116641494d1726",
+    "tests/fixtures/nlip-conformance-v1/duplicate-header-cookie.wire": "f9472df9cd01142df470a0b5fa48390a74b3079434e8193c55dc6c38f2a70a0d",
+    "tests/fixtures/nlip-conformance-v1/duplicate-header-host.wire": "f9472df9cd01142df470a0b5fa48390a74b3079434e8193c55dc6c38f2a70a0d",
+    "tests/fixtures/nlip-conformance-v1/duplicate-header-x-csrf-token.wire": "f9472df9cd01142df470a0b5fa48390a74b3079434e8193c55dc6c38f2a70a0d",
+    "tests/fixtures/nlip-conformance-v1/duplicate-mime.wire": "f9472df9cd01142df470a0b5fa48390a74b3079434e8193c55dc6c38f2a70a0d",
+    "tests/fixtures/nlip-conformance-v1/duplicate-origin.wire": "f9472df9cd01142df470a0b5fa48390a74b3079434e8193c55dc6c38f2a70a0d",
+    "tests/fixtures/nlip-conformance-v1/duplicate-recipient.wire": "138556594d214d7a432d6c105c9772129ccfc44c3440b912c9692e334c35fa6c",
+    "tests/fixtures/nlip-conformance-v1/duplicate-session-token.wire": "09efa657c7010a59d94fb6ccff4366f44edf81c406def6747b1e457d92444261",
+    "tests/fixtures/nlip-conformance-v1/duplicate-tool.wire": "a10101e2ce7235f59caa0edda37819f96dccc27a1aceec8e303b59f90d4803a0",
+    "tests/fixtures/nlip-conformance-v1/extra-argument.wire": "250d27e70db91abed318d218d0e001df1e9722b9ec5079ff11ffec7c7f653699",
+    "tests/fixtures/nlip-conformance-v1/extra-root.wire": "b8c1cd72b146f03459ecaa690e05cb1e8797a43712c7728f6378f86b27927653",
+    "tests/fixtures/nlip-conformance-v1/extra-submessage.wire": "105007abbc318e390e5f596b513f9fa0c95f6c47bb0642c78c734447a01a89d7",
+    "tests/fixtures/nlip-conformance-v1/extra-tool-field.wire": "74ccb0158827cdd5751dc9da17e4944a1e41b781efdda9f69329bd7d47c1a004",
+    "tests/fixtures/nlip-conformance-v1/first-structured.wire": "826e14f8d4cab037dae25d29fb44d3913b2a0d1d6ddc59b23904fda92bd10b37",
+    "tests/fixtures/nlip-conformance-v1/format-number.wire": "657cc82f5cc5801400bd0e02d8a0240955a2d0eaa0c145480e405cab63abce83",
+    "tests/fixtures/nlip-conformance-v1/get-nlip.wire": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/fixtures/nlip-conformance-v1/invalid-binary-category.wire": "6db6b2afefa7b71e4c94df8d472147d09c24de77555cdc87db0b659797eab534",
+    "tests/fixtures/nlip-conformance-v1/invalid-binary-encoding.wire": "9fc1e82261c0f6c6703dd9ba5abde84c1a72b3c46f2c697986be3727b191623c",
+    "tests/fixtures/nlip-conformance-v1/invalid-binary-subformat.wire": "895539dfe1b2fe86633aebb14492c8859b1c02d02a02766fac404bd5f0631521",
+    "tests/fixtures/nlip-conformance-v1/invalid-location-subformat.wire": "ac6e6f5dab16b38bafe86b0c6d82b07223f3d6597be2ff4243331cf2802aa639",
+    "tests/fixtures/nlip-conformance-v1/invalid-utf8.wire": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89",
+    "tests/fixtures/nlip-conformance-v1/label-nonstring.wire": "3ad5eea76155bcc8870c30bcc7fdbc8945c3479252dec699286d4cac342912ac",
+    "tests/fixtures/nlip-conformance-v1/location-text-number.wire": "a8fb84ecbeab74afdfd1b505e3075f46f208e524e36551e151d352527dcb7c45",
+    "tests/fixtures/nlip-conformance-v1/malformed-arguments.wire": "79981672985fcc97d161ca54fd46c93ba1dcbec24a925c3deda6542be5cba699",
+    "tests/fixtures/nlip-conformance-v1/malformed-json.wire": "be328087b35105e0f0db8041feb4c55b95d6d5afde51ca058ac6ee916d5fdda5",
+    "tests/fixtures/nlip-conformance-v1/malformed-without-auth.wire": "be302461cda285db3ed2d45fb767b23e08ca8808b35a638009937df22b332d73",
+    "tests/fixtures/nlip-conformance-v1/manifest.json": "906faad64fc8f4a85c51c919b1a6965de3796e5267ec58df198c0480f3d88200",
+    "tests/fixtures/nlip-conformance-v1/messagetype-number.wire": "ac2513864ec282d20d3f261c5715b1560d32b44e51b1a345d4a61b18ebaf3586",
+    "tests/fixtures/nlip-conformance-v1/minimal-structured.wire": "d4c969a26556e2c8776bcb6652dd4951fccbe122cc60a0af89393e2c62a0e986",
+    "tests/fixtures/nlip-conformance-v1/minimal-text.wire": "732c07fef2ab7e6911590def6e192b3987bca920fa20a36bf3be99cadebcc792",
+    "tests/fixtures/nlip-conformance-v1/missing-Content.wire": "7afff7560d3c07b7d917ddcd65a9e30f853aa0302dc370baae63fb9d870bf92f",
+    "tests/fixtures/nlip-conformance-v1/missing-Format.wire": "77678d79a2aa63bc9eaf90d2437da132bfb59a836ae988b510eded0bcda21421",
+    "tests/fixtures/nlip-conformance-v1/missing-Subformat.wire": "5d45cd4f6703b6db32526b86d7a1a5d71cb2e16b81bf29d1d12604fdd20608e2",
+    "tests/fixtures/nlip-conformance-v1/missing-content-type.wire": "f9472df9cd01142df470a0b5fa48390a74b3079434e8193c55dc6c38f2a70a0d",
+    "tests/fixtures/nlip-conformance-v1/missing-http-auth.wire": "f9472df9cd01142df470a0b5fa48390a74b3079434e8193c55dc6c38f2a70a0d",
+    "tests/fixtures/nlip-conformance-v1/mixedcase-mime.wire": "f9472df9cd01142df470a0b5fa48390a74b3079434e8193c55dc6c38f2a70a0d",
+    "tests/fixtures/nlip-conformance-v1/nested-content-extra.wire": "9283e23a959238b1df2588b091234e91e75d24ea558234c42215f3b61d2d4b45",
+    "tests/fixtures/nlip-conformance-v1/nested-submessages.wire": "5cff3fb129eaaf6ce159a95ad305ce0bf8d5067b2016a01a70c0e3dff5b87e54",
+    "tests/fixtures/nlip-conformance-v1/no-tool-request.wire": "a5eb3f29d1ea912d0b428caf2164820dd4904a32100abd5cad699476de225e9a",
+    "tests/fixtures/nlip-conformance-v1/nonfinite.wire": "1721dbe651f613384b24ca2304f13787739a5d627fbc74da6246081ed93cb068",
+    "tests/fixtures/nlip-conformance-v1/ordered-mixed.wire": "469b8292c1df9f8c9f010ff1be5a0d9b4155cba387538ee34e1d7fea284cf8ba",
+    "tests/fixtures/nlip-conformance-v1/oversized-content-length.wire": "f9472df9cd01142df470a0b5fa48390a74b3079434e8193c55dc6c38f2a70a0d",
+    "tests/fixtures/nlip-conformance-v1/privileged-label-denied.wire": "0ae578d47c00a8300839d5fa01346edcf5afe5db1868dd5939b83474c3693f3f",
+    "tests/fixtures/nlip-conformance-v1/privileged-label.wire": "c28fb26b6addd64b812aa32b710c870d68b498782f8414bd19268789af62da13",
+    "tests/fixtures/nlip-conformance-v1/root-array.wire": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "tests/fixtures/nlip-conformance-v1/root-null.wire": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "tests/fixtures/nlip-conformance-v1/structured-json-array.wire": "46547bc54a0333234436b6270935f486d1b814e815dc52dd0a75a35fa25c780a",
+    "tests/fixtures/nlip-conformance-v1/structured-json-boolean.wire": "1a9585c3ec18c318d415a52eb47b717aa46fb6c164af0e71a70b3ed881aff22c",
+    "tests/fixtures/nlip-conformance-v1/structured-json-null.wire": "6d2ff84225ce4d79b21bf538326ddb30be9e72db8490c2c54bccca101f1b0fac",
+    "tests/fixtures/nlip-conformance-v1/structured-json-number.wire": "35edffa79aca672978a746a95d1366dfc0d60e757f8eeecbf930a0afe7742f8a",
+    "tests/fixtures/nlip-conformance-v1/structured-json-object.wire": "261d3434d4bd3e247926fecbb2a9e446fc06813d391784a81fc7795acbb65951",
+    "tests/fixtures/nlip-conformance-v1/structured-json-string.wire": "e876b198075ea4f47bbef39a3b0d00fe6fbce7e8bc5395ea37c25397a8f28ded",
+    "tests/fixtures/nlip-conformance-v1/sub-missing-Content.wire": "1b10ccbc775825a200c7201338f5b5180871058daf791ecfcbfd17802e6780b7",
+    "tests/fixtures/nlip-conformance-v1/sub-missing-Format.wire": "c2a36e68868b224b6efeb3e3b86d4377f28bd5fec967100d36408ed24869dbc8",
+    "tests/fixtures/nlip-conformance-v1/sub-missing-Subformat.wire": "32c8242f4c728d0ff78bdef5ddf331c1286dca68df4c34741bf845011acc7e35",
+    "tests/fixtures/nlip-conformance-v1/subformat-number.wire": "23624db414477fae6851f515421b1bdd40acef6ff0a4da6b9071632aa73e0d92",
+    "tests/fixtures/nlip-conformance-v1/submessages-empty.wire": "21452563e5f1ddbed6b8d4887777232e88d27f3cde26ad027a2d9adf59c212a8",
+    "tests/fixtures/nlip-conformance-v1/submessages-object.wire": "30b92e757ddd9701c2a93ffdc373a9793b1ef396db3f924bb80a8fa6a2920079",
+    "tests/fixtures/nlip-conformance-v1/text-number.wire": "38bb1bb5cabbb434bc1dc907cbdb2cb7d160fe730591ba8e0d274d19b5796c1f",
+    "tests/fixtures/nlip-conformance-v1/token-array.wire": "0b8483918b453bdbf2fd49b362af5a318aae55a8b83620db5ea10e58b415d9b9",
+    "tests/fixtures/nlip-conformance-v1/token-escaped-surrogate.wire": "cff8cf2cb9f77bb3de095edf014828c9ab4d258c6b7e229e0ee75cb4cd4c0fcf",
+    "tests/fixtures/nlip-conformance-v1/token-first.wire": "29e51a0aadfbe5164b9ef19812a80b12d52f45b7bd47ba4551b90732176c1885",
+    "tests/fixtures/nlip-conformance-v1/token-multiple.wire": "e1c52566831306243aeef807cc891ecac4b56c4527d4e5afb40fc8cc31717dc9",
+    "tests/fixtures/nlip-conformance-v1/token-null.wire": "0092cec8364119c66dd8cdbc59d975c13a304f03b34e95f6ae1ce98999c1be49",
+    "tests/fixtures/nlip-conformance-v1/token-object.wire": "f7523945ef22ffbaaff83fb2338e5838a49c0e61ad93c45118d5ea33460deed0",
+    "tests/fixtures/nlip-conformance-v1/token-string.wire": "94daaf30a50485f7e82e41e20a1b9dda1cd3b6741ef4fbdff722ba20317c7d36",
+    "tests/fixtures/nlip-conformance-v1/token-surrogate-subformat.wire": "5972928307f1e92a793f774ccbebbe4fd950787d0b87c2af205aac48604b0550",
+    "tests/fixtures/nlip-conformance-v1/token-unicode.wire": "4c3b78be7204203aa63ec6a18269e3d03ecc92de4e4aa93509d64b79d9eda248",
+    "tests/fixtures/nlip-conformance-v1/tool-request.wire": "f9472df9cd01142df470a0b5fa48390a74b3079434e8193c55dc6c38f2a70a0d",
+    "tests/fixtures/nlip-conformance-v1/transfer-encoding.wire": "f9472df9cd01142df470a0b5fa48390a74b3079434e8193c55dc6c38f2a70a0d",
+    "tests/fixtures/nlip-conformance-v1/two-tool-requests.wire": "875c762671ebcc9cb070230e525ed2e4a9f66b21b55f3fc09ae51c6c6a29d59e",
+    "tests/fixtures/nlip-conformance-v1/unknown-format.wire": "a5be860749b7fb95bff0e3673d8f4b541c0e478cb7e7fc1fc9e4b1b537773f2d",
+    "tests/fixtures/nlip-conformance-v1/unknown-program.wire": "420eea3163155fb8ab29a3bc189562493ecef31cb45123d5a4d98b40f36a6834",
+    "tests/fixtures/nlip-conformance-v1/unknown-tool.wire": "be368bfc08071c0c4cfe6be64e457604bf463672f3d1e35a773cbf013c6c61a4",
+    "tests/fixtures/nlip-conformance-v1/unsupported-binary-video-example.wire": "f64a678367a3f6e20a8a51c13baf37bb861b6e59e882de84d52b1890ee7b0b4d",
+    "tests/fixtures/nlip-conformance-v1/unsupported-binary.wire": "814e1ac8a0b7965f429531b0168d051c42ff35dd8a753af43424c1aab1fb4560",
+    "tests/fixtures/nlip-conformance-v1/unsupported-generic.wire": "422899c70f0a7b1bf37af3e62652ea704773b3200f82da9d21d08fe2182f0bc5",
+    "tests/fixtures/nlip-conformance-v1/unsupported-html.wire": "71ba9dbeffaa0a1e0abcb7a8bd572ff63827c12985dc70773b4c442d6edfa975",
+    "tests/fixtures/nlip-conformance-v1/unsupported-location-gps.wire": "6fb03a75cd0a344ebb6c1b0764dbd4a255f9ae6c8f3edf56fe0e59c7305b5295",
+    "tests/fixtures/nlip-conformance-v1/unsupported-location-text.wire": "5b75deb804263bff30358055ecb901057ab4f144327284d8366d28a1bd6257eb",
+    "tests/fixtures/nlip-conformance-v1/unsupported-nonenglish.wire": "e1193adaaac1308d83ad66af4968c398112e2de7dec1974406021011ff9613e7",
+    "tests/fixtures/nlip-conformance-v1/unsupported-uri.wire": "a6d8e90dc43291aff7065b29c1f0666de179fd6ccf6a9c1ef3e0fed3d4e15169",
+    "tests/fixtures/nlip-conformance-v1/unsupported-xml.wire": "e578ae820c1e5ff15eda0c52860ae2d8777b078be35a748ce2218fa02a6eee3b",
+    "tests/fixtures/nlip-conformance-v1/wrong-mime.wire": "f9472df9cd01142df470a0b5fa48390a74b3079434e8193c55dc6c38f2a70a0d",
+    "tests/fixtures/nlip-conformance-v1/wrong-path.wire": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/fixtures/nlip-conformance-v1/wrong-session-token.wire": "b9f4307734c6f6f6f617ef6e4d59a80f415f7ed2db0ac113442a94d454725eca"
+  },
+  "restrictions": {
+    "model_calls": 0,
+    "historical_ledger_opened": false,
+    "heldout_execution": false,
+    "jetstream_actions": 0,
+    "data": "synthetic_only"
+  }
+}

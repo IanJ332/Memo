@@ -1,0 +1,8 @@
+{
+  "mode": "initially clean local clone without hard links; source fast-forwarded for final candidate tests",
+  "initial_clone_revision": "6d7ba8eb3bb58d81986bd321a4dcf0ff7afd99d2",
+  "final_candidate_checkout_revision": "fe5111790e4f389d90d082b57dd505c2a0749556",
+  "environment": "19 documented hash-locked wheels installed offline once; reused unchanged",
+  "real_model_calls": 0,
+  "demo_scope": "Old deterministic engineering protocol; never counted as new-corpus heldout model observations"
+}

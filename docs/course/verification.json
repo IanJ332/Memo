@@ -1,0 +1,296 @@
+{
+  "schema": "memlife-course-verification-v1",
+  "date": "2026-10-14",
+  "timezone": "America/Chicago",
+  "parent_commit": "30eb9e9f44c998ee34406f3645f579efec072b69",
+  "tested_source_commit": "ff709d16ebb934191ed10509e4f6e9d1160af43e",
+  "qualified_target": {
+    "os": "macOS",
+    "architecture": "x86_64",
+    "python": "3.12.8",
+    "dependency_distribution_count": 19,
+    "cache_available": true
+  },
+  "linux": "NOT_EXECUTED_NOT_QUALIFIED",
+  "cold_cache": "NOT_EXECUTED",
+  "verdict": "VERIFIED_OFFLINE_CACHE_AVAILABLE_INTEL_MACOS_REPRODUCTION",
+  "fresh_checkout": {
+    "tested_source_commit": "ff709d16ebb934191ed10509e4f6e9d1160af43e",
+    "initial_venv_absent": true,
+    "initial_private_cache_absent": true,
+    "own_prefix_verified": true,
+    "python": "3.12.8 (v3.12.8:2dc476bcb91, Dec  3 2024, 14:43:20) [Clang 13.0.0 (clang-1300.0.29.30)]",
+    "checkout_git_clean_after_checks": true,
+    "demo_output_equal": true,
+    "missing_prerequisites_leave_no_venv": true,
+    "missing_wheels_leave_no_venv": true,
+    "owned_fresh_checkout_removed": true
+  },
+  "commands": [
+    {
+      "label": "source_course_tests",
+      "command": "env -i PATH=/usr/bin:/bin PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 sandbox-exec -f scripts/nlip_loopback.sb .venv/bin/python -I -B -m pytest -q -p no:cacheprovider tests/nlip/test_course_demo.py --junitxml=$PRIVATE_RECEIPT",
+      "started_utc": "2026-10-14T16:56:11.755462+00:00",
+      "wall_seconds": 1.425795,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "status": "PASS",
+      "stdout_sha256": "07178a2aaf2ee2ead43f849e2c519720345345cb0d8862d30b2de4502e5bbced",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pytest": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suite_seconds": 1.027,
+        "junit_sha256": "dbdca28aa29b5df6a91c49a4b86a7b5b42e1dd9b6cf56f886b7ae468a0e42ad8"
+      }
+    },
+    {
+      "label": "source_demo",
+      "command": "sh scripts/demo_nlip_course.sh",
+      "started_utc": "2026-10-14T16:56:13.183116+00:00",
+      "wall_seconds": 1.282004,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "status": "PASS",
+      "stdout_sha256": "e480a9371153a328a27c43768e965df20a3667c3ef5c6042553714ba3f1ef213",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "fresh_local_clone",
+      "command": "git clone --no-hardlinks --quiet \"$LOCAL_SOURCE\" \"$FRESH_CHECKOUT\"",
+      "started_utc": "2026-10-14T16:56:14.468225+00:00",
+      "wall_seconds": 0.441284,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "status": "PASS",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "fresh_missing_prerequisites",
+      "command": "sh scripts/demo_nlip_course.sh",
+      "started_utc": "2026-10-14T16:56:14.934197+00:00",
+      "wall_seconds": 0.016787,
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "status": "PASS",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3053f404d2e9b236b7d667869a4dbaef20a91cc3ccece5718a37eb36663c81c9"
+    },
+    {
+      "label": "fresh_missing_wheels",
+      "command": "MEMLIFE_BOOTSTRAP_PYTHON=$REPO_VENV_PYTHON MEMLIFE_WHEELHOUSE=$EMPTY_CACHE sh scripts/demo_nlip_course.sh",
+      "started_utc": "2026-10-14T16:56:14.952217+00:00",
+      "wall_seconds": 0.134365,
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "status": "PASS",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "2ffd678fa823c947132e93e99d9663907a337de1a6abd192cbd3aadd22fb6847"
+    },
+    {
+      "label": "fresh_setup_and_demo",
+      "command": "MEMLIFE_BOOTSTRAP_PYTHON=$REPO_VENV_PYTHON MEMLIFE_WHEELHOUSE=$VERIFIED_CACHE sh scripts/demo_nlip_course.sh",
+      "started_utc": "2026-10-14T16:56:15.087564+00:00",
+      "wall_seconds": 6.076665,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "status": "PASS",
+      "stdout_sha256": "e480a9371153a328a27c43768e965df20a3667c3ef5c6042553714ba3f1ef213",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "fresh_http_smoke",
+      "command": "env -i PATH=/usr/bin:/bin PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 sandbox-exec -f scripts/nlip_loopback.sb .venv/bin/python -I -B -m pytest -q -p no:cacheprovider tests/nlip/test_course_demo.py tests/nlip/test_http.py --junitxml=$PRIVATE_RECEIPT",
+      "started_utc": "2026-10-14T16:56:21.199853+00:00",
+      "wall_seconds": 1.465962,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "status": "PASS",
+      "stdout_sha256": "aca3d284e59fa99f725d39f3c06b8910ca6e5df13b4caf9e302d33da56b1861b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pytest": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suite_seconds": 1.126,
+        "junit_sha256": "0365513909efa64b68297c38eb785e95c46369208b11f281e4d86c058a5436c3"
+      }
+    },
+    {
+      "label": "fresh_dependency_integrity",
+      "command": "env -i PATH=/usr/bin:/bin PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 sandbox-exec -p '(version 1)(allow default)(deny network*)' .venv/bin/python -I -B -m pytest -q -p no:cacheprovider tests/dependency/test_nlip_minimum_dependencies.py --junitxml=$PRIVATE_RECEIPT",
+      "started_utc": "2026-10-14T16:56:22.667698+00:00",
+      "wall_seconds": 1.773848,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "status": "PASS",
+      "stdout_sha256": "31c10cc9abdcda3e78114d0044cf0d118ba807c0c5d1aae4788010fc15422f46",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pytest": {
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suite_seconds": 1.465,
+        "junit_sha256": "dcaefeec89976ecade4dbedacab4010371d8afb41c9ccd06ea102b7db3759747"
+      }
+    },
+    {
+      "label": "fresh_reused_environment_demo",
+      "command": "sh scripts/demo_nlip_course.sh",
+      "started_utc": "2026-10-14T16:56:24.443341+00:00",
+      "wall_seconds": 1.239971,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "status": "PASS",
+      "stdout_sha256": "e480a9371153a328a27c43768e965df20a3667c3ef5c6042553714ba3f1ef213",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "fresh_pip_check",
+      "command": "env -i PATH=/usr/bin:/bin sandbox-exec -p '(version 1)(allow default)(deny network*)' .venv/bin/python -I -B -m pip check",
+      "started_utc": "2026-10-14T16:56:25.684825+00:00",
+      "wall_seconds": 0.297455,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "status": "PASS",
+      "stdout_sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "offline_regressions": {
+    "command": "env -i PATH=/usr/bin:/bin PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 sandbox-exec -p '(version 1)(allow default)(deny network*)' .venv/bin/python -I -B -m pytest -q -p no:cacheprovider tests/nlip/test_security.py tests/nlip/test_audit.py tests/nlip/test_candidate.py tests/nlip/test_development_plan.py tests/nlip/test_transport_forensics.py tests/nlip/test_jetstream.py tests/dependency/test_nlip_minimum_dependencies.py -k 'not real_loopback' --junitxml=$PRIVATE_RECEIPT",
+    "source_identity": "All selected tests and core application bytes identical to required parent and final source",
+    "tests": 233,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suite_seconds": 12.411,
+    "junit_sha256": "2451ead5679bae70b2ecd09befbca7750c41742e8232889a042bbd201391d5bc"
+  },
+  "loopback_regressions_before_two_launcher_controls": {
+    "command": "env -i PATH=/usr/bin:/bin PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 sandbox-exec -f scripts/nlip_loopback.sb .venv/bin/python -I -B -m pytest -q -p no:cacheprovider tests/nlip/test_course_demo.py tests/nlip/test_http.py tests/nlip/test_transport_forensics.py -k 'real_loopback or not transport_forensics' --junitxml=$PRIVATE_RECEIPT",
+    "note": "Six original course controls plus three HTTP and three transport fixtures. Two later launcher controls pass in the exact-source eight-control run.",
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suite_seconds": 1.506,
+    "junit_sha256": "36abf702b1cc7087268af7e5c3587e2fa519d516a05a1a3e2dd733db1360345f"
+  },
+  "distinct_final_tests_passed": 247,
+  "distinct_final_tests_failed": 0,
+  "distinct_tests_note": "233 offline plus 14 loopback/launcher controls across relevant runs. Fresh-checkout 11+18 are repeated verification, not additional distinct cases.",
+  "initial_wrong_profile_test_run": {
+    "tests": 236,
+    "failures": 3,
+    "errors": 0,
+    "skipped": 0,
+    "suite_seconds": 12.388,
+    "junit_sha256": "13d8372863ae8696469c8978a96792802cc80fcf0e5a5da7f46f4016910104b9",
+    "reason": "Three loopback fixtures placed under deny-all-network; rerun under loopback-only, unchanged core"
+  },
+  "preserved_development_receipts": [
+    {
+      "receipt_id": "verification-760de6f17a75",
+      "records_sha256": "29e1d4a57cf79c08ecb763e9ab446c76812e6772eab373afbfd992b9ee102b22",
+      "reason": "Missing-bootstrap variable expansion plus macOS EXIT trap returned 0; reproduced launcher defect, fixed in ff709d1",
+      "originals_preserved": true
+    },
+    {
+      "receipt_id": "verification-83f7373abaa4",
+      "records_sha256": "22d0e31792a57ee989688fcdcc1b11b62b172935aa670036fd91d87bc070d70a",
+      "reason": "Setup/demo passed; verification harness compared /var versus /private/var text instead of venv directory identity; harness corrected, no application change",
+      "originals_preserved": true
+    }
+  ],
+  "pre_python_launcher_failure": {
+    "operation": "read-only release review",
+    "exit_code": 71,
+    "reason": "Outer restricted launcher rejected sandbox_apply before Python; authorized local execution retained deny-network profile",
+    "subsequent_same_profile_execution": "PASS"
+  },
+  "historical_keycloak": {
+    "status": "OIDC_RUNTIME_QUALIFIED",
+    "runtime_test_this_task": "NOT_EXECUTED_DAEMON_STOPPED",
+    "version": "26.8.0",
+    "image": "quay.io/keycloak/keycloak@sha256:ad1b0f0fa4bb5eff10f7a78eaafbb6d65b25431c1f824b0710836d74373a7dfb",
+    "checks": 49,
+    "successful_real_code_exchanges": 2,
+    "source_match_by_path": {
+      "src/memlife/nlip/agent.py": true,
+      "src/memlife/nlip/app.py": false,
+      "src/memlife/nlip/auth.py": true,
+      "src/memlife/nlip/dispatcher.py": true,
+      "src/memlife/nlip/fixtures.py": true,
+      "src/memlife/nlip/http_server.py": true,
+      "src/memlife/nlip/policy.py": true,
+      "src/memlife/nlip/security.py": true,
+      "src/memlife/nlip/wire.py": true
+    },
+    "current_source_sha256": {
+      "src/memlife/nlip/agent.py": "a6485fa299a8fb413315856e5cedbf32674bf0c5e08c0283bffa3e461ac82435",
+      "src/memlife/nlip/app.py": "7b6f0ab57dcdfbc016fb1c880c2eab33b34c5d3b4bec6675e953704b9267fbd6",
+      "src/memlife/nlip/auth.py": "aa0f1e9bdbb3dd55478bbf36e086d3d54bb108c7a58b75e7563bf1337c0fb0c3",
+      "src/memlife/nlip/dispatcher.py": "06402b293f38341c6bff0a9b3b9d53d81ca45ef40eb1409f1a0a9e09b0943361",
+      "src/memlife/nlip/fixtures.py": "30926586df8532e1d2d27966241bcd80b5796e4d304957ca6afc1667f0f06c3d",
+      "src/memlife/nlip/http_server.py": "5995aacb5bc1c4900b41c0a26f4abcd9e0c98be175d6ba4342010097fdd9ea54",
+      "src/memlife/nlip/policy.py": "4674abf1bc7bb1fa1c34feb5001928b5e9fff080a9d44aef171ccfe4b71d4949",
+      "src/memlife/nlip/security.py": "9b501c6e0b4011c3146dd84def1c3be15feee081a3706b2948e3cd953894ae12",
+      "src/memlife/nlip/wire.py": "94b69ecd9dd54326eac48df8fa625108c112758fd9838779c09afcd88735e5f1"
+    },
+    "authentication_route_ast_identity": {
+      "identity": true,
+      "begin": true,
+      "callback": true,
+      "logout": true
+    },
+    "inherited_application_change": "app.py added ModelOutcomeError import/handling after historical qualification; no fresh complete-build runtime claim",
+    "original_receipt_sha256": "ab486301bee1221772298dc13a2bb94852f96ab06d481164276558821ee590e3"
+  },
+  "course_pdf": {
+    "status": "UNKNOWN_ORIGINAL_BINARY_UNAVAILABLE_THIS_TASK",
+    "expected_sha256": "cb1d81d5c3f80ddd3a505e754e52a994831c2d862b31c2c0028c452a6df355c4",
+    "prior_verified_status": "Parent engineering receipt records nine-page read/hash verification",
+    "fresh_read": false,
+    "checklist": "PROVISIONAL_NOT_DEFINITIVE_PDF_COMPLIANCE",
+    "drive_search": "Targeted title/content searches found no matching handout; no unrelated PDF fetched"
+  },
+  "privacy": "Safe demo results retained; raw JUnit/logs remain ignored and private; release scope reviewed separately",
+  "baseline_integrity": {
+    "baseline_path_count": 429,
+    "changed_baseline_paths": [],
+    "freeze_v1_canonical_sha256": "0e02a86deb1864ecfc0627d4f313642454101b73fa02acdbe6bbc34479fd349b",
+    "core_security_changes": 0,
+    "closed_ledger_accessed_by_demo": false
+  },
+  "new_model_inference_requests": 0,
+  "jetstream_vm_actions": 0,
+  "external_deliveries": 0,
+  "published": false,
+  "performance_study_rerun": false,
+  "delivery_document_checks": {
+    "relative_markdown_links_verified": 24,
+    "json_parse": "PASS",
+    "shell_syntax": "PASS",
+    "git_whitespace": "PASS",
+    "executable_bytes_match_tested_source": true,
+    "tested_delivery_source_sha256": {
+      "scripts/course_demo.py": "ea0e49c2455db65a98cf8fc42fe3c05029784c273a171188f082042827aeda9a",
+      "scripts/demo_nlip_course.sh": "faac33b2b7f9892934bee3a1480b2e205669f207cdd68e2454fe45ad36aa2c5d",
+      "scripts/review_nlip_course_release.py": "c63d227944c1b059d852a561ee74a99f134d4c76a2c4ca59f9133813b9578557",
+      "tests/nlip/test_course_demo.py": "b92d652962b62b39a5618ed764a11bb32fb0a1ba931ab0efb7a0f1338e2cc4f7"
+    },
+    "new_code_ast_parse": "PASS",
+    "proposed_release_files": 40,
+    "proposed_release_pattern_findings": 0,
+    "inherited_pattern_findings": 54,
+    "keycloak_offline_configuration_checks_passed": 12,
+    "installed_distribution_license_inventories": 19,
+    "release_review_wall_seconds": 0.88437
+  }
+}

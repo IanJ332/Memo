@@ -8,10 +8,9 @@
 5. Make targeted source-first changes and run focused tests. Preserve evidence.
 6. Return a self-contained Cloud Reviewer Handoff.
 
-Codex reads root `AGENTS.md`; Gemini CLI reads `GEMINI.md`, which imports the
-same policy and this onboarding guide. Use `/memory show` in Gemini CLI to verify
-what was actually loaded; file presence alone is insufficient. A generic coding
-agent should read these files directly.
+The public checkout uses root `AGENTS.md` for shared instructions.
+A historical Gemini import shim remains in the earlier Git tree.
+A generic coding agent should read these files directly.
 
 Switching the coding assistant does not change an experiment. Changing the
 scientific model/provider requires a new registered identity, request/response

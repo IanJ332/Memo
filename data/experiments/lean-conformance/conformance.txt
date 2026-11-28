@@ -1,0 +1,9 @@
+'Memo.current_iff_exact_host_binding' depends on axioms: [propext, Quot.sound]
+'Memo.reference_remains_visible' depends on axioms: [propext]
+'Memo.operational_channel_requires_current' depends on axioms: [propext]
+'Memo.current_witness' depends on axioms: [propext]
+'Memo.rejected_witnesses' depends on axioms: [propext]
+'Memo.delivery_requires_current_host_authorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Memo.reservation_stays_consumed' depends on axioms: [propext]
+'Memo.failed_attempt_cannot_be_reclaimed' depends on axioms: [propext]
+9 cases, 19 records, 0 mismatches

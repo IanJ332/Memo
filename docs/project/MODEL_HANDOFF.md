@@ -78,7 +78,7 @@ evaluation, and made real data collection the immediate priority (see the
 platform permission and does not create it.
 
 PR #30 (`12d2938c`) added the versioned V4 package boundary. The exact Linux
-package was built from that source and qualified on the existing `jisheng3`
+package was built from that source and qualified on the existing `memo-example-instance`
 instance without any model request: pre-import checks 120/120,
 `LINUX_PACKAGE_VERIFIED`, `V4_HOSTED_CLOSED_GATE_QUALIFIED`, canonical ledger
 integrity `ok` with all four historical reservations intact and `V4_LIVE=0`,
@@ -167,7 +167,7 @@ Predecessor rendering is byte-preserved; `manifest_instruction()` returns the
 original text unless a manifest carries a known successor selector, so
 manifests cannot inject arbitrary prompt text.
 
-Qualification on the existing `jisheng3` environment: `LINUX_PACKAGE_VERIFIED`
+Qualification on the existing `memo-example-instance` environment: `LINUX_PACKAGE_VERIFIED`
 and `V5_HOSTED_CLOSED_GATE_QUALIFIED` with zero model requests and zero
 consumed reservations; canonical ledger integrity `ok` before execution, both
 V5 evidence destinations free, lifecycle opened for the run and restored after.
@@ -246,7 +246,7 @@ or reopen it, and no request was replayed.
 
 The bounded-authority protocol change merged as the source of truth for V4
 hosted execution (see the 2026-11-15 entry). The rebuilt package was deployed
-and re-qualified on the existing `jisheng3` instance: `LINUX_PACKAGE_VERIFIED`,
+and re-qualified on the existing `memo-example-instance` instance: `LINUX_PACKAGE_VERIFIED`,
 `V4_HOSTED_CLOSED_GATE_QUALIFIED`, canonical ledger integrity `ok`, four
 historical reservations intact, `V4_LIVE=0` before execution, both V4 evidence
 destinations free, lifecycle `SHELVED_OFFLOADED -> ACTIVE -> SHELVED`.

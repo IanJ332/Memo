@@ -8,7 +8,7 @@
     "hindsight-api-slim[embedded-db,local-onnx]==0.10.1"
   ],
   "runtime_isolation": {
-    "harness_environment_class": "/home/exouser/Memo/.venv",
+    "harness_environment_class": "/__memo_public__/remote-user/Memo/.venv",
     "provider_environment_class": "persistent-volume/venvs/hindsight-0.10.1",
     "boundary": "loopback HTTP",
     "python_client_installed": false

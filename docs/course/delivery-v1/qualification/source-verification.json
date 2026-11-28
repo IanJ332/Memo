@@ -1,0 +1,34 @@
+{
+  "qualification_local_date": "2026-10-14",
+  "original_handout": {
+    "expected_sha256": "cb1d81d5c3f80ddd3a505e754e52a994831c2d862b31c2c0028c452a6df355c4",
+    "fresh_verification": "UNAVAILABLE",
+    "local_PDFs_hashed": 112,
+    "matching_PDFs": 0,
+    "drive_searches": [
+      "CS598",
+      "NLIP"
+    ],
+    "original_full_document_read": false
+  },
+  "primary_sources_rechecked": [
+    "https://ecma-international.org/wp-content/uploads/ECMA-434_1st_edition_december_2025.pdf",
+    "https://arxiv.org/abs/2406.13352v3",
+    "https://arxiv.org/abs/2503.18813v2",
+    "https://www.rfc-editor.org/rfc/rfc9700.html",
+    "https://openid.net/specs/openid-connect-core-1_0.html",
+    "https://ctan.org/pkg/acmart",
+    "https://tectonic-typesetting.github.io/book/latest/v2cli/compile.html",
+    "https://ecma-international.org/wp-content/uploads/ECMA-431_1st_edition_december_2025.pdf"
+  ],
+  "ecma434_scope": {
+    "7.2.1": "Client authentication",
+    "7.2.2": "Client authorization",
+    "7.2.3": "Privilege misuse prevention",
+    "7.3.2": "Runtime agent behaviour controls"
+  },
+  "acmart_note": "CTAN currently lists 2.20; build pins the unmodified app-bundled official 1.83 class. No latest-version claim.",
+  "official_ACM_proceedings_page": "403 during web retrieval; CTAN class catalog and the actual bundled class inspected",
+  "writing_style": "No suitable writing references found in the returned results.",
+  "ecma430_retrieval": "Fresh first-party PDF and standard page fetches timed out. Metadata retained from the original verified primary-source record; no fresh full-430-document read claimed."
+}

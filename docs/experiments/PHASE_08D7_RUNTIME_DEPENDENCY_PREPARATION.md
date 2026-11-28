@@ -5,7 +5,7 @@ PASS. Native D4 remains BLOCKED and D3/D5 PARTIAL. Stop for independent review.*
 
 CONVERSATION: Phase 08D-7 SDK-only acquisition and qualification. MODEL: GPT-6
 Codex runtime; no independent model-variant receipt. EXECUTION TARGET: assigned
-local worktree `/Users/ian/.codex/worktrees/2373/Memo`. JETSTREAM ACTION: none;
+local worktree `/__memo_public__/worktree/Memo`. JETSTREAM ACTION: none;
 remains SHELVED without querying infrastructure. Date: 2026-10-12,
 America/Chicago.
 
@@ -62,9 +62,9 @@ Nine matching wheels were copied from the existing cache. The originals and
 existing installer metadata were rechecked and remain unchanged. All sixteen
 staged wheels match the exact plan; no additional artifact was acquired.
 
-Wheelhouse: `/Users/ian/.codex/worktrees/2373/Memo/.local/phase08d7/wheelhouse`.
+Wheelhouse: `/__memo_public__/worktree/Memo/.local/phase08d7/wheelhouse`.
 Isolated environment:
-`/Users/ian/.codex/worktrees/2373/Memo/.local/phase08d7/runtime/.venv`.
+`/__memo_public__/worktree/Memo/.local/phase08d7/runtime/.venv`.
 These, requirements and raw logs remain ignored/outside Git.
 
 Installation used existing repository pip **24.3.1** via `--python`, targeting

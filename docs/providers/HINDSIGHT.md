@@ -77,7 +77,7 @@ The authoritative structured result reports `PASS`.
 ## Provider Runtime Isolation
 
 The reviewed retry architecture uses three intentionally distinct environment
-identities. `/home/exouser/Memo/.venv` is contaminated evidence and is never
+identities. `/__memo_public__/remote-user/Memo/.venv` is contaminated evidence and is never
 selected for execution. The clean MemLife/Mem0 harness is derived from the live
 `/dev/sdb` mount as
 `<MEMLIFE_DATA_ROOT>/venvs/memlife-harness-phase04`; it installs
@@ -123,7 +123,7 @@ avoids modifying the Exosphere-managed Docker environment. The service binds to
 loopback only and is called through Hindsight's public REST API.
 
 The live `/dev/sdb` mount is resolved for every run. The managed
-`/home/exouser/.pg0` path is a symlink to the provider directory on that volume;
+`/__memo_public__/remote-user/.pg0` path is a symlink to the provider directory on that volume;
 the run refuses to replace an existing non-symlink path. Hindsight's model cache,
 run artifacts, and database therefore remain on the persistent volume. The
 database URL is `pg0://memlife-phase04`; pg0's own instance layout remains
@@ -276,5 +276,5 @@ records graceful shutdown of the worker, PostgreSQL pool, and embedded pg0.
 After result generation, the local lifecycle controller hung while waiting on
 the completed SSH command. Recovery preserved and validated the result before
 interrupting the controller, deleted only the temporary floating IP created by
-that run, and shelved `jisheng3`. This was cleanup recovery for the existing
+that run, and shelved `memo-example-instance`. This was cleanup recovery for the existing
 lifecycle; no second experiment run or provider/model call occurred.

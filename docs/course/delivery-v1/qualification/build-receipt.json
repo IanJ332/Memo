@@ -1,0 +1,87 @@
+{
+  "schema": "nlip-course-submission-build-v1",
+  "status": "SUBMISSION_FORMAT_VERIFIED",
+  "document_status": "DRAFT",
+  "qualification_local_date": "2026-10-14",
+  "source": "docs/course/delivery-v1/paper.tex",
+  "source_sha256": "3014b7afc12fc5f7519ef18954690ae6a4be2b524a3e5698abd2ccff6166a531",
+  "bibliography": "docs/course/delivery-v1/references.bib",
+  "bibliography_sha256": "8474e6bb139fef2fc46be41ec215a2023ee6935988e0a1620a65d7df3b69cdea",
+  "pdf": "docs/course/delivery-v1/paper.pdf",
+  "pdf_sha256": "de92c5fdbdd7be8a4bb3d73d67fa05292c10e61a4082a720bc8492aa81f3b34a",
+  "pdf_bytes": 107772,
+  "toolchain": {
+    "engine": "Tectonic 0.17.0; XeTeX 0.999994",
+    "binary": "/Applications/ChatGPT.app/Contents/Resources/tectonic/tectonic",
+    "binary_sha256": "f24d708fd3529841a749f347a731377f308b6e8c5f82f32c7cafde72a6b8a6ee",
+    "class": "acmart 2022/02/19 v1.83",
+    "class_options": [
+      "sigconf",
+      "nonacm"
+    ],
+    "class_sha256": "41cbd1444f4b3e8e74a536847f24cc786de5c65b732349781126be303df32f1d",
+    "bundle_identity": "6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c",
+    "template_source": "Unmodified ACM acmart from the app compiler Tectonic default_bundle_v33 resources",
+    "template_catalog": "https://ctan.org/pkg/acmart",
+    "version_scope": "Pinned official bundled class, not a claim of latest CTAN version",
+    "global_installations": 0
+  },
+  "exact_build_command": "MEMLIFE_TECTONIC=/Applications/ChatGPT.app/Contents/Resources/tectonic/tectonic MEMLIFE_TEX_CACHE=/tmp/memlife-paper-qualification/cache sh scripts/build_nlip_paper.sh",
+  "engine_arguments": [
+    "--only-cached",
+    "--untrusted",
+    "-Z",
+    "deterministic-mode",
+    "--keep-logs",
+    "--keep-intermediates",
+    "--outdir",
+    "<owned-mktemp-directory>",
+    "docs/course/delivery-v1/paper.tex"
+  ],
+  "SOURCE_DATE_EPOCH": 1792022400,
+  "reproduction": {
+    "two_clean_build_directories_byte_identical": true,
+    "sha256": "de92c5fdbdd7be8a4bb3d73d67fa05292c10e61a4082a720bc8492aa81f3b34a",
+    "scope": "Same pinned local engine, source and prepared resource cache; no cross-platform byte-identity claim",
+    "development_finding": "SOURCE_DATE_EPOCH alone left variable document metadata; deterministic-mode resolved it."
+  },
+  "physical_pages": 5,
+  "main_body_pages": 4,
+  "references_pages": 1,
+  "appendix_pages": 0,
+  "page_count_rule": "References start on a separate physical page; main body includes title and abstract.",
+  "limits": {
+    "MAIN_BODY_PAGES": 5,
+    "TOTAL_PAGES": 7
+  },
+  "all_fonts_embedded": true,
+  "embedded_font_count": 12,
+  "overfull_horizontal_boxes": 0,
+  "final_vertical_warning_pt": 1.54099,
+  "unresolved_citations_or_references": false,
+  "bibtex": "NOT_INVOKED; standalone inline bibliography with matching .bib metadata",
+  "built_in_editor_final_compilation": "SUCCESS",
+  "visual_inspection": {
+    "all_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "render_dpi": 90,
+    "clipping": false,
+    "overlap": false,
+    "diagram_readable": true,
+    "table_readable": true,
+    "references_rendered": true,
+    "excess_float_whitespace_corrected": true,
+    "note": "Final references page is intentionally sparse. No appendix. Class fonts, margins and line spacing retained."
+  },
+  "private_full_log": {
+    "path": ".local/paper-qualification/paper.log",
+    "sha256": "87d3de06ffb0f9d48dd5dacceea0cd01cdd90d2aa7a2550f3dec7e7917b63dd5"
+  },
+  "original_handout_fresh_verification": "UNAVAILABLE",
+  "verdict_scope": "Verified ACM-format draft under the explicit user-supplied limits; complete handout-to-deliverable compliance remains unverified."
+}

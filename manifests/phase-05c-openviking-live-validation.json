@@ -18,8 +18,8 @@
     "policy_result": "stopped without installation, service startup, configuration mutation, or retry"
   },
   "jetstream": {
-    "instance_name": "jisheng3",
-    "instance_uuid": "5baeeae7-4c29-4903-89fe-2e9df0a8eced",
+    "instance_name": "memo-example-instance",
+    "instance_uuid": "00000000-0000-4000-8000-000000000001",
     "initial_state": "SHELVED",
     "unshelve": "PASS",
     "temporary_floating_ip_created": true,
@@ -33,9 +33,9 @@
     "python": "3.12.3",
     "volume_device": "/dev/sdb",
     "filesystem": "ext4 (previously verified; not re-reported by the structured session payload)",
-    "mount": "/media/volume/jisheng3_volume",
+    "mount": "/__memo_public__/volume",
     "volume_capacity": "49G",
-    "memlife_data_root": "/media/volume/jisheng3_volume/memlife",
+    "memlife_data_root": "/__memo_public__/volume/memlife",
     "root_free_before": "NOT_RETURNED",
     "root_free_after": "NOT_RETURNED",
     "volume_free_before": "NOT_RETURNED",
@@ -43,24 +43,24 @@
     "remote_sync_completed_before_blocker": true
   },
   "protected_runtime_config": {
-    "path": "/home/exouser/Memo/.local/phase05_openviking.env",
-    "owner": "exouser",
+    "path": "/__memo_public__/remote-user/Memo/.local/phase05_openviking.env",
+    "owner": "memo-example-operator",
     "mode": "600",
     "automatic_provisioning": "PASS",
     "contents_serialized": false
   },
   "openviking_environment": {
-    "path": "/media/volume/jisheng3_volume/memlife/venvs/openviking-0.4.22",
+    "path": "/__memo_public__/volume/memlife/venvs/openviking-0.4.22",
     "created_or_reused": true,
     "retained": true,
     "openviking_version": "NOT_INSTALLED",
     "llama_cpp_python": "NOT_INSTALLED",
     "pip_check": "NOT_RUN",
     "cuda_nvidia_installed_audit": "NOT_RUN",
-    "dependency_plan_artifact": "/media/volume/jisheng3_volume/memlife/runs/phase-05-openviking/openviking-pip-plan.json"
+    "dependency_plan_artifact": "/__memo_public__/volume/memlife/runs/phase-05-openviking/openviking-pip-plan.json"
   },
-  "provider_state": "/media/volume/jisheng3_volume/memlife/providers/openviking",
-  "embedding_cache": "/media/volume/jisheng3_volume/memlife/model_cache/openviking/embedding",
+  "provider_state": "/__memo_public__/volume/memlife/providers/openviking",
+  "embedding_cache": "/__memo_public__/volume/memlife/model_cache/openviking/embedding",
   "generated_openviking_config": "NOT_GENERATED",
   "config_hash": "NOT_AVAILABLE",
   "service": {

@@ -3,10 +3,10 @@
 **Status:** local engineering implementation and static audit complete; zero empirical executions.
 
 **Base / branch:** `7d3593bb319b2aa945c5ff20dae4e725a7201e9c` / `phase-08d4-evidence-persistence`.  
-**Execution target:** local macOS worktree (`/Users/ian/.codex/worktrees/9e5b/Memo`).  
+**Execution target:** local macOS worktree (`/__memo_public__/worktree/Memo`).\
 **Jetstream:** no action; remains SHELVED.  
 **Provider / hosted model / local embedding / downstream / RQ3 calls:** `0 / 0 / 0 / 0 / 0`.  
-**Primary checkout unchanged:** `/Users/ian/Desktop/Memo` clean on `main` at base.
+**Primary checkout unchanged:** `/__memo_public__/local-user/Desktop/Memo` clean on `main` at base.
 
 ---
 
@@ -281,5 +281,5 @@ None of these 19 failures were caused or modified by Phase 08D-4 changes.
 
 - **Base SHA Verified:** `7d3593bb319b2aa945c5ff20dae4e725a7201e9c`.
 - **Review Branch:** `phase-08d4-evidence-persistence`.
-- **Primary Checkout Untouched:** `/Users/ian/Desktop/Memo` remains clean on `main`.
+- **Primary Checkout Untouched:** `/__memo_public__/local-user/Desktop/Memo` remains clean on `main`.
 - **Experimental Calls:** Exactly `0` provider calls, `0` hosted-model calls, `0` embedding calls, `0` Jetstream calls, `0` RQ3 calls.

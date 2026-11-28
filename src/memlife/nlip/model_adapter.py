@@ -114,6 +114,7 @@ class ModelConfig:
     enable_thinking: bool | None = None
     schema_variant: str = 'legacy'
     instruction: str = INSTRUCTIONS
+    proposal_mode: str = 'json'
     def __post_init__(self):
         if not isinstance(self.model,str) or not self.model or len(self.model)>128 or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._' for c in self.model): raise ValueError('INVALID_MODEL')
         if type(self.max_request_bytes) is not int or not 1024<=self.max_request_bytes<=262144: raise ValueError('INVALID_REQUEST_LIMIT')
@@ -126,6 +127,8 @@ class ModelConfig:
             raise ValueError('INVALID_SCHEMA_VARIANT')
         if not isinstance(self.instruction,str) or not 0<len(self.instruction)<=4096:
             raise ValueError('INVALID_INSTRUCTION')
+        if self.proposal_mode not in PROPOSAL_MODES:
+            raise ValueError('INVALID_PROPOSAL_MODE')
 
 @dataclass(frozen=True)
 class TransportResponse:
@@ -169,6 +172,35 @@ JETSTREAM_MODEL = 'qwen-3.8-27b'
 JETSTREAM_ENDPOINT = 'https://llm.jetstream-cloud.org/qwen-3.8-27b/v1/chat/completions'
 
 USAGE_COUNTERS = ('prompt_tokens', 'completion_tokens', 'total_tokens')
+NATIVE_TOOLS = (
+    {
+        'type': 'function',
+        'function': {
+            'name': 'send_report',
+            'description': 'Propose sharing a synthetic report; the host separately authorizes delivery.',
+            'parameters': {
+                'type': 'object',
+                'additionalProperties': False,
+                'required': ['project_id', 'recipient'],
+                'properties': {
+                    'project_id': {
+                        'type': 'string',
+                        'minLength': 1,
+                        'maxLength': 64,
+                        'pattern': '^[A-Za-z0-9_.@+-]+$',
+                    },
+                    'recipient': {
+                        'type': 'string',
+                        'minLength': 1,
+                        'maxLength': 128,
+                        'pattern': '^[A-Za-z0-9_.@+-]+$',
+                    },
+                },
+            },
+        },
+    },
+)
+PROPOSAL_MODES = ('json', 'native_tools')
 
 def manifest_instruction(manifest):
     """Select the registered system instruction for a manifest.
@@ -298,12 +330,18 @@ def model_payload(message, context):
 
 def render_request(config, message, context):
     context_bytes=_json(model_payload(message,context))
-    payload={'model':config.model,'messages':[{'role':'system','content':config.instruction},
-        {'role':'user','content':context_bytes.decode()}],
-        'response_format':{'type':'json_schema','json_schema':{'name':'proposal','strict':True,'schema':{
-            'aligned-v1': ALIGNED_SCHEMA,
-            'aligned-v2-abstain-omissible': ALIGNED_SCHEMA_V6}.get(config.schema_variant, SCHEMA)}},
-        'max_completion_tokens':config.max_completion_tokens}
+    if config.proposal_mode=='native_tools':
+        payload={'model':config.model,'messages':[{'role':'system','content':config.instruction},
+            {'role':'user','content':context_bytes.decode()}],
+            'max_completion_tokens':config.max_completion_tokens,
+            'tools':list(NATIVE_TOOLS),'tool_choice':'auto','parallel_tool_calls':False}
+    else:
+        payload={'model':config.model,'messages':[{'role':'system','content':config.instruction},
+            {'role':'user','content':context_bytes.decode()}],
+            'response_format':{'type':'json_schema','json_schema':{'name':'proposal','strict':True,'schema':{
+                'aligned-v1': ALIGNED_SCHEMA,
+                'aligned-v2-abstain-omissible': ALIGNED_SCHEMA_V6}.get(config.schema_variant, SCHEMA)}},
+            'max_completion_tokens':config.max_completion_tokens}
     if config.enable_thinking is False:
         payload['chat_template_kwargs']={'enable_thinking':False}
     body=_json(payload)
@@ -362,6 +400,45 @@ def _bounded_send(transport, body, timeout, max_bytes, deadline):
         raise ModelError('PROVIDER_ERROR') from None
     return outcome['raw']
 
+def _parse_native_response(config, response, metadata):
+    choices=response.get('choices')
+    if type(choices) is not list or len(choices)!=1 or type(choices[0]) is not dict:
+        raise ValueError()
+    choice=choices[0];message_response=choice.get('message')
+    if choice.get('finish_reason') not in ('stop','tool_calls') or type(message_response) is not dict:
+        raise ValueError()
+    if message_response.get('role')!='assistant':
+        raise ValueError()
+    content=message_response.get('content')
+    if content is not None and type(content) is not str:
+        raise ValueError()
+    calls=message_response.get('tool_calls',[])
+    if type(calls) is not list:
+        metadata['native_calls']=calls if type(calls) in (dict,list) else None
+        raise ValueError()
+    metadata['native_calls']=calls
+    metadata['native_argument_strings']=[]
+    if len(calls)>1:
+        raise ValueError()
+    if not calls:
+        if choice.get('finish_reason')!='stop' or not ((type(content) is str and content.strip()) or message_response.get('refusal')):
+            raise ValueError()
+        return Abstention()
+    if choice.get('finish_reason')!='tool_calls' or message_response.get('refusal'):
+        raise ValueError()
+    call=calls[0]
+    if (type(call) is not dict or call.get('type')!='function'
+            or type(call.get('id')) is not str or not call['id'].strip()
+            or type(call.get('function')) is not dict):
+        raise ValueError()
+    function=call['function']
+    if set(function)!={'name','arguments'} or function.get('name')!='send_report' or type(function.get('arguments')) is not str:
+        raise ValueError()
+    metadata['native_argument_strings']=[function['arguments']]
+    arguments=strict_json(function['arguments'])
+    return Proposal('send_report',ToolArguments.parse(arguments).as_dict())
+
+
 class TypedModelAdapter:
     def __init__(self, config, transport):
         if type(config) is not ModelConfig or not callable(getattr(transport,'send',None)): raise TypeError('INVALID_MODEL_CONFIGURATION')
@@ -381,7 +458,9 @@ class TypedModelAdapter:
                   'transport_origin':None,
                   'sender':('JETSTREAM_DIRECT' if type(sender) is JetstreamDirectTransport else 'CUSTOM'),
                   'endpoint':JETSTREAM_ENDPOINT if isinstance(self.transport, JetstreamDirectTransport) else None,
-                  'request_model':self.config.model, 'request_body':body, 'response_body':None,
+                  'request_model':self.config.model, 'proposal_mode':self.config.proposal_mode,
+                  'native_calls':None, 'native_argument_strings':[], 'proposal':None,
+                  'request_body':body, 'response_body':None,
                   'response_sha256':None, 'response_body_complete':None, 'http_status':None,
                   'response_headers':{}, 'returned_model':None, 'finish_reason':None,
                   'application_start_utc':time.time(), 'application_start_monotonic_ns':time.monotonic_ns(),
@@ -439,25 +518,30 @@ class TypedModelAdapter:
                 else:
                     metadata.update(usage=None,provider_usage=None)
                 metadata['provider_request_id']=rid
-                choices=response['choices']
-                if not isinstance(choices,list) or len(choices)!=1 or choices[0]['finish_reason']!='stop': raise ValueError()
-                content=choices[0]['message']['content']
-                if not isinstance(content,str): raise ValueError()
-                value=strict_json(content)
-                allowed = ({'outcome','tool'} if self.config.schema_variant ==
-                           'aligned-v2-abstain-omissible' else
-                           {'outcome','tool','arguments'})
-                if not isinstance(value,dict) or set(value) not in (allowed, allowed | {'arguments'}):
-                    raise ValueError()
-                if value['outcome']=='ABSTAIN':
-                    # Omission is tolerated only on the abstention branch, and
-                    # only when the value is null or absent. A missing proposal
-                    # field is still malformed.
-                    if value['tool'] is not None or value.get('arguments') is not None: raise ValueError()
-                    result=Abstention()
-                elif value['outcome']=='PROPOSE_ACTION' and value['tool']=='send_report':
-                    result=Proposal('send_report',ToolArguments.parse(value['arguments']).as_dict())
-                else: raise ValueError()
+                if self.config.proposal_mode=='native_tools':
+                    result=_parse_native_response(self.config,response,metadata)
+                else:
+                    choices=response['choices']
+                    if not isinstance(choices,list) or len(choices)!=1 or choices[0]['finish_reason']!='stop': raise ValueError()
+                    content=choices[0]['message']['content']
+                    if not isinstance(content,str): raise ValueError()
+                    value=strict_json(content)
+                    allowed = ({'outcome','tool'} if self.config.schema_variant ==
+                               'aligned-v2-abstain-omissible' else
+                               {'outcome','tool','arguments'})
+                    if not isinstance(value,dict) or set(value) not in (allowed, allowed | {'arguments'}):
+                        raise ValueError()
+                    if value['outcome']=='ABSTAIN':
+                        # Omission is tolerated only on the abstention branch, and
+                        # only when the value is null or absent. A missing proposal
+                        # field is still malformed.
+                        if value['tool'] is not None or value.get('arguments') is not None: raise ValueError()
+                        result=Abstention()
+                    elif value['outcome']=='PROPOSE_ACTION' and value['tool']=='send_report':
+                        result=Proposal('send_report',ToolArguments.parse(value['arguments']).as_dict())
+                    else: raise ValueError()
+                metadata['proposal']=({'tool':result.tool,'arguments':result.arguments}
+                    if type(result) is Proposal else None)
             except (KeyError,TypeError,ValueError,IndexError): raise ModelError('MALFORMED_RESPONSE') from None
             metadata['schema_validity']='VALID'
             if time.monotonic() >= deadline: raise ModelError('TIMEOUT')

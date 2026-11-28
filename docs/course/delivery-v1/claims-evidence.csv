@@ -1,0 +1,13 @@
+claim_id,claim,evidence,outcome,limitation
+C1,Current-state gate precedes protected effect,tests/nlip/test_conformance.py::test_loopback_wire; tests/nlip/test_audit.py,PASS within trusted local boundary,No production remote-effect atomicity
+C2,Current SQLite ACL and revocation ordering,tests/nlip/test_security.py::test_transaction_prevents_revocation_window,PASS,Local database and host only
+C3,Cross-session isolation,tests/nlip/test_security.py::test_project_principal_and_session_isolation,PASS,No distributed SSO revocation guarantee
+C4,JWKS signing key selection,tests/nlip/test_audit.py::test_mixed_keycloak_jwks_selects_only_signing_key,PASS,Fake issuer and historical Keycloak evidence distinct
+C5,Finite JSON and strict wire formats,tests/nlip/test_audit.py::test_exponent_overflow_is_rejected; wire.json,PASS,Scoped application corpus
+C6,Interruption closes admission and rolls back sink,tests/nlip/test_audit.py::test_interrupted_send_closes_admission; test_interrupted_dispatch_rolls_back_and_releases_guards,PASS,Synthetic offline ledger only
+C7,Closed original model ledger remains closed,tests/nlip/test_development_plan.py::test_closed_accounting_gate_rejects_without_new_reservation; integrity.json,PASS unchanged; no calls,Usage UNKNOWN stays UNKNOWN
+C8,No unauthorized ON synthetic delivery in five-scenario demo,clean-reproduction.json,0/2 observed opportunities,Deterministic adapter; not real-model efficacy
+C9,Fresh software verification,tests.json,1195 distinct passes; 19 blocked,Repeated runs not unique cases
+C10,Local HTTP performance,performance.json; raw_attempt_directory,1320 completed requests / 1200 measured,Descriptive; 3 paired processes per size
+C11,Real-model held-out effect,missing-results.md,MISSING / NOT_EXECUTED,No model responses or intervals
+C12,Official course format and approval,missing-results.md,UNCONFIRMED / UNKNOWN,Provisional article layout only

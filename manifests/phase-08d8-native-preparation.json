@@ -997,7 +997,7 @@
           "bytes": 7490,
           "compatible_with_target": true,
           "name": "aiosignal",
-          "path": "/Users/ian/Library/Caches/pip/http-v2/8/c/d/4/6/8cd46de09fab9942ca46d5db7df4d49166a3ba9ae11a8ad0ad906daa.body",
+          "path": "/__memo_public__/local-user/Library/Caches/pip/http-v2/8/c/d/4/6/8cd46de09fab9942ca46d5db7df4d49166a3ba9ae11a8ad0ad906daa.body",
           "requires_dist": [
             "frozenlist>=1.1.0",
             "typing-extensions>=4.2; python_version < \"3.13\""
@@ -1684,7 +1684,7 @@
       "wheel_record_files": 8
     }
   ],
-  "sdk_runtime_observed_path": "/Users/ian/.codex/worktrees/2373/Memo/.local/phase08d7/runtime/.venv",
+  "sdk_runtime_observed_path": "/__memo_public__/worktree/Memo/.local/phase08d7/runtime/.venv",
   "source_frontier_total_bytes": 586246,
   "uninspected_source_dependencies": "UNKNOWN",
   "upstream_commit": "f8950b0c07d9e34c76493dba802bb309f0ce60fd",

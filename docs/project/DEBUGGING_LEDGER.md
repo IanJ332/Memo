@@ -522,9 +522,9 @@ each regression. It is not generic troubleshooting advice.
 ## Resource and accounting invariants
 
 - `/dev/sdb` is the persistent disk. Its last verified mount was
-  `/media/volume/jisheng3_volume`; always resolve it live. Never `mkfs` or
+  `/__memo_public__/volume`; always resolve it live. Never `mkfs` or
   reformat it.
-- `jisheng3` normally ends `SHELVED`. Create an owned temporary FIP only for an
+- `memo-example-instance` normally ends `SHELVED`. Create an owned temporary FIP only for an
   authorized run, delete it afterward, and never broadly delete cloud resources.
 - Hindsight and OpenViking can call provider-internal `gpt-oss-120b`. These are
   not downstream RQ3 decision-model calls. Phase 06B RQ3 calls remain zero.

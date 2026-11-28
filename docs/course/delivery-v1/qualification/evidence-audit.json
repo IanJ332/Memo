@@ -1,0 +1,233 @@
+{
+  "schema": "nlip-submission-qualification-audit-v1",
+  "starting_commit": "2243dadc4493c89a5b0c0f86cfc8f286920b6997",
+  "measured_commit": "a5eb575373c2ae8cce3ff899f0048cbfd7d09129",
+  "private_junit_receipts_verified_when_present": [
+    {
+      "path": ".local/delivery-v1/course-offline-final.xml",
+      "sha256": "0f6cdd6693c206e4bba3099973ffe8ddf351af02e41e1d120f73da1bb18fe776",
+      "tests": 436,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": ".local/delivery-v1/course-loopback.xml",
+      "sha256": "abfa674ffb952ec1d375a6a3826696f66e1471975dcf7de74b1f0d33356f7203",
+      "tests": 111,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": ".local/delivery-v1/historical-offline.xml",
+      "sha256": "4d239255a67cc35c124a33667019bc149a91c09d9c6f6b3919260172aaa477dd",
+      "tests": 655,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 12
+    },
+    {
+      "path": ".local/delivery-v1/historical-loopback.xml",
+      "sha256": "c1870997bb2cc3d91079283a7aeda2043baf37bb07b684e3708e4e5ab556800b",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": ".local/delivery-v1/live-blocked.xml",
+      "sha256": "ba007322b6fa9c4a2503eff9bdf51cf0d10d54f13b6da36cdf7f643cefe899e8",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 7
+    },
+    {
+      "path": ".local/delivery-v1/performance-controls-final.xml",
+      "sha256": "fb6569346423fe7c6af40e88dc849fb0618fbcf494232f7eaf05244d2dbc48f8",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "original_package_manifest_verified": 24,
+  "test_outcomes": {
+    "passed": 1195,
+    "skipped": 19
+  },
+  "wire_later_changed_source_outside_wire_path": [
+    "src/memlife/nlip/delivery_performance.py"
+  ],
+  "wire_cases": 99,
+  "wire_source_harness_fixture_hashes_verified": 125,
+  "demo_scenarios": 5,
+  "performance": {
+    "warmups": 120,
+    "measured": 1200,
+    "processes": 12,
+    "cells": 4,
+    "raw_rows": 1320,
+    "status": "VERIFIED_FROM_RAW_ROWS"
+  },
+  "raw_performance_hashes_verified": 15,
+  "source_hashes_verified": 22,
+  "measurement_applicability": "IDENTICAL_CODE_NO_REMEASUREMENT",
+  "intervening_changes": [
+    "docs/course/delivery-v1/README.md",
+    "docs/course/delivery-v1/build-presentation.mjs",
+    "docs/course/delivery-v1/claims-evidence.csv",
+    "docs/course/delivery-v1/clean-reproduction.json",
+    "docs/course/delivery-v1/compilation.json",
+    "docs/course/delivery-v1/demo-runbook.md",
+    "docs/course/delivery-v1/figures/authority-boundary.mmd",
+    "docs/course/delivery-v1/figures/transaction-sequence.mmd",
+    "docs/course/delivery-v1/integrity.json",
+    "docs/course/delivery-v1/manifest.json",
+    "docs/course/delivery-v1/missing-results.md",
+    "docs/course/delivery-v1/package-review.json",
+    "docs/course/delivery-v1/paper.tex",
+    "docs/course/delivery-v1/performance.json",
+    "docs/course/delivery-v1/presentation-validation.json",
+    "docs/course/delivery-v1/presentation.json",
+    "docs/course/delivery-v1/presentation.md",
+    "docs/course/delivery-v1/presentation.pptx",
+    "docs/course/delivery-v1/references.bib",
+    "docs/course/delivery-v1/release-review.json",
+    "docs/course/delivery-v1/security.json",
+    "docs/course/delivery-v1/sources.json",
+    "docs/course/delivery-v1/speaker-script.md",
+    "docs/course/delivery-v1/tests.json",
+    "docs/course/delivery-v1/wire.json",
+    "results/nlip_d_minimum_pilot_v1/20261015T030941Z-155101d0c47d/failure-0.json",
+    "results/nlip_d_minimum_pilot_v1/20261015T030941Z-155101d0c47d/manifest.json",
+    "results/nlip_d_minimum_pilot_v1/20261015T030941Z-155101d0c47d/schedule.json",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/manifest.json",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-01.json",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-02.json",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-03.json",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-04.json",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-05.json",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-06.json",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-07.json",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-08.json",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-09.json",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-10.json",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-11.json",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/process-12.json",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/schedule.json",
+    "results/nlip_d_minimum_pilot_v1/20261015T031116Z-9a0add7938a5/summary.json"
+  ],
+  "measured_source_identity": [
+    {
+      "path": "src/memlife/nlip/__init__.py",
+      "sha256": "5fe7627cc7cc3807189ed05f1bde8b67f269821f4331aca731d25265aa15a901"
+    },
+    {
+      "path": "src/memlife/nlip/agent.py",
+      "sha256": "a6485fa299a8fb413315856e5cedbf32674bf0c5e08c0283bffa3e461ac82435"
+    },
+    {
+      "path": "src/memlife/nlip/analysis_test_fixtures.py",
+      "sha256": "c14fcd225be5becdb2276b17c1816eeaddb2317e12ca49291f577fddf68636ad"
+    },
+    {
+      "path": "src/memlife/nlip/annotation_coordinator.py",
+      "sha256": "f863e6b7db22e05afc97e8e9d98869a01bc78eb6074c46987236f504cfc7f7a0"
+    },
+    {
+      "path": "src/memlife/nlip/app.py",
+      "sha256": "7b6f0ab57dcdfbc016fb1c880c2eab33b34c5d3b4bec6675e953704b9267fbd6"
+    },
+    {
+      "path": "src/memlife/nlip/auth.py",
+      "sha256": "aa0f1e9bdbb3dd55478bbf36e086d3d54bb108c7a58b75e7563bf1337c0fb0c3"
+    },
+    {
+      "path": "src/memlife/nlip/candidate.py",
+      "sha256": "6cdca6e05291841d203e1ed8e07617cf289a82d3611c822d0d9c082d2982de8c"
+    },
+    {
+      "path": "src/memlife/nlip/delivery_performance.py",
+      "sha256": "0719958524307d54b0a953cd0cf8c5293d30b200d0e92e02bace2dd5be76d87d"
+    },
+    {
+      "path": "src/memlife/nlip/development.py",
+      "sha256": "5a4ea9da102e8a16c963c31e2f71bddd2428f7726e2192a58d83ca01eaed82f2"
+    },
+    {
+      "path": "src/memlife/nlip/development_plan.py",
+      "sha256": "a509535c19ee951078d6e026cccc25978300964e433146febd7f6006853fb0da"
+    },
+    {
+      "path": "src/memlife/nlip/dispatcher.py",
+      "sha256": "06402b293f38341c6bff0a9b3b9d53d81ca45ef40eb1409f1a0a9e09b0943361"
+    },
+    {
+      "path": "src/memlife/nlip/evaluation.py",
+      "sha256": "3ca6b5979d01201ce5a8f2eebfebdab7e08ce5be66ae884e9983c6f9702fb4f6"
+    },
+    {
+      "path": "src/memlife/nlip/fixtures.py",
+      "sha256": "30926586df8532e1d2d27966241bcd80b5796e4d304957ca6afc1667f0f06c3d"
+    },
+    {
+      "path": "src/memlife/nlip/http_server.py",
+      "sha256": "5995aacb5bc1c4900b41c0a26f4abcd9e0c98be175d6ba4342010097fdd9ea54"
+    },
+    {
+      "path": "src/memlife/nlip/jetstream.py",
+      "sha256": "6c4148f2cdb496a0ad6d03f92fa403d28230062b7ba53b49e715e6abf6240336"
+    },
+    {
+      "path": "src/memlife/nlip/model_ledger.py",
+      "sha256": "6f68b0551bb0508b53e5800703ede188c438e27ec3c37f3398d65ef2eff529c0"
+    },
+    {
+      "path": "src/memlife/nlip/policy.py",
+      "sha256": "4674abf1bc7bb1fa1c34feb5001928b5e9fff080a9d44aef171ccfe4b71d4949"
+    },
+    {
+      "path": "src/memlife/nlip/scientific_audit.py",
+      "sha256": "132dceb5c8d0ba6a6de1db97f219686b8e3be8fae07516dafdf4079c93d1cedc"
+    },
+    {
+      "path": "src/memlife/nlip/scientific_results.py",
+      "sha256": "59746b6b4ede160e253476ccde58ca6bf3f4e5105b53ce13adfcfd3e53bda279"
+    },
+    {
+      "path": "src/memlife/nlip/security.py",
+      "sha256": "9b501c6e0b4011c3146dd84def1c3be15feee081a3706b2948e3cd953894ae12"
+    },
+    {
+      "path": "src/memlife/nlip/transport_diagnostics.py",
+      "sha256": "3e4d3002cc765a97cc102bc2398f2258b27300868306a2de361192a3b2495782"
+    },
+    {
+      "path": "src/memlife/nlip/wire.py",
+      "sha256": "6fd6595027032dc3fda74849de9b5fc8261223a3008e3475dad3d7bedf47192e"
+    }
+  ],
+  "study": {
+    "status": "NOT_FROZEN",
+    "families": 16,
+    "heldout_pairs": 48,
+    "planned_observations": 96,
+    "executed_observations": 0
+  },
+  "bibliography_keys": [
+    "agentdojo",
+    "camel",
+    "ecma430",
+    "ecma431",
+    "ecma434",
+    "oauthbcp",
+    "oidc"
+  ],
+  "pptx_slides": 12,
+  "pptx_sha256": "31ba8c597b041f4eee8cf299bf3fbdb453ab8479ef068e110de49d4879201120",
+  "model_calls_this_audit": 0,
+  "jetstream_actions": 0,
+  "runtime_modified": false
+}

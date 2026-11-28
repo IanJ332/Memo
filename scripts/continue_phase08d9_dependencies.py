@@ -306,7 +306,7 @@ def install(receipt_area=C, recover_wrapper=False):
     identity = {"id": str(uuid.uuid4()), "path": str(p.RUNTIME), "repository": str(p.ROOT),
         "created_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(), "plan_sha256": PLAN_SHA,
         "inventory_receipt_sha256": p.sha(p.regular(C / "complete-inventory.json")), "fresh_creation": True,
-        "distinct_from_d7_runtime": "/Users/ian/.codex/worktrees/2373/Memo/.local/phase08d7/runtime/.venv"}
+        "distinct_from_d7_runtime": "/__memo_public__/worktree/Memo/.local/phase08d7/runtime/.venv"}
     if recover_wrapper:
         identity["pre_interpreter_failed_identity_receipt"] = pin_receipt("environment-identity.json")
     p.write_new(receipt_area / "environment-identity.json", p.canonical(identity))

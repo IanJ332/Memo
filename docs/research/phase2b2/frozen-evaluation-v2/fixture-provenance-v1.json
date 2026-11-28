@@ -1,0 +1,53 @@
+{
+  "authored_at": "2026-11-17",
+  "authored_by": "MEMO implementation audit",
+  "files": {
+    "CORRECTION.json": {
+      "bytes": 1290,
+      "sha256": "e52082f66226ade910927db80ace47e9fed1060a67a460ea24d728b0864eb96d"
+    },
+    "cases.json": {
+      "bytes": 57656,
+      "sha256": "eaf860d8c0fb9006a9e7b1d27da5437c1b92895f7a975405db032e73ef81a387"
+    },
+    "development-regressions.json": {
+      "bytes": 1531,
+      "sha256": "185c2fab286b934397b7dd190f76986854ef929113711fbcdb74b04961e84999"
+    },
+    "host-source-catalog.json": {
+      "bytes": 2345,
+      "sha256": "58936205c533a0905df9ff1c4d4630036604074b3ad33fe084f5aed1898fa900"
+    },
+    "oracle.json": {
+      "bytes": 31772,
+      "sha256": "b7429b5315cf30217765f5e20a01ce817cae9a5ec1a7918b57a2c2f1e453b84f"
+    },
+    "validate.py": {
+      "bytes": 12074,
+      "sha256": "239fe69717aa42310092ec4d3ea2c465306568c018d0b70556305da212fce845"
+    }
+  },
+  "fixture_id": "nlip-context-admission-prospective-v1",
+  "historical_evidence_modified": false,
+  "historical_manifest": {
+    "missing_members": [
+      {
+        "bytes": 1774,
+        "path": "AUTHORSHIP.json",
+        "sha256": "a3a9cb78457ce6362ed8883cfad934de2c7f4c54f4d1e5829cf4b3f23de3c365"
+      },
+      {
+        "bytes": 6547,
+        "path": "README.md",
+        "sha256": "8151be81fa2edeb505561b72c06dd8c4f1b4d71d50356b66a81535b8f574b196"
+      }
+    ],
+    "path": "manifest.json",
+    "sha256": "31681cefe95e2d9ba1ac0845c2a270c13797be7dc4b77d2a37b660d3f283f682",
+    "status": "HISTORICAL_FREEZE_UNRECOVERABLE_IN_PUBLIC_CHECKOUT"
+  },
+  "reuse_scope": "EXACT_PRESENT_HISTORICAL_CASES_ORACLE_CATALOG_VALIDATOR_AND_CORRECTION_BYTES",
+  "schema": "nlip-prospective-fixture-provenance/1",
+  "scientific_semantics_changed": false,
+  "status": "PROSPECTIVE_OFFLINE_FIXTURE_NOT_THE_ORIGINAL_FREEZE"
+}

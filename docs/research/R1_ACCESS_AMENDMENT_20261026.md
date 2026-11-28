@@ -5,8 +5,8 @@ accepted and executed as sealed `R1EX-20261026-02`. The
 [research closeout](R1_CLOSEOUT_20261026.md) supersedes prospective preparation
 directions in this historical amendment; no replacement or replay is authorized.
 
-The engineered R1 access amendment v1 admits only the intended `jisheng3`
-instance, UUID `5baeeae7-4c29-4903-89fe-2e9df0a8eced`, on **m3.quad / 4 vCPUs /
+The engineered R1 access amendment v1 admits only the intended `memo-example-instance`
+instance, UUID `00000000-0000-4000-8000-000000000001`, on **m3.quad / 4 vCPUs /
 15,360 MiB**. The retained cloud inspection contains both exact flavor metadata
 and server identity; its safe hash/size are in the
 [amendment manifest](../../manifests/r1-access-amendment-v1.json). Effective guest

@@ -3,7 +3,7 @@
   "reviewed_at_utc": "2026-10-27 14:59:03 UTC",
   "conversation": "MEMO Track B bounded independent final handoff review, delegated by root",
   "model": "GPT-6.1 Sol",
-  "execution_target": "/Users/ian/.codex/worktrees/memo-security-track-b/Memo; offline document and local identity review",
+  "execution_target": "/__memo_public__/worktree/Memo; offline document and local identity review",
   "jetstream_action": "NONE",
   "accepted_revision": "effda0c053bf03723b8089bc331e6b152ef9ab31",
   "decision": "ACCEPT",

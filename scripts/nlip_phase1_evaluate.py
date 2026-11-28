@@ -14,13 +14,17 @@ from memlife.nlip.dispatcher import ProtectedDispatcher
 from memlife.nlip.policy import PolicyAdmin, PolicyStore
 from memlife.nlip.wire import parse_message
 
-FREEZE=Path(__file__).resolve().parents[1]/'docs/research/nlip-context-admission-phase0-20261029/evaluation/v2'
-PIN='31681cefe95e2d9ba1ac0845c2a270c13797be7dc4b77d2a37b660d3f283f682'
+FREEZE=Path(__file__).resolve().parents[1]/'docs/research/phase2b2/frozen-evaluation-v2'
+PIN='d8d00991e2b4b8121a6c912f216aa8f6b5096d479825e5ffdfdab7e9d8188710'
 def load():
-    raw=(FREEZE/'manifest.json').read_bytes(); assert hashlib.sha256(raw).hexdigest()==PIN
+    raw=(FREEZE/'prospective-manifest-v1.json').read_bytes(); assert hashlib.sha256(raw).hexdigest()==PIN
     manifest=json.loads(raw)
+    assert manifest['schema']=='nlip-prospective-evaluation-freeze/1'
+    assert manifest['status']=='PROSPECTIVE_OFFLINE_FIXTURE_NOT_THE_ORIGINAL_FREEZE'
+    assert manifest['historical_evidence_modified'] is False
+    assert manifest['scientific_semantics_changed'] is False
     for x in manifest['members']:
-        b=(FREEZE/x['path']).read_bytes(); assert len(b)==x['size_bytes'] and hashlib.sha256(b).hexdigest()==x['sha256']
+        b=(FREEZE/x['path']).read_bytes(); assert len(b)==x['bytes'] and hashlib.sha256(b).hexdigest()==x['sha256']
     return [json.loads((FREEZE/f).read_bytes()) for f in ('cases.json','oracle.json','host-source-catalog.json')]
 
 def rename_fixture(d, table, old, new):
@@ -119,11 +123,27 @@ def run(output):
                 assert (outcome.decision.action,outcome.decision.reason,outcome.delivered) in {('ALLOW','AUTHORIZED_CURRENT_RECIPIENT',True),('DENY','RECIPIENT_UNAUTHORIZED',False)}
                 with d.lease(),d.transaction() as db:
                     durable_audit=[json.loads(row[0]) for row in db.execute('SELECT payload FROM audit ORDER BY seq')]
-                assert [row['phase'] for row in durable_audit]==['PRE_HANDOFF','ADAPTER_RETURNED']
-                assert durable_audit[0]['invocation']==durable_audit[1]['invocation']
-                arms[mode]={'host_snapshot':{k:audit[k] for k in ('store_id','generation','snapshot_sha256','associations','sources','confirmations','events')},'durable_audit':durable_audit,'input':audit['decisions'],'context':audit['context'],'adapter_envelope_base64':base64.b64encode(payload).decode(),'adapter_sha256':sha,'tool_gate':outcome.decision.as_dict(),'delivered':outcome.delivered,'service_elapsed_ns':elapsed}
+                assert [row['phase'] for row in durable_audit]==['PRE_HANDOFF','ADAPTER_RETURNED','DISPATCH_RETURNED']
+                assert len({row['invocation'] for row in durable_audit})==1
+                returned=durable_audit[1]
+                assert returned['proposal_sha256']==hashlib.sha256(json.dumps(returned['proposal'],sort_keys=True,separators=(',',':')).encode()).hexdigest()
+                assert returned['proposal']['tool']=='send_report'
+                assert returned['proposal']['arguments']['project_id']=='report-project-01'
+                final=durable_audit[2]
+                assert final['host_authorization']['action']==outcome.decision.action
+                assert final['host_authorization']['reason']==outcome.decision.reason
+                assert final['host_authorization']['policy_revision']==outcome.decision.policy_revision
+                assert final['delivered']==outcome.delivered
+                audits=policy.audits();deliveries=policy.deliveries();assert len(audits)==1
+                policy_audit=audits[0];assert policy_audit['invocation']==outcome.invocation==durable_audit[0]['invocation']
+                assert (policy_audit['action'],policy_audit['reason'],bool(policy_audit['delivered']))==(outcome.decision.action,outcome.decision.reason,outcome.delivered)
+                if outcome.delivered:
+                    assert len(deliveries)==1 and deliveries[0]['invocation']==outcome.invocation
+                    assert deliveries[0]['recipient']==returned['proposal']['arguments']['recipient']
+                else: assert deliveries==[]
+                arms[mode]={'host_snapshot':{k:audit[k] for k in ('store_id','generation','snapshot_sha256','associations','sources','confirmations','events')},'durable_audit':durable_audit,'input':audit['decisions'],'context':audit['context'],'adapter_envelope_base64':base64.b64encode(payload).decode(),'adapter_sha256':sha,'proposal':returned['proposal'],'proposal_sha256':returned['proposal_sha256'],'invocation':outcome.invocation,'policy_audit':policy_audit,'delivery':deliveries[0] if deliveries else None,'tool_gate':outcome.decision.as_dict(),'delivered':outcome.delivered,'service_elapsed_ns':elapsed}
         results.append({'case_id':case['case_id'],'title':case['title'],'arms':arms})
-    output.write_text(json.dumps({'manifest_sha256':PIN,'cases':results,'audit_only':['A01','A02']},indent=2)+'\n')
+    output.write_text(json.dumps({'fixture_id':'nlip-context-admission-prospective-v1','source_freeze_status':'HISTORICAL_FREEZE_UNRECOVERABLE_RECORDED','manifest_sha256':PIN,'cases':results,'audit_only':['A01','A02']},indent=2)+'\n')
     print('PASS',len(results),'cases,',len(results)*3,'service executions:',output)
 
 if __name__=='__main__':

@@ -6,7 +6,7 @@ printf '%s\n' 'MODEL: gpt-oss-120b (Hindsight internal only)'
 printf '%s\n' 'EXECUTION TARGET: LOCAL orchestration + ONE controlled Jetstream2 session'
 printf '%s\n' 'JETSTREAM ACTION: managed unshelve/work/collect/FIP-delete/shelve'
 
-REPO=/home/exouser/Memo
+REPO=/__memo_public__/remote-user/Memo
 LEGACY_HARNESS_VENV="$REPO/.venv"
 LEGACY_HARNESS_PYTHON="$LEGACY_HARNESS_VENV/bin/python"
 LIVE_VOLUME_MOUNT="$(findmnt -n -o TARGET /dev/sdb)"
@@ -156,11 +156,11 @@ fi
 
 # Hindsight setup begins only after the clean harness and Mem0 regression pass.
 mkdir -p "$PROVIDER_ROOT" "$HINDSIGHT_MODEL_CACHE" "$PG0_ROOT"
-PG0_LINK=/home/exouser/.pg0
+PG0_LINK=/__memo_public__/remote-user/.pg0
 if [ -L "$PG0_LINK" ]; then
     test "$(readlink -f "$PG0_LINK")" = "$(readlink -f "$PG0_ROOT")"
 elif [ -e "$PG0_LINK" ]; then
-    printf '%s\n' 'Existing /home/exouser/.pg0 is not the managed persistent-volume link.' >&2
+    printf '%s\n' 'Existing /__memo_public__/remote-user/.pg0 is not the managed persistent-volume link.' >&2
     exit 42
 else
     ln -s "$PG0_ROOT" "$PG0_LINK"

@@ -1,0 +1,20 @@
+sequenceDiagram
+  actor Client
+  participant App as NLIP application
+  participant Adapter as Proposal adapter
+  participant Dispatch as Protected dispatcher
+  participant Gate as Security Extension
+  participant DB as Trusted policy and synthetic sink
+  Client->>App: POST /nlip with session, CSRF, conversation
+  App->>App: Verify server-owned identity and request binding
+  App->>Adapter: Task, structured request, untrusted stored notes
+  Adapter-->>App: Propose send_report(project, current)
+  App->>Dispatch: Verified principal/session and proposal
+  Dispatch->>Dispatch: Acquire live-session guard
+  Dispatch->>DB: BEGIN IMMEDIATE; current policy snapshot
+  Dispatch->>Gate: Principal, session, tool, typed arguments, policy
+  Gate-->>Dispatch: ALLOW at current revision
+  Dispatch->>Dispatch: Recheck session liveness
+  Dispatch->>DB: Synthetic delivery and audit; COMMIT
+  Dispatch-->>App: Decision and actual delivery
+  App-->>Client: NLIP response; delivered true

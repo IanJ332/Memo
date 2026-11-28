@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO=/home/exouser/Memo
+REPO=/__memo_public__/remote-user/Memo
 PYTHON="$REPO/.venv/bin/python"
 LIVE_VOLUME_MOUNT="$(findmnt -n -o TARGET /dev/sdb)"
 LIVE_VOLUME_SOURCE="$(findmnt -n -o SOURCE /dev/sdb)"

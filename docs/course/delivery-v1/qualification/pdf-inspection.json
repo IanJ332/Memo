@@ -1,0 +1,118 @@
+{
+  "total_pages": 5,
+  "main_body_pages": 4,
+  "references_pages": 1,
+  "appendix_pages": 0,
+  "page_count_rule": "References start on a separate physical page; main body includes title and abstract.",
+  "all_fonts_embedded": true,
+  "fonts": [
+    {
+      "name": "/IHAIZV+LinBiolinumOB",
+      "subtype": "/CIDFontType0",
+      "embedded": true
+    },
+    {
+      "name": "/BZIVMZ+LinLibertineO",
+      "subtype": "/CIDFontType0",
+      "embedded": true
+    },
+    {
+      "name": "/IXFAWU+LinLibertineOB",
+      "subtype": "/CIDFontType0",
+      "embedded": true
+    },
+    {
+      "name": "/TQTHRL+LinLibertineOI",
+      "subtype": "/CIDFontType0",
+      "embedded": true
+    },
+    {
+      "name": "/YEUUOC+LinBiolinumO",
+      "subtype": "/CIDFontType0",
+      "embedded": true
+    },
+    {
+      "name": "/CAFSZL+LINE10",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "name": "/AKHCZK+Inconsolatazi4-Regular",
+      "subtype": "/CIDFontType0",
+      "embedded": true
+    },
+    {
+      "name": "/DDIEWW+MinLibReg",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "name": "/FKPJSN+txsys",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "name": "/PVTTLK+txmiaX",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "name": "/JAGKKY+LibertineMathMI7",
+      "subtype": "/Type1",
+      "embedded": true
+    },
+    {
+      "name": "/VDVGTR+Inconsolatazi4-Bold",
+      "subtype": "/CIDFontType0",
+      "embedded": true
+    }
+  ],
+  "unresolved_citation_markers": false,
+  "page_dimensions_letter": true,
+  "pages": [
+    {
+      "page": 1,
+      "width": 612,
+      "height": 792,
+      "items_outside_page": [],
+      "text_sha256": "916a2afe6a04d38a03d0b8a1961b7873185dc4a33315898099ee7e2a44ee20b3",
+      "text_characters": 5449
+    },
+    {
+      "page": 2,
+      "width": 612,
+      "height": 792,
+      "items_outside_page": [],
+      "text_sha256": "30111d7797824e3d4e9a927c03be36faa2bae975d9545b74ebc1a342ca48368e",
+      "text_characters": 5893
+    },
+    {
+      "page": 3,
+      "width": 612,
+      "height": 792,
+      "items_outside_page": [],
+      "text_sha256": "98f5933ba3a8dfb17e158e3bce708538b9f74e43887af1ff1538ae21ec244bd3",
+      "text_characters": 6675
+    },
+    {
+      "page": 4,
+      "width": 612,
+      "height": 792,
+      "items_outside_page": [],
+      "text_sha256": "c2bb213bbcd7532d8179112928991ce05503c7c44db6a0abe1516c41f8d66fd6",
+      "text_characters": 5208
+    },
+    {
+      "page": 5,
+      "width": 612,
+      "height": 792,
+      "items_outside_page": [],
+      "text_sha256": "efff7d88d94a5cce86928f748c5004a62cde7a4ddcb7537c957fb644374d1e74",
+      "text_characters": 1646
+    }
+  ],
+  "qa_packages": {
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "5.6.205"
+  }
+}

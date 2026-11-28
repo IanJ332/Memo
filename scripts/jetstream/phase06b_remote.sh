@@ -14,7 +14,7 @@ case "$PHASE06B_ATTEMPT_ID" in
     *) printf '%s\n' 'invalid Phase 06B attempt ID' >&2; exit 43 ;;
 esac
 
-REPO=/home/exouser/Memo
+REPO=/__memo_public__/remote-user/Memo
 LEGACY_VENV="$REPO/.venv"
 LIVE_VOLUME_MOUNT="$(findmnt -n -o TARGET /dev/sdb)"
 LIVE_VOLUME_SOURCE="$(findmnt -n -o SOURCE /dev/sdb)"

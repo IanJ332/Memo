@@ -8,7 +8,7 @@ running. Its 32 registered outcomes remain unobserved; it is never reused.
 
 Docker Desktop 4.51.0 was installed. Both the active `default` context and the
 `desktop-linux` context point to the qualified explicit socket
-`unix:///Users/ian/.docker/run/docker.sock`; no Docker environment override was
+`unix:///__memo_public__/local-user/.docker/run/docker.sock`; no Docker environment override was
 present. The socket existed, but Docker Desktop's user helper was exited and the
 client could not connect. Starting the existing Docker Desktop application was
 the sole corrective action.

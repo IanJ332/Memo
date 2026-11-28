@@ -9,7 +9,7 @@ This document covers VM creation guidelines, cross-platform local environment bo
 > [!IMPORTANT]
 > VM provisioning and ACCESS credential creation remain manual. The narrow
 > `scripts/jetstream/jetstreamctl.py` controller may manage only the already
-> verified `jisheng3` instance lifecycle after local authentication is configured.
+> verified `memo-example-instance` instance lifecycle after local authentication is configured.
 
 ### Course VM Baseline Configuration
 When launching your VM in Exosphere ([https://jetstream2.exosphere.app/](https://jetstream2.exosphere.app/)):

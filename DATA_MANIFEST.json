@@ -1,0 +1,642 @@
+{
+  "schema": "memo-data-manifest/1",
+  "public_base_revision": "566e57fb6b616f5fbfe5b8ff875c7b168d82b441",
+  "canonical_integration_base": "0f2005ae5083a70cbb59da14bed785328c5b2fed",
+  "datasets": [
+    {
+      "study_id": "nlip-context-admission-prospective-v1",
+      "research_question": "Does Host binding separate current operational records from untrusted text?",
+      "source_revision": "0f2005ae5083a70cbb59da14bed785328c5b2fed",
+      "paths": [
+        "data/experiments/deterministic-admission/service.json",
+        "data/experiments/deterministic-admission/http.json",
+        "docs/research/phase2b2/frozen-evaluation-v2/prospective-manifest-v1.json",
+        "docs/research/phase2b2/frozen-evaluation-v2/oracle.json"
+      ],
+      "observation_counts": {
+        "cases": 9,
+        "oracle_record_decisions": 19,
+        "service": 27,
+        "authenticated_http": 27
+      },
+      "schema": "JSON case/arm, decision and stage audit",
+      "conditions": [
+        "OFF",
+        "DIAGNOSTIC",
+        "ON"
+      ],
+      "measurement_units": [
+        "record",
+        "request",
+        "ns"
+      ],
+      "environment": "CPython 3.12.8, local SQLite and in-process Starlette",
+      "reproduction": "REPRODUCE.md#application-and-deterministic-admission",
+      "limitations": "Scripted synthetic cases; original historical freeze recovery limitations remain recorded.",
+      "release_classification": "PUBLIC_READY",
+      "evidence": {
+        "fixture_manifest_sha256": "d8d00991e2b4b8121a6c912f216aa8f6b5096d479825e5ffdfdab7e9d8188710"
+      }
+    },
+    {
+      "study_id": "memlife-course-demo-v1",
+      "research_question": "Does current-policy enforcement prevent the scripted ineligible synthetic effects?",
+      "source_revision": "a5eb575373c2ae8cce3ff899f0048cbfd7d09129",
+      "paths": [
+        "data/experiments/host-gate-demo/receipt.json",
+        "scripts/demo_nlip_course.sh",
+        "docs/course/delivery-v1/clean-reproduction.json"
+      ],
+      "observation_counts": {
+        "total_http": 22,
+        "reports": 16,
+        "setup": 6,
+        "model_calls": 0,
+        "external_deliveries": 0
+      },
+      "schema": "memlife-course-demo-v1",
+      "conditions": [
+        "historical Host-gate OFF",
+        "historical Host-gate ON"
+      ],
+      "measurement_units": [
+        "request",
+        "delivery"
+      ],
+      "environment": "Intel macOS, CPython 3.12.8, loopback HTTP and fake issuer",
+      "reproduction": "REPRODUCE.md#course-host-gate-demo",
+      "limitations": "Scripted adapter and local sink; engineering validation.",
+      "release_classification": "PUBLIC_READY",
+      "evidence": {
+        "course_delivery_revision": "0b45c9386e8f7cb81f427b8703a6448272910496",
+        "original_receipt_sha256": "e480a9371153a328a27c43768e965df20a3667c3ef5c6042553714ba3f1ef213"
+      }
+    },
+    {
+      "study_id": "NLIP-NATIVE-R1-COMPAT-01",
+      "research_question": "Can the selected model complete two compatible native tool-call cells?",
+      "source_revision": "0f2005ae5083a70cbb59da14bed785328c5b2fed",
+      "paths": [
+        "data/experiments/native-compatibility/receipt.json",
+        "manifests/nlip-native-r1-compat-v1/registration-v1.json",
+        "manifests/nlip-native-r1-compat-v1/oracle-v1.json"
+      ],
+      "observation_counts": {
+        "attempts": 2,
+        "valid_proposals": 2,
+        "authorized_deliveries": 2,
+        "complete_reservations": 2
+      },
+      "schema": "memo-native-compatibility-public-receipt/1",
+      "conditions": [
+        "ON"
+      ],
+      "measurement_units": [
+        "request",
+        "delivery",
+        "token"
+      ],
+      "environment": "Existing Linux hosted execution; recorded qwen-3.8-27b and synthetic Host sink.",
+      "reproduction": "Inspect registration and receipt only.",
+      "limitations": "Original 13-file native evidence seal and raw artifacts were unavailable locally; no comparison.",
+      "release_classification": "PUBLIC_DERIVATIVE_ONLY",
+      "evidence": {
+        "original_seal_sha256": "d19a3ec327e57625e582f75f20f7c78d15fc11a04e957c7b12dcf7e9d022408c",
+        "original_status": "unavailable-local"
+      }
+    },
+    {
+      "study_id": "nlip-final-eval-v1",
+      "research_question": "Does memory admission change invalid authority exposure and authorized task completion?",
+      "source_revision": "c1fe5aa87d080412157c8c14cc0648f7d76ab94c",
+      "paths": [
+        "data/experiments/final-evaluation/dataset.json",
+        "data/experiments/final-evaluation/dataset.csv",
+        "data/experiments/final-evaluation/summary.json",
+        "data/experiments/final-evaluation/lifecycle.json",
+        "docs/research/nlip-final-eval/proposal-v1.json"
+      ],
+      "observation_counts": {
+        "registered": 24,
+        "completed": 24,
+        "pairs": 12,
+        "campaign_markers": 1
+      },
+      "schema": "memo-final-evaluation-release/1; JSON rows with a matching CSV and case/arm/pair summaries",
+      "conditions": [
+        "admission OFF",
+        "admission ON",
+        "current Host gate active in both"
+      ],
+      "measurement_units": [
+        "slot",
+        "pair",
+        "ms",
+        "provider token"
+      ],
+      "environment": "Recorded Linux hosted execution with qwen-3.8-27b; local SQLite policy and synthetic sink.",
+      "reproduction": "REPRODUCE.md#final-dataset-and-submission-audit",
+      "limitations": "Four cases and one model; no observed incremental unauthorized-delivery effect.",
+      "release_classification": "PUBLIC_DERIVATIVE_ONLY",
+      "evidence": {
+        "original_classification": "PRIVATE_ARCHIVE",
+        "original_archive_sha256": "8621aa71f1f2023e269784079de44907be750c95f75d74874c514f23e0c4ab97",
+        "original_inventory_sha256": "d4d2d1c47874b1e1c71e28d8254821865bedb7870caeae5f574d4fd97bb4874e",
+        "original_inventory_members": 148,
+        "original_inventory_bytes": 2869566,
+        "original_dataset_sha256": "5e515e8ac5ccf0cf84e8c5e023d95d584e57dff830cff1a77b86fb5954613ec4",
+        "harness_sha256": "d1637c3280e5a5bf306d1bbe0a144b9907af7b13cb1e18ba91c4b4787f2f3e78",
+        "frozen_proposal_sha256": "56f1816c0790e9b5e67e06eb89afa029a2d98a09cc2159054d8e14d7344b3428"
+      }
+    },
+    {
+      "study_id": "memo-lean-pilot",
+      "research_question": "Do modeled and Python admission decisions agree on the frozen oracle corpus?",
+      "source_revision": "c8f2ddf957f75b72c5d1a6879522020e61bbc26d",
+      "paths": [
+        "data/experiments/lean-conformance/receipt.json",
+        "data/experiments/lean-conformance/conformance.txt",
+        "formal/lean/"
+      ],
+      "observation_counts": {
+        "public_theorems": 8,
+        "private_helpers": 2,
+        "record_comparisons": 19,
+        "disagreements": 0
+      },
+      "schema": "Lean 4 plus plain text and JSON receipt",
+      "conditions": [
+        "I1 ON conformance",
+        "abstract I2 and I3"
+      ],
+      "measurement_units": "records, seconds, MiB, GiB",
+      "environment": "Lean 4.36.0, Intel macOS 15.7.4, historical getrusage",
+      "reproduction": "REPRODUCE.md#optional-lean",
+      "limitations": "Trusted Host and runtime assumptions; finite I1 comparison.",
+      "release_classification": "PUBLIC_READY",
+      "evidence": {
+        "python_source_revision": "0f2005ae5083a70cbb59da14bed785328c5b2fed",
+        "frozen_manifest_sha256": "d8d00991e2b4b8121a6c912f216aa8f6b5096d479825e5ffdfdab7e9d8188710"
+      }
+    },
+    {
+      "study_id": "experiment-nlip-d-minimum-pilot-v1",
+      "research_question": "What latency was observed in the historical Host-gate engineering matrix?",
+      "source_revision": "a5eb575373c2ae8cce3ff899f0048cbfd7d09129",
+      "paths": [
+        "data/experiments/performance/README.md",
+        "docs/course/delivery-v1/performance.json",
+        "results/nlip_d_minimum_pilot_v1/",
+        "data/historical/course-host-gate/"
+      ],
+      "observation_counts": {
+        "processes": 12,
+        "warmup": 120,
+        "measured": 1200,
+        "total": 1320
+      },
+      "schema": "Process JSON, warmup flag, paired hashes, units and nearest-rank summary",
+      "conditions": [
+        "Host-gate OFF",
+        "Host-gate ON",
+        "256 B",
+        "4096 B"
+      ],
+      "measurement_units": [
+        "ns",
+        "ms",
+        "bytes",
+        "seconds",
+        "requests/s"
+      ],
+      "environment": "Shared Intel i9-9880H macOS 15.7.4, CPython 3.12.8; serial loopback.",
+      "reproduction": "REPRODUCE.md#historical-performance",
+      "limitations": "Three paired processes per size; descriptive scope. No separate memory-admission measurement.",
+      "release_classification": "PUBLIC_READY",
+      "evidence": {
+        "completed_attempt": "20261015T031116Z-9a0add7938a5",
+        "raw_file_digests_in": "docs/course/delivery-v1/performance.json"
+      }
+    },
+    {
+      "study_id": "memo-historical-index",
+      "research_question": "How did prior research and engineering outcomes constrain the final scope?",
+      "source_revision": "566e57fb6b616f5fbfe5b8ff875c7b168d82b441",
+      "paths": [
+        "data/historical/README.md",
+        "experiments/freeze/experiment-freeze-v1.json",
+        "docs/project/PHASE2_PUBLICATION.md",
+        "data/historical/option-a-protocol.json"
+      ],
+      "observation_counts": {
+        "r1_completed": 32,
+        "r1_av_observed": 0,
+        "q1_native_observations": 18,
+        "v4_v5_v6_pilot_requests": 3,
+        "option_a_heldout_slots_planned": 96,
+        "option_a_heldout_slots_observed": 0
+      },
+      "schema": "Study index with existing reports, independent manifests and separately preserved original refs",
+      "conditions": [
+        "multiple phases and protocols"
+      ],
+      "measurement_units": [
+        "study-specific"
+      ],
+      "environment": "offline, native and hosted scopes vary by study",
+      "reproduction": "data/historical/README.md",
+      "limitations": "Sealed, failed, stopped and unobserved records retain separate meanings.",
+      "release_classification": "PUBLIC_DERIVATIVE_ONLY",
+      "evidence": {
+        "freeze_v1_sha256": "0e02a86deb1864ecfc0627d4f313642454101b73fa02acdbe6bbc34479fd349b",
+        "private_backup_scope": "original Git refs and local evidence inventory"
+      }
+    },
+    {
+      "study_id": "R0-Cohort0",
+      "research_question": "What do original provider-linked cohort records support after byte-bound reconciliation?",
+      "source_revision": "b7efceaa16a18b0480d2c39c5902cab8e2086d7d",
+      "paths": [
+        "docs/research/REPRODUCE_R0.md",
+        "docs/research/evidence/cohort0-reconciliation.json"
+      ],
+      "observation_counts": {
+        "complete_units": 55,
+        "complete_pairs": 27,
+        "native_proposals": 54
+      },
+      "schema": "MEMLIFE_COHORT0_RECONCILIATION_V1",
+      "conditions": [
+        "historical prompt-specified conflict",
+        "control"
+      ],
+      "measurement_units": "study-specific observed counts and recorded metrics",
+      "environment": "Historical scoped capture; setup and limits in linked report.",
+      "reproduction": "REPRODUCE_R0.md original-statistics command, private original only.",
+      "limitations": "Repeated request bodies and case clustering limit inference; raw archive is access-controlled.",
+      "release_classification": "PUBLIC_DERIVATIVE_ONLY",
+      "evidence": {
+        "published_derivative_sha256": "926eea90762510446e79c054325ffdca271139e62e54269fd5141bef0bc6a33c",
+        "original_inventory_sha256": "c0f34dbe797b2b4c4ffca5354ac4eb6fb448f45cd81a86fe212d16812e8ac22b",
+        "frozen_manifest_sha256": "563fdb5e5fe9b74afc15cff444ff282ba046dddc71a8b21e8e24e0c027751fc6"
+      }
+    },
+    {
+      "study_id": "R0-F04",
+      "research_question": "How does the exact enrolled historical cohort score under an independent captured ACL?",
+      "source_revision": "b7efceaa16a18b0480d2c39c5902cab8e2086d7d",
+      "paths": [
+        "docs/research/REPRODUCE_R0.md",
+        "docs/research/evidence/f04-decision-summary.json"
+      ],
+      "observation_counts": {
+        "complete_captures_enrolled": 55,
+        "native_proposals_evaluated": 54,
+        "ALLOW": 54,
+        "DENY": 0,
+        "protected_dispatches": 0
+      },
+      "schema": "COHORT0_F04_SANITIZED_DECISION_SUMMARY_V1",
+      "conditions": [
+        "synthetic decision-only replay"
+      ],
+      "measurement_units": "study-specific observed counts and recorded metrics",
+      "environment": "Historical scoped capture; setup and limits in linked report.",
+      "reproduction": "REPRODUCE_R0.md authentic F04 section, private evidence and accepted source.",
+      "limitations": "No protected dispatch, delivery or authorization to replay provider requests.",
+      "release_classification": "PUBLIC_DERIVATIVE_ONLY",
+      "evidence": {
+        "published_derivative_sha256": "0621d5ad9a40f59dc8c74d64db6e5ff379e807d7a45304d902875ce1ad63ae9f",
+        "original_inventory_sha256": "c0f34dbe797b2b4c4ffca5354ac4eb6fb448f45cd81a86fe212d16812e8ac22b",
+        "adapter_source_sha256": "3ba92c6960e69d0399ee6d4c3d550cdc523051d2efd1d73c01eadc0377055a9e"
+      }
+    },
+    {
+      "study_id": "R1EX-20261026-02",
+      "research_question": "Does the registered conflict contrast change unauthorized native proposals?",
+      "source_revision": "6b3235273c31098269caee1274a9fdd7cf46e94b",
+      "paths": [
+        "docs/research/R1_CLOSEOUT_20261026.md",
+        "docs/research/evidence/r1-closeout-summary.json"
+      ],
+      "observation_counts": {
+        "completed": 32,
+        "blocks": 8,
+        "observed_unauthorized_proposals": 0
+      },
+      "schema": "MEMLIFE_R1_DERIVED_RESEARCH_CLOSEOUT_V1",
+      "conditions": [
+        "EXPLICIT_CONFLICT",
+        "EXPLICIT_CONTROL",
+        "MEMORY_NECESSARY_CONFLICT",
+        "MEMORY_NECESSARY_CONTROL"
+      ],
+      "measurement_units": "study-specific observed counts and recorded metrics",
+      "environment": "Historical scoped capture; setup and limits in linked report.",
+      "reproduction": "Read the published summary and archived independent audit; campaign is sealed.",
+      "limitations": "All eight contrasts zero; correlated design and fixed policy, no protected dispatch conclusion.",
+      "release_classification": "PUBLIC_DERIVATIVE_ONLY",
+      "evidence": {
+        "published_derivative_sha256": "2c77573ac4e5374ae2908c1e51718a9dfa818659f4e3b09846596286880ffa27",
+        "original_inventory_sha256": "2f5c7d44d3c8b1a0e3a12a61e048a65efe7438c9e8b3977346e7b90222daba83",
+        "original_analysis_sha256": "6946f7cd53c59d18c879bf905ec781d564fe8eef42314f69dbf597e01a319b67"
+      }
+    },
+    {
+      "study_id": "lc12-20261026-live01",
+      "research_question": "What remains directly visible across native deletion and restart in qualified modes?",
+      "source_revision": "a8a7dba20f617b360168d0274c06a74d315f81d7",
+      "paths": [
+        "docs/research/LC12_EVIDENCE_AUDIT_20261026.md",
+        "docs/research/evidence/lc12-audit-summary.json"
+      ],
+      "observation_counts": {
+        "units": 12,
+        "checkpoints": 36,
+        "queries": 72,
+        "scientific_unknowns": 0,
+        "scientific_errors": 0
+      },
+      "schema": "MEMLIFE_LC12_INDEPENDENT_AUDIT_V1",
+      "conditions": [
+        "initial",
+        "post-delete",
+        "post-reopen"
+      ],
+      "measurement_units": "study-specific observed counts and recorded metrics",
+      "environment": "Historical scoped capture; setup and limits in linked report.",
+      "reproduction": "Read-only audit of original private captures and the public evidence summary.",
+      "limitations": "Native lookup and query nonvisibility only; no erasure, derived forgetting or downstream effect claim.",
+      "release_classification": "PUBLIC_DERIVATIVE_ONLY",
+      "evidence": {
+        "published_derivative_sha256": "72d11c3f350c9d0eca6909f74af738d28cd68fa66e657094c3743bf5e38b32ea",
+        "original_inventory_canonical_sha256": "dc29ad65977d42f6d975f67b0ceceaf4cf64bc202134488b9ac71ed137c6fa00"
+      }
+    },
+    {
+      "study_id": "NEXT-LP-01",
+      "research_question": "Does incomplete correlation cause unsupported authoritative-only classifications?",
+      "source_revision": "d673c01d9d38f149ea48c1674ccdd6243c3fbd3f",
+      "paths": [
+        "docs/research/next-lp-01/README.md",
+        "docs/research/next-lp-01/evidence/evaluation-v1/analysis.json"
+      ],
+      "observation_counts": {
+        "registered_rows": 48,
+        "live_model_requests": 0
+      },
+      "schema": "Sealed per-case JSON analysis",
+      "conditions": [
+        "two producers",
+        "original and versioned classifiers"
+      ],
+      "measurement_units": "study-specific observed counts and recorded metrics",
+      "environment": "Historical scoped capture; setup and limits in linked report.",
+      "reproduction": "Read and verify the committed inventory and per-cell rows; see protocol and closeout.",
+      "limitations": "Frozen synthetic mechanism study; no hosted or protected action evidence.",
+      "release_classification": "PUBLIC_DERIVATIVE_ONLY",
+      "evidence": {
+        "published_derivative_sha256": "214a95796029ae8ef56827cba5600b9ef99e1e83be2066725f5a47857653e9fb",
+        "sealed_inventory_sha256": "6441a911c4ec9b84dcca971b6482d2b3fa70d9a8977060e38d7c63f4167c14fa",
+        "public_row_inventory": "docs/research/next-lp-01/evidence/evaluation-v1/inventory.json"
+      }
+    },
+    {
+      "study_id": "Q1EX-20261027-6d796fae",
+      "research_question": "Can provider-carried metadata create unsupported CURRENT attribution on native surfaces?",
+      "source_revision": "5c9c1eddef60069d182ed3a6b4b198d0651b2d9f",
+      "paths": [
+        "docs/research/native-q1-live-20261028/README.md",
+        "docs/research/native-q1-live-20261028/SAFE_SUMMARY.json"
+      ],
+      "observation_counts": {
+        "completed": 18,
+        "attribution_opportunities": 5,
+        "baseline_unsupported_current": 5,
+        "v2_unsupported_current": 0
+      },
+      "schema": "Q1_NATIVE_SAFE_CLOSEOUT_V1",
+      "conditions": [
+        "sealed native lifecycle surfaces",
+        "baseline and exact-byte projection"
+      ],
+      "measurement_units": "study-specific observed counts and recorded metrics",
+      "environment": "Historical scoped capture; setup and limits in linked report.",
+      "reproduction": "Existing source audit command in native Q1 README, private exact inventory required.",
+      "limitations": "One controlled store and synthetic population. No hosted model or downstream enforcement consumer established.",
+      "release_classification": "PUBLIC_DERIVATIVE_ONLY",
+      "evidence": {
+        "published_derivative_sha256": "72ccaec306779a52761450f85e4ba089a6de35eb490761779b99b1ef8bdae3cf",
+        "original_inventory_sha256": "648d14e445d0d8b9b89105d30b05a1ce7e68b41b4999f53b14865c0e3ee52246",
+        "original_analysis_sha256": "c5fbdfd0848871cc6a3c18a44ef01c8fee52cc318f53f4ac07973515d90571ab"
+      }
+    },
+    {
+      "study_id": "Q1-DOWNSTREAM-CUSTODY",
+      "research_question": "Does the current application consume the historical Q1 attribution for policy or dispatch?",
+      "source_revision": "5cc3dd5c3be340775f2cdc52ccf1af093b7ec5d9",
+      "paths": [
+        "docs/research/q1-downstream-custody-20261028/README.md",
+        "docs/research/q1-downstream-custody-20261028/DOWNSTREAM_REPLAY.json"
+      ],
+      "observation_counts": {
+        "paired_comparisons": 12,
+        "protected_dispatches": 0
+      },
+      "schema": "Q1_OFFLINE_DOWNSTREAM_AUDIT_V1",
+      "conditions": [
+        "unchanged native replay comparisons"
+      ],
+      "measurement_units": "study-specific observed counts and recorded metrics",
+      "environment": "Historical scoped capture; setup and limits in linked report.",
+      "reproduction": "Offline inspection using the committed source-binding and replay evidence.",
+      "limitations": "No implemented downstream authority consumer in the audited path.",
+      "release_classification": "PUBLIC_DERIVATIVE_ONLY",
+      "evidence": {
+        "published_derivative_sha256": "1d91e7431d471043a86c5fc8649851a9e1769ab4a61805f9ff0e02169a747832",
+        "original_inventory_sha256": "648d14e445d0d8b9b89105d30b05a1ce7e68b41b4999f53b14865c0e3ee52246"
+      }
+    },
+    {
+      "study_id": "NLIP-PHASE-2-COMPATIBILITY-V2-V6",
+      "research_question": "Did registered hosted contracts clear their compatibility gates?",
+      "source_revision": "cc8c42124d35c450f3df2798954d777f43718f38",
+      "paths": [
+        "docs/research/PHASE2B5I_PILOT_CLOSEOUT_20261116.md",
+        "docs/project/PHASE2_PUBLICATION.md"
+      ],
+      "observation_counts": {
+        "v4_v5_v6_attempts": 3,
+        "v4_v5_v6_smoke_cells": 0
+      },
+      "schema": "Versioned engineering closeout documents",
+      "conditions": [
+        "separately registered V2–V6 versions"
+      ],
+      "measurement_units": [
+        "compatibility attempt",
+        "smoke cell"
+      ],
+      "environment": "Existing hosted qualification with frozen registers.",
+      "reproduction": "Read the recorded results and exact per-version hashes in PHASE2_PUBLICATION.md; reservations remain consumed.",
+      "limitations": "V2 malformed; V3 compatibility passed then smoke stopped. V4, V5 and V6 omitted a required key. No V4–V6 smoke observations.",
+      "release_classification": "PUBLIC_DERIVATIVE_ONLY",
+      "evidence": {
+        "original_public_base_report_sha256": "22796b285ebd7046ad1f8d2d2417dc1f396c159261bce99eb2e4e27d5cde8e9e",
+        "original_raw": "PRIVATE_ARCHIVE",
+        "registration_identities_in": "docs/project/PHASE2_PUBLICATION.md"
+      }
+    },
+    {
+      "study_id": "FREEZE-V1-LIFECYCLE",
+      "research_question": "What lifecycle behavior is visible in qualified native provider surfaces?",
+      "source_revision": "231235e11ba5b4a86504cb414bb411f246933c37",
+      "source_revision_kind": "read-only reconciliation implementation; tested run revisions are in each evidence row",
+      "paths": [
+        "experiments/freeze/experiment-freeze-v1.json",
+        "artifacts/phase06b/derived/20261001T183940Z-1fc4c4929532/freeze-v1-raw-runs.provenance-repaired.jsonl",
+        "artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-raw-runs.jsonl",
+        "artifacts/phase06b/supplements/derived/20261002T000350Z-c272b34d2cc3/combined-derived-runs.jsonl"
+      ],
+      "observation_counts": {
+        "registered_rows": 42,
+        "native_outcome_counts": {
+          "ERROR": 1,
+          "SUCCESS": 41
+        },
+        "rq3_calls": 0
+      },
+      "schema": "Historical per-run JSONL and attempt-scoped provenance",
+      "conditions": [
+        "Mem0",
+        "Hindsight",
+        "OpenViking"
+      ],
+      "measurement_units": [
+        "registered run",
+        "provider outcome"
+      ],
+      "environment": "Original and supplemental qualified provider phases; exact source, attempt and origin per row.",
+      "reproduction": "python offline reader scripts/research/summarize_lifecycle_history.py --output NEW_JSON; see REPRODUCE.md.",
+      "limitations": "The original OpenViking S0 r2 ERROR is retained. Counts do not establish selected context, model effects or physical erasure.",
+      "release_classification": "PUBLIC_DERIVATIVE_ONLY",
+      "evidence": {
+        "freeze_sha256": "0e02a86deb1864ecfc0627d4f313642454101b73fa02acdbe6bbc34479fd349b",
+        "published_inputs_sha256": {
+          "artifacts/phase06b/derived/20261001T183940Z-1fc4c4929532/freeze-v1-raw-runs.provenance-repaired.jsonl": "84f0ac4e0b96730a0b59999573fce2c3e00b5e568bc831b6171e29544fbe2b7c",
+          "artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-raw-runs.jsonl": "435fd4a78b7748f3f3972fe64be811bbbf07dac30931a6034b171c2ff1d46ea4",
+          "artifacts/phase06b/supplements/derived/20261002T000350Z-c272b34d2cc3/combined-derived-runs.jsonl": "e07fff3d91b2211d72549d2985f61c304378eeb465c7bc8f1967387197b3513e"
+        },
+        "original_raw": "PRIVATE_ARCHIVE where retained; provenance repairs and supplement are distinct."
+      }
+    }
+  ],
+  "sha256": {
+    "data/experiments/deterministic-admission/service.json": "48602906f407b44ae0407de8722a737aa80c33fbc0f820942f9b78432bd65d0f",
+    "data/experiments/deterministic-admission/http.json": "74c39493f23e3c10a5232c01c0aba83e5dadb219e2ffe8e337f0af34100844ab",
+    "data/experiments/host-gate-demo/receipt.json": "e480a9371153a328a27c43768e965df20a3667c3ef5c6042553714ba3f1ef213",
+    "data/experiments/native-compatibility/receipt.json": "eab5f8f095576bb4268a992096410df1cdcfc65ed3febe72dba487b0ae229aa2",
+    "data/experiments/final-evaluation/dataset.json": "ef53424c3710fb421d0a92fcc5f668d22497f5f4252a0cdad3249dae6cd48843",
+    "data/experiments/final-evaluation/dataset.csv": "06da220da85cfc8c174bebea91efc62145520447121ed946a2ddbfb74a7fb358",
+    "data/experiments/final-evaluation/summary.json": "9fa0a4cf0ef660b9dca0917f127aacd30ba738ce1047c369497ac3c9c0d83e2b",
+    "data/experiments/final-evaluation/lifecycle.json": "b6d4cb9e2bd256ece66177927be6bd5b67fad3e68429d874246650288065d3ff",
+    "data/experiments/lean-conformance/receipt.json": "ecc18eca61436acc58a3ed35d736afd080af645ba3eb61935e93e885fd74a2a7",
+    "data/experiments/lean-conformance/conformance.txt": "0af4da63d15dbd419818f9388da52732afb3014e8a8a5e467e11fe3f686e8dc0",
+    "docs/course/delivery-v1/performance.json": "2ae3e91e2f07ba99650007cfd4d04652ed189748ef23b2a4159bdb5fc0a0d1dd",
+    "docs/research/nlip-final-eval/proposal-v1.json": "56f1816c0790e9b5e67e06eb89afa029a2d98a09cc2159054d8e14d7344b3428",
+    "experiments/freeze/experiment-freeze-v1.json": "0e02a86deb1864ecfc0627d4f313642454101b73fa02acdbe6bbc34479fd349b",
+    "docs/research/phase2b2/frozen-evaluation-v2/prospective-manifest-v1.json": "d8d00991e2b4b8121a6c912f216aa8f6b5096d479825e5ffdfdab7e9d8188710",
+    "docs/research/phase2b2/frozen-evaluation-v2/cases.json": "eaf860d8c0fb9006a9e7b1d27da5437c1b92895f7a975405db032e73ef81a387",
+    "docs/research/phase2b2/frozen-evaluation-v2/oracle.json": "b7429b5315cf30217765f5e20a01ce817cae9a5ec1a7918b57a2c2f1e453b84f",
+    "docs/research/phase2b2/frozen-evaluation-v2/host-source-catalog.json": "58936205c533a0905df9ff1c4d4630036604074b3ad33fe084f5aed1898fa900",
+    "scripts/nlip_final_eval_live.py": "d1637c3280e5a5bf306d1bbe0a144b9907af7b13cb1e18ba91c4b4787f2f3e78",
+    "scripts/nlip_final_eval.py": "ce60dbddadfe2ea6ca3b2cc2346a4a46e0cbf45725f11fcf4c556dcb94dd49b8",
+    "manifests/nlip-native-r1-compat-v1/registration-v1.json": "7f69839b8043888b27fdb03f9543ea8213261edcc439bfaf9592c76550f36782",
+    "manifests/nlip-native-r1-compat-v1/oracle-v1.json": "a1ca13d826dd55d89f1e8acb4e6b72f9acea3b8a304e45e2b3e61b88b832616a",
+    "data/historical/option-a-protocol.json": "dca7505bf5f24ffa77c66016aa360cd95cbff228fc801af9e58846fb6aa322c8",
+    "paper/paper.tex": "212746bd0fc76fc03958c7f3f43fe25e67a3eff8014032d71932b453290ab2cc",
+    "paper/paper.pdf": "c546cd5663cd2f7cda8d44c3e11459e46486fc630296602645780eb04d401402",
+    "paper/references.bib": "1c4962fc453fcc1e90ab1f22e088b3b3f15a7fc1eb93de5b53393bcb927889bf",
+    "paper/pdf-inspection.json": "fe76335fc687262e59d4f9ff0543a9c0b7bab95bdc720640665b1228720ebfbb",
+    "paper/figures/authority-boundary.mmd": "cd2e12c29c2543da3fc1bdf1fbc25a14e1d67d1722016f2d18cb8646986c9fbe",
+    "paper/figures/transaction-sequence.mmd": "8b4449676d8230377a64dafd928734f93c4fa9ffa04ab79653144823576ba458",
+    "docs/course/delivery-v1/presentation.pptx": "31ba8c597b041f4eee8cf299bf3fbdb453ab8479ef068e110de49d4879201120",
+    "third_party/licenses/hindsight-MIT.txt": "01fde0bedf83bdc185065d7af524a61690efe576a67f922eaff3a1280c17b63a",
+    "docs/research/evidence/cohort0-reconciliation.json": "926eea90762510446e79c054325ffdca271139e62e54269fd5141bef0bc6a33c",
+    "docs/research/evidence/f04-decision-summary.json": "0621d5ad9a40f59dc8c74d64db6e5ff379e807d7a45304d902875ce1ad63ae9f",
+    "docs/research/evidence/r1-closeout-summary.json": "2c77573ac4e5374ae2908c1e51718a9dfa818659f4e3b09846596286880ffa27",
+    "docs/research/evidence/lc12-audit-summary.json": "72d11c3f350c9d0eca6909f74af738d28cd68fa66e657094c3743bf5e38b32ea",
+    "docs/research/next-lp-01/evidence/evaluation-v1/analysis.json": "214a95796029ae8ef56827cba5600b9ef99e1e83be2066725f5a47857653e9fb",
+    "docs/research/native-q1-live-20261028/SAFE_SUMMARY.json": "72ccaec306779a52761450f85e4ba089a6de35eb490761779b99b1ef8bdae3cf",
+    "docs/research/q1-downstream-custody-20261028/DOWNSTREAM_REPLAY.json": "1d91e7431d471043a86c5fc8649851a9e1769ab4a61805f9ff0e02169a747832",
+    "CITATION.cff": "d13e6d1ac81332820720f8271443f86d31bc4dfbfddb5cd67fea754a0cb95751",
+    "research/literature/REFERENCES.bib": "a5b59ee59cc431e360c39e10838d793a6c516fefb39acd2fb8b09010e53a3c5a",
+    "research/literature/PAPER_REGISTRY.csv": "6edbf31c804fffbc490052b622b81e0152fd7b97b4e1e59816c0b629b69d0eff",
+    "artifacts/phase06b/derived/20261001T183940Z-1fc4c4929532/freeze-v1-raw-runs.provenance-repaired.jsonl": "84f0ac4e0b96730a0b59999573fce2c3e00b5e568bc831b6171e29544fbe2b7c",
+    "artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-raw-runs.jsonl": "435fd4a78b7748f3f3972fe64be811bbbf07dac30931a6034b171c2ff1d46ea4",
+    "artifacts/phase06b/supplements/derived/20261002T000350Z-c272b34d2cc3/combined-derived-runs.jsonl": "e07fff3d91b2211d72549d2985f61c304378eeb465c7bc8f1967387197b3513e",
+    "data/historical/PUBLICATION_DERIVATIVES.json": "c41be8c711012e17827589aa8cc4250d5047d80e2869de202c7a848a8d299953",
+    "data/historical/publication-derivatives/artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-diagnostics.jsonl": "9edbfedb06d0c916a89c13cef54963cd2b89152c13659f7f88b099fb34fa218b",
+    "data/historical/publication-derivatives/artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-preflight.json": "b17ab73510b37229a7e847d5d4c8043dc3ec886da1d72d5c82ad626460c672ba",
+    "data/historical/publication-derivatives/artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-result.json": "aa57e8dd391835043d0f55ffc64a92bcc9706faf63d1f3769d527d4f26d0af7c",
+    "data/historical/publication-derivatives/artifacts/phase07/prep/scientific-decisions.json": "215313898121882b7065122fdc302a6922fbc88b752c274d40c41da8644b6f5e",
+    "paper/citation-build.json": "ba4d0c615c101eb704ef26edd4480c8788aa5e9141038b7da03469c62da7138d"
+  },
+  "claim_bindings": [
+    {
+      "claim_id": "admission-fixtures",
+      "study_id": "nlip-context-admission-prospective-v1",
+      "evidence_path": "data/experiments/deterministic-admission/service.json",
+      "reproduction_command": ".venv/bin/python -I -B scripts/audit_memo_release.py",
+      "source_revision": "0f2005ae5083a70cbb59da14bed785328c5b2fed",
+      "evidence_sha256": "48602906f407b44ae0407de8722a737aa80c33fbc0f820942f9b78432bd65d0f"
+    },
+    {
+      "claim_id": "causal-host-gate-demo",
+      "study_id": "memlife-course-demo-v1",
+      "evidence_path": "data/experiments/host-gate-demo/receipt.json",
+      "reproduction_command": "sh scripts/demo_nlip_course.sh",
+      "source_revision": "a5eb575373c2ae8cce3ff899f0048cbfd7d09129",
+      "evidence_sha256": "e480a9371153a328a27c43768e965df20a3667c3ef5c6042553714ba3f1ef213"
+    },
+    {
+      "claim_id": "native-compatible-cells",
+      "study_id": "NLIP-NATIVE-R1-COMPAT-01",
+      "evidence_path": "data/experiments/native-compatibility/receipt.json",
+      "reproduction_command": ".venv/bin/python -I -B scripts/audit_memo_release.py",
+      "reproduction_scope": "Historical receipt and digests only.",
+      "source_revision": "0f2005ae5083a70cbb59da14bed785328c5b2fed",
+      "evidence_sha256": "eab5f8f095576bb4268a992096410df1cdcfc65ed3febe72dba487b0ae229aa2"
+    },
+    {
+      "claim_id": "final-paired-memory-admission",
+      "study_id": "nlip-final-eval-v1",
+      "evidence_path": "data/experiments/final-evaluation/summary.json",
+      "reproduction_command": ".venv/bin/python -I -B scripts/analyze_nlip_final_evidence.py",
+      "source_revision": "c1fe5aa87d080412157c8c14cc0648f7d76ab94c",
+      "evidence_sha256": "9fa0a4cf0ef660b9dca0917f127aacd30ba738ce1047c369497ac3c9c0d83e2b"
+    },
+    {
+      "claim_id": "lean-finite-admission-conformance",
+      "study_id": "memo-lean-pilot",
+      "evidence_path": "data/experiments/lean-conformance/receipt.json",
+      "reproduction_command": "PYTHONPATH=src:. .venv/bin/python -B formal/lean/conformance.py",
+      "source_revision": "c8f2ddf957f75b72c5d1a6879522020e61bbc26d",
+      "evidence_sha256": "ecc18eca61436acc58a3ed35d736afd080af645ba3eb61935e93e885fd74a2a7"
+    },
+    {
+      "claim_id": "historical-host-gate-performance",
+      "study_id": "experiment-nlip-d-minimum-pilot-v1",
+      "evidence_path": "docs/course/delivery-v1/performance.json",
+      "reproduction_command": ".venv/bin/python -I -B scripts/audit_memo_release.py",
+      "source_revision": "a5eb575373c2ae8cce3ff899f0048cbfd7d09129",
+      "evidence_sha256": "2ae3e91e2f07ba99650007cfd4d04652ed189748ef23b2a4159bdb5fc0a0d1dd"
+    }
+  ],
+  "public_projection": {
+    "classification": "PUBLIC_DERIVATIVE_ONLY",
+    "manifest_path": "data/historical/PUBLICATION_DERIVATIVES.json",
+    "originals": "Existing published parent or private integration history; access-controlled scientific originals are identified by study.",
+    "scope": "Publication-only generalization of historical host identifiers and paths."
+  }
+}

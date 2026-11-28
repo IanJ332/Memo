@@ -188,7 +188,7 @@ rerun: PASS, 24 tests. Combined: 40 passed in 0.36 s, zero failed/skipped.**
 Command (offline; pytest plugin autoload and cache writes disabled):
 
 ```sh
-PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=src /Users/ian/.codex/worktrees/424f/Memo/.venv/bin/python -m pytest -q -p no:cacheprovider tests/research/test_security_track_b_defenses_v1.py tests/research/test_security_track_b_v1.py
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=src /__memo_public__/worktree/Memo/.venv/bin/python -m pytest -q -p no:cacheprovider tests/research/test_security_track_b_defenses_v1.py tests/research/test_security_track_b_v1.py
 ```
 
 Initial development runs reported four independent-fixture failures because

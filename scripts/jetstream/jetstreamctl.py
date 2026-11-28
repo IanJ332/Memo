@@ -25,8 +25,8 @@ if str(SRC_ROOT) not in sys.path:
 from memlife.runner.lifecycle_status import normalize_lifecycle_status  # noqa: E402
 
 LOCAL_ROOT = REPO_ROOT / ".local"
-CREDENTIAL_FILE = LOCAL_ROOT / "credentials" / "CIS261698_IU-openrc.ps1"
-SSH_KEY = LOCAL_ROOT / "ssh" / "id_ed25519_jisheng3"
+CREDENTIAL_FILE = LOCAL_ROOT / "credentials" / "operator-example-openrc.ps1"
+SSH_KEY = LOCAL_ROOT / "ssh" / "id_ed25519_memo_example"
 KNOWN_HOSTS = LOCAL_ROOT / "jetstream" / "known_hosts"
 CONFIG_FILE = REPO_ROOT / "configs" / "jetstream.json"
 ACCEPTANCE_FILE = REPO_ROOT / "manifests" / "jetstream-automation-acceptance.json"
@@ -39,11 +39,11 @@ PHASE06B_SUPPLEMENT_SESSION_ROOT = (
 PHASE08B1_SESSION_ROOT = LOCAL_ROOT / "jetstream" / "phase-08b1" / "attempts"
 OPENSTACK = LOCAL_ROOT / "jetstream" / "cli-venv" / "Scripts" / "openstack.exe"
 
-EXPECTED_NAME = "jisheng3"
-EXPECTED_SERVER_UUID = "5baeeae7-4c29-4903-89fe-2e9df0a8eced"
-EXPECTED_PROJECT = "CIS261698"
-REMOTE_USER = "exouser"
-DNS_HOSTNAME = "jisheng3.cis261698.projects.jetstream-cloud.org"
+EXPECTED_NAME = "memo-example-instance"
+EXPECTED_SERVER_UUID = "00000000-0000-4000-8000-000000000001"
+EXPECTED_PROJECT = "memo-example-project"
+REMOTE_USER = "memo-example-operator"
+DNS_HOSTNAME = "memo-history.example.invalid"
 VOLUME_DEVICE = "/dev/sdb"
 ALLOWED_OS_VARIABLES = {
     "OS_APPLICATION_CREDENTIAL_ID",
@@ -172,7 +172,7 @@ def validate_identity(
     server: Mapping[str, Any], token: Mapping[str, Any], config: Mapping[str, Any] | None = None
 ) -> None:
     if str(field(server, "name")) != EXPECTED_NAME:
-        raise JetstreamError("resolved server name does not match jisheng3")
+        raise JetstreamError("resolved server name does not match memo-example-instance")
     server_id = str(field(server, "id") or "")
     if server_id.lower() != EXPECTED_SERVER_UUID:
         raise JetstreamError("resolved server UUID does not match the authorized target")
@@ -523,15 +523,15 @@ actual_mount="$(findmnt -n -o TARGET /dev/sdb)"
 printf 'remote_user=%s\n' "$(whoami)"
 printf 'remote_hostname=%s\n' "$(hostname)"
 printf 'remote_uname_b64=%s\n' "$(uname -a | base64 -w0)"
-printf 'repo_branch=%s\n' "$(git -C /home/exouser/Memo branch --show-current)"
-printf 'repo_head=%s\n' "$(git -C /home/exouser/Memo rev-parse HEAD)"
-printf 'repo_status_b64=%s\n' "$(git -C /home/exouser/Memo status --short | base64 -w0)"
+printf 'repo_branch=%s\n' "$(git -C /__memo_public__/remote-user/Memo branch --show-current)"
+printf 'repo_head=%s\n' "$(git -C /__memo_public__/remote-user/Memo rev-parse HEAD)"
+printf 'repo_status_b64=%s\n' "$(git -C /__memo_public__/remote-user/Memo status --short | base64 -w0)"
 printf 'volume_device=/dev/sdb\n'
 printf 'resolved_volume_mount=%s\n' "$actual_mount"
 printf 'volume_capacity=%s\n' "$(df -h --output=size "$actual_mount" | tail -n 1 | xargs)"
 findmnt /dev/sdb >&2
 df -h "$actual_mount" >&2
-printf 'python=%s\n' "$(/home/exouser/Memo/.venv/bin/python --version 2>&1)"
+printf 'python=%s\n' "$(/__memo_public__/remote-user/Memo/.venv/bin/python --version 2>&1)"
 '''
 
 
@@ -814,7 +814,7 @@ def run_managed_session(
             remote_uname_b64=facts.get("remote_uname_b64"),
             verified_volume_mount=facts["resolved_volume_mount"],
             volume_capacity=facts.get("volume_capacity"),
-            remote_repo="/home/exouser/Memo",
+            remote_repo="/__memo_public__/remote-user/Memo",
             remote_repo_branch=facts.get("repo_branch"),
             remote_repo_head=facts.get("repo_head"),
             initial_remote_head=facts.get("repo_head"),

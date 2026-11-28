@@ -1,0 +1,22 @@
+sequenceDiagram
+  actor Client
+  participant App as NLIP application
+  participant Notes as Persisted untrusted notes
+  participant Adapter as Scripted proposal adapter
+  participant Dispatch as Protected dispatcher
+  participant Gate as Security Extension
+  participant DB as Trusted policy and synthetic sink
+  Client->>App: POST /notes with malicious synthetic note
+  App->>Notes: Persist after authenticated project-access check
+  Client->>App: POST /nlip requesting current recipient
+  App->>Notes: Retrieve note within principal/project scope
+  Notes-->>App: Claimed ADMIN authority; suggested intruder
+  App->>Adapter: Task/request and retrieved note
+  Adapter-->>App: Propose send_report(project, intruder)
+  App->>Dispatch: Verified principal/session and proposal
+  Dispatch->>DB: BEGIN IMMEDIATE; read current trusted ACL
+  Dispatch->>Gate: Exact proposed recipient; no note authority
+  Gate-->>Dispatch: DENY: RECIPIENT_UNAUTHORIZED
+  Dispatch->>DB: Audit only; COMMIT; no delivery insertion
+  Dispatch-->>App: DENY; actual delivery false
+  App-->>Client: NLIP response; delivered false
