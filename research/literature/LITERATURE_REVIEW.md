@@ -1,7 +1,7 @@
 # Literature review
 
-The [registry](PAPER_REGISTRY.csv) and [BibTeX](REFERENCES.bib) contain 23 research
-papers or manuscripts, one technical report, and six standards or specifications.
+The [registry](PAPER_REGISTRY.csv) and [BibTeX](REFERENCES.bib) contain 51 distinct references, including 21 entries restored or added from
+the supplied historical reports.
 This is a targeted review of the closest work and the foundations needed to
 interpret MEMO. The registry distinguishes publication venues from preprints and
 author-reported venue status. Artifact availability describes what the source
@@ -97,3 +97,18 @@ subset of the relevant protocol and security requirements.
 
 See the [closest-work synthesis](RELATED_WORK.md), [novelty comparison](NOVELTY_COMPARISON.md)
 and [source inventory](../SOURCE_INVENTORY.md).
+
+## Recovered comparisons
+
+Deployment-time memorization reports residual effects after some deletion
+modes. MemTrace uses operation graphs to attribute memory pipeline errors.
+MemSecBench distinguishes persistence, consequences and repair. These provide
+comparators for derived residue, causal tracing and staged measurement. RQ2's
+native lifecycle custody remains a narrower question, and exposure alone
+cannot establish effect. [Deployment-time memorization](https://arxiv.org/abs/2606.10062),
+[MemTrace](https://arxiv.org/abs/2605.28732),
+[MemSecBench](https://arxiv.org/abs/2607.27080)
+
+The [recovered proposals](../HISTORICAL_PROPOSALS.md) document the recovered
+provider and benchmark comparisons, the planned downstream gate and the
+boundary between proposed and executed work.

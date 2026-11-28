@@ -90,15 +90,22 @@ records assumptions and limits.
 ## Paper
 
 Use Tectonic 0.17.0 and set `TECTONIC_CACHE_DIR` to the prepared ACM
-`acmart` cache. From the checkout root:
+`acmart` cache. Put the versioned bibliography style described in
+[the build receipt](paper/citation-build.json) in a temporary build directory.
+The repository does not distribute the style. From the checkout root:
 
 ~~~sh
+set -e
 paper_build=$(mktemp -d)
+cp paper/paper.tex paper/references.bib "$paper_build/"
+curl --fail --silent --show-error --proto '=https' \
+  https://raw.githubusercontent.com/borisveytsman/acmart/v1.83/ACM-Reference-Format.bst \
+  -o "$paper_build/ACM-Reference-Format.bst"
 (
-  cd paper
+  cd "$paper_build"
+  printf '%s  %s\n' 3dda77860fde8c479a3646287325664cf567f09eea37236b5cd9739d46dc68f6 ACM-Reference-Format.bst | shasum -a 256 -c -
   SOURCE_DATE_EPOCH=1792022400 tectonic --only-cached --untrusted \
-    -Z deterministic-mode --keep-logs --keep-intermediates \
-    --outdir "$paper_build" paper.tex
+    -Z deterministic-mode --keep-logs --keep-intermediates paper.tex
 )
 pdfinfo "$paper_build/paper.pdf"
 node scripts/inspect_nlip_paper.mjs "$paper_build/paper.pdf" "$paper_build/inspection.json"
@@ -106,8 +113,8 @@ node scripts/inspect_nlip_paper.mjs "$paper_build/paper.pdf" "$paper_build/inspe
 
 Set `MEMLIFE_QA_NODE_MODULES` to the directory with `pdf-lib` 1.17.1 and
 `pdfjs-dist` 5.6.205. The article has five main pages and six total.
-The authoritative Track 3 rubric, instructor approval and external
-interoperability remain unverified.
+The [Track 3 rubric](docs/course/COMPLIANCE.md) is verified. Instructor
+approval and external interoperability remain unverified.
 
 ## Add a new rule or test
 

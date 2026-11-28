@@ -23,3 +23,25 @@ A root grant for inherited source, study materials and contributor rights
 requires ownership confirmation. The old readiness branch's root notice
 was explicitly limited to its hygiene files. Publication awaits clearance
 of the exact scope.
+
+## Generated documents and supplied reference materials
+
+The published paper and historical PDF use the ACM `acmart` class and its
+reference style under the upstream LaTeX Project Public License 1.3.
+The repository distributes document output and project source. The type
+programs in the PDF are TeX's standard embedded font subsets and retain
+their upstream conditions. The build uses Linux Libertine/Biolinum,
+Inconsolata and the LaTeX/newtx math and diagram fonts. No standalone font
+file, ACM template, or bibliography style file is distributed.
+[acmart](https://ctan.org/pkg/acmart),
+[Linux Libertine](https://ctan.org/pkg/libertine),
+[Inconsolata](https://ctan.org/pkg/inconsolata),
+[newtx](https://ctan.org/pkg/newtx),
+[LaTeX fonts](https://ctan.org/pkg/latex-fonts)
+
+The separate course presentation uses the project-authored editable shapes
+and text. Its generator calls an externally provided artifact runtime;
+that runtime is not bundled. The supplied Track 3 handout and research
+reports are source references kept outside this distribution. The
+[publication inventory](../LICENSING.md) records the exact path groups
+and rights-holder decision.

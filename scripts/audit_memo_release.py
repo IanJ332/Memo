@@ -92,8 +92,13 @@ def verify_paper():
         entry = entries[row['key']]
         require(row['title'] in entry and row['official_url'] in entry
                 and all(row[field] in entry for field in ('year', 'doi', 'arxiv')), 'registry metadata differs')
+    citation_build = read(ROOT / 'paper/citation-build.json')
     require(cites == set(re.findall(entry_pattern, bib, re.M))
-            == set(re.findall(r'\\bibitem\{([^}]+)\}', source)), 'unresolved bibliography identities')
+            == set(citation_build['resolved_keys']), 'unresolved bibliography identities')
+    require(citation_build['style'] == 'ACM-Reference-Format'
+            and r'\bibliographystyle{ACM-Reference-Format}' in source
+            and r'\bibliography{references}' in source
+            and citation_build['paper_sha256'] == sha(ROOT / 'paper/paper.pdf'), 'ACM bibliography build')
     require(all(entries[key] in bib for key in cites), 'manuscript bibliography differs from registry')
     require('\\documentclass[sigconf,nonacm]{acmart}' in source, 'paper ACM class')
     inspection = read(ROOT / 'paper/pdf-inspection.json')

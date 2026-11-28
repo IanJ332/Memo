@@ -9,10 +9,11 @@
 | [Course architecture](../docs/course/ARCHITECTURE.md), [Lean pilot](../formal/lean/README.md) and [integration provenance](../docs/release/PROVENANCE.md) | Protocol, engineering, proof boundaries and exact source revisions. |
 | [Historical studies](../data/historical/README.md) and [data manifest](../DATA_MANIFEST.json) | Completed, failed, blocked and prospective studies, evidence access and immutable identities. |
 
-The named files unavailable in the examined local sources are
-`deep-research-report (2).md`, `deep-research-report (3).md`, and
-`deep-research-report (4).md`. Their original 23-paper selection could not be
-matched as a set. An unnumbered download concerns an unrelated research topic.
-The [current registry](literature/PAPER_REGISTRY.csv) documents the reviewed
-source set and does not stand in for the missing originals. Raw conversations
-and full third-party papers are outside the academic artifact.
+The three supplied deep-research reports are recorded in the
+[recovered historical proposals](HISTORICAL_PROPOSALS.md). Report (3)
+records a 23-paper selection and identifies its core works. Its separately
+referenced full evidence matrix was not supplied. The [registry](literature/PAPER_REGISTRY.csv)
+documents the identifiable overlap and verified additions. The [course
+compliance matrix](../docs/course/COMPLIANCE.md) records the supplied
+Track 3 handout and its verification. Raw research reports, handout bytes,
+and third-party papers remain outside the distribution.

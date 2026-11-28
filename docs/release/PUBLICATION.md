@@ -1,7 +1,8 @@
 # Academic publication review
 
-The release is held pending a rights-holder decision for the exact inherited
-code, evidence and documentation scope in [LICENSING](../../LICENSING.md).
+The release is held for the file-level decision in [LICENSING](../../LICENSING.md).
+The [inventory](LICENSE_INVENTORY.csv) and [proposed MIT text](ROOT_MIT_LICENSE.proposed)
+separate existing third-party rights from the listed project materials.
 Publication also requires explicit approval for the exact commit. The
 [previous source identities](PROVENANCE.md) and
 [publication dispositions](../../data/historical/PUBLICATION_DERIVATIVES.json)

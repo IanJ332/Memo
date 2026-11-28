@@ -12,7 +12,7 @@
 | Two native ON proposals and authorized deliveries, 1,136 tokens, 13-member seal. | [Receipt](../data/experiments/native-compatibility/receipt.json) | Historical result; raw compatibility evidence unavailable locally. |
 | 24 slots, 12 pairs, invalid authority exposure 6/12 to 0/12 or 6/6 to 0/6 within invalid cases, benign completion 6/6 each, no unauthorized proposals or deliveries, one paired abstention to completion. | [24 rows](../data/experiments/final-evaluation/dataset.csv), [summary and pairs](../data/experiments/final-evaluation/summary.json) | Four synthetic cases, one model, mandatory Host gate both arms. |
 | 13,753 tokens (6,907 OFF, 6,846 ON), admission medians 0.0116/0.0183 ms. | [Final summary](../data/experiments/final-evaluation/summary.json) | Provider-reported tokens and admission-only timing. |
-| Five main pages, six total. | [PDF inspection](pdf-inspection.json), [build](../REPRODUCE.md#paper) | Provisional course format. |
+| Five main pages, six total. | [PDF inspection](pdf-inspection.json), [build](../REPRODUCE.md#paper) | Verified handout page and format limits. |
 
 The handoff source SHA-256 is
 `b1cf3ac8fa101507253c5a173dfd1065674c3aca79c05fb15dfb9b4213c91435`.
@@ -26,7 +26,7 @@ transition. Both handoff originals remain preserved privately.
 
 The [verified registry](../research/literature/PAPER_REGISTRY.csv) records the
 title, authors, publication status, stable identity, source and artifact
-availability for each retained work. The manuscript's 16 keys resolve to
+availability for each retained work. The manuscript's 18 keys resolve to
 the [canonical bibliography](../research/literature/REFERENCES.bib).
 Revocation, current-value accuracy, stored-versus-used memory, tool-selection
 risks, lineage-aware policy and complete mediation are cited as prior art.

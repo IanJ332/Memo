@@ -58,5 +58,6 @@ The NLIP and course subtrees retain their scoped MIT notices. See
 
 Read the [research questions and findings](research/RESEARCH.md) and
 [verified literature](research/literature/LITERATURE_REVIEW.md).
-Use [CITATION.cff](CITATION.cff) with the exact Git revision and study ID
+The [course compliance matrix](docs/course/COMPLIANCE.md) assesses the
+artifact against the verified Track 3 handout. Use [CITATION.cff](CITATION.cff) with the exact Git revision and study ID
 when citing the artifact.

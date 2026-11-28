@@ -58,5 +58,5 @@ transaction covers a synthetic sink, with no tested guarantee for external
 delivery, distributed current policy, cross-provider lineage, semantic
 forgetting or a compromised Host. Lean proves the modeled rules. The finite
 comparison covers only the checked admission decisions. The earlier native
-compatibility raw files are unavailable locally. Course rubric, instructor
-approval and external interoperability remain unverified.
+compatibility raw files are unavailable locally. The [course rubric](../docs/course/COMPLIANCE.md) is verified.
+Instructor approval, full attack-suite evaluation and external interoperability remain unverified.

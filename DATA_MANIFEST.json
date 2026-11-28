@@ -554,10 +554,10 @@
     "manifests/nlip-native-r1-compat-v1/registration-v1.json": "7f69839b8043888b27fdb03f9543ea8213261edcc439bfaf9592c76550f36782",
     "manifests/nlip-native-r1-compat-v1/oracle-v1.json": "a1ca13d826dd55d89f1e8acb4e6b72f9acea3b8a304e45e2b3e61b88b832616a",
     "data/historical/option-a-protocol.json": "dca7505bf5f24ffa77c66016aa360cd95cbff228fc801af9e58846fb6aa322c8",
-    "paper/paper.tex": "1c4cd9168ed6818d42319dd6ff10fb15c6b209ed6cad94863dad00abe93ad304",
-    "paper/paper.pdf": "1128e9c0953c18bbf2e4e107e8aab0544f5766472b75167e3d3d2f5bf7d2c22f",
-    "paper/references.bib": "22b5faef62fa0e2456836ab56442e162c1ce938f21e4bceda01aa4577c07f8e1",
-    "paper/pdf-inspection.json": "a1458036c927efe85fc69c150f76bd383344ec75618c7f3f1a2161f1281859e0",
+    "paper/paper.tex": "212746bd0fc76fc03958c7f3f43fe25e67a3eff8014032d71932b453290ab2cc",
+    "paper/paper.pdf": "c546cd5663cd2f7cda8d44c3e11459e46486fc630296602645780eb04d401402",
+    "paper/references.bib": "1c4962fc453fcc1e90ab1f22e088b3b3f15a7fc1eb93de5b53393bcb927889bf",
+    "paper/pdf-inspection.json": "fe76335fc687262e59d4f9ff0543a9c0b7bab95bdc720640665b1228720ebfbb",
     "paper/figures/authority-boundary.mmd": "cd2e12c29c2543da3fc1bdf1fbc25a14e1d67d1722016f2d18cb8646986c9fbe",
     "paper/figures/transaction-sequence.mmd": "8b4449676d8230377a64dafd928734f93c4fa9ffa04ab79653144823576ba458",
     "docs/course/delivery-v1/presentation.pptx": "31ba8c597b041f4eee8cf299bf3fbdb453ab8479ef068e110de49d4879201120",
@@ -570,8 +570,8 @@
     "docs/research/native-q1-live-20261028/SAFE_SUMMARY.json": "72ccaec306779a52761450f85e4ba089a6de35eb490761779b99b1ef8bdae3cf",
     "docs/research/q1-downstream-custody-20261028/DOWNSTREAM_REPLAY.json": "1d91e7431d471043a86c5fc8649851a9e1769ab4a61805f9ff0e02169a747832",
     "CITATION.cff": "d13e6d1ac81332820720f8271443f86d31bc4dfbfddb5cd67fea754a0cb95751",
-    "research/literature/REFERENCES.bib": "c784c729c5c7224fba4d32752828deaab09c5e60f3883efe52a89e17a3634567",
-    "research/literature/PAPER_REGISTRY.csv": "5dc46ef06fb954c0b0ee08f2e054c01a5d1f2dbfb06d1ba65b6904633a79113c",
+    "research/literature/REFERENCES.bib": "a5b59ee59cc431e360c39e10838d793a6c516fefb39acd2fb8b09010e53a3c5a",
+    "research/literature/PAPER_REGISTRY.csv": "6edbf31c804fffbc490052b622b81e0152fd7b97b4e1e59816c0b629b69d0eff",
     "artifacts/phase06b/derived/20261001T183940Z-1fc4c4929532/freeze-v1-raw-runs.provenance-repaired.jsonl": "84f0ac4e0b96730a0b59999573fce2c3e00b5e568bc831b6171e29544fbe2b7c",
     "artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-raw-runs.jsonl": "435fd4a78b7748f3f3972fe64be811bbbf07dac30931a6034b171c2ff1d46ea4",
     "artifacts/phase06b/supplements/derived/20261002T000350Z-c272b34d2cc3/combined-derived-runs.jsonl": "e07fff3d91b2211d72549d2985f61c304378eeb465c7bc8f1967387197b3513e",
@@ -579,7 +579,8 @@
     "data/historical/publication-derivatives/artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-diagnostics.jsonl": "9edbfedb06d0c916a89c13cef54963cd2b89152c13659f7f88b099fb34fa218b",
     "data/historical/publication-derivatives/artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-preflight.json": "b17ab73510b37229a7e847d5d4c8043dc3ec886da1d72d5c82ad626460c672ba",
     "data/historical/publication-derivatives/artifacts/phase06b/supplements/attempts/20261002T000350Z-c272b34d2cc3/supplement-result.json": "aa57e8dd391835043d0f55ffc64a92bcc9706faf63d1f3769d527d4f26d0af7c",
-    "data/historical/publication-derivatives/artifacts/phase07/prep/scientific-decisions.json": "215313898121882b7065122fdc302a6922fbc88b752c274d40c41da8644b6f5e"
+    "data/historical/publication-derivatives/artifacts/phase07/prep/scientific-decisions.json": "215313898121882b7065122fdc302a6922fbc88b752c274d40c41da8644b6f5e",
+    "paper/citation-build.json": "ba4d0c615c101eb704ef26edd4480c8788aa5e9141038b7da03469c62da7138d"
   },
   "claim_bindings": [
     {
