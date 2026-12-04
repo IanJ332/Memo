@@ -1,0 +1,459 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{24}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{}, \showDOI{}, and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showDOI}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showDOI #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showDOI      \undefined \def \showDOI       #1{#1}\fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[Anderson(1972)]%
+        {anderson}
+\bibfield{author}{\bibinfo{person}{James~P. Anderson}.}
+  \bibinfo{year}{1972}\natexlab{}.
+\newblock \bibinfo{title}{{Computer Security Technology Planning Study, Volume
+  II}}.
+\newblock
+\newblock
+\urldef\tempurl%
+\url{https://seclab.cs.ucdavis.edu/projects/history/papers/ande72.pdf}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{Technical report ESD-TR-73-51, Vol. II}.
+
+
+\bibitem[Chao et~al\mbox{.}(2026)]%
+        {stale}
+\bibfield{author}{\bibinfo{person}{Hanxiang Chao}, \bibinfo{person}{Yihan Bai},
+  \bibinfo{person}{Rui Sheng}, \bibinfo{person}{Tianle Li}, {and}
+  \bibinfo{person}{Yushi Sun}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{STALE: Can LLM Agents Know When Their Memories Are
+  No Longer Valid?}}
+\newblock
+\newblock
+\showeprint[arxiv]{2605.06527}
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2605.06527}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv preprint}.
+
+
+\bibitem[Chen et~al\mbox{.}(2026)]%
+        {memsecbench}
+\bibfield{author}{\bibinfo{person}{Xuanze Chen}, \bibinfo{person}{Xukang Xie},
+  \bibinfo{person}{Wentao Fu}, \bibinfo{person}{Jiajun Zhou},
+  \bibinfo{person}{Shanqing Yu}, {and} \bibinfo{person}{Qi Xuan}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{MemSecBench: Tracking Agent Memory Poisoning from
+  Persistence to Consequence and Repair}}.
+\newblock
+\newblock
+\showeprint[arxiv]{2607.27080}
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2607.27080}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv preprint}.
+
+
+\bibitem[Chen et~al\mbox{.}(2024)]%
+        {agentpoison}
+\bibfield{author}{\bibinfo{person}{Zhaorun Chen}, \bibinfo{person}{Zhen Xiang},
+  \bibinfo{person}{Chaowei Xiao}, \bibinfo{person}{Dawn Song}, {and}
+  \bibinfo{person}{Bo Li}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{{AgentPoison: Red-teaming LLM Agents via Poisoning
+  Memory or Knowledge Bases}}.
+\newblock
+\newblock
+\showeprint[arxiv]{2407.12784}
+\urldef\tempurl%
+\url{https://proceedings.neurips.cc/paper_files/paper/2024/hash/eb113910e9c3f6242541c1652e30dfd6-Abstract-Conference.html}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{NeurIPS}.
+
+
+\bibitem[Chhikara et~al\mbox{.}(2025)]%
+        {mem0}
+\bibfield{author}{\bibinfo{person}{Prateek Chhikara}, \bibinfo{person}{Dev
+  Khant}, \bibinfo{person}{Saket Aryan}, \bibinfo{person}{Taranjeet Singh},
+  {and} \bibinfo{person}{Deshraj Yadav}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{{Mem0: Building Production-Ready AI Agents with
+  Scalable Long-Term Memory}}.
+\newblock
+\newblock
+\showeprint[arxiv]{2504.19413}
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2504.19413v1}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv preprint}.
+
+
+\bibitem[Dash et~al\mbox{.}(2026)]%
+        {mpbench}
+\bibfield{author}{\bibinfo{person}{Pritam Dash}, \bibinfo{person}{Tongyu Ge},
+  \bibinfo{person}{Aditi Jain}, \bibinfo{person}{Tanmay Shah}, {and}
+  \bibinfo{person}{Zhiwei Shang}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{From Untrusted Input to Trusted Memory: A Systematic
+  Study of Memory Poisoning Attacks in LLM Agents}}.
+\newblock
+\newblock
+\showeprint[arxiv]{2606.04329}
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2606.04329v2}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv preprint}.
+
+
+\bibitem[de~Moura and Ullrich(2021)]%
+        {lean4}
+\bibfield{author}{\bibinfo{person}{Leonardo de Moura} {and}
+  \bibinfo{person}{Sebastian Ullrich}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \bibinfo{title}{{The Lean 4 Theorem Prover and Programming
+  Language}}.
+\newblock
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1007/978-3-030-79876-5_37}
+\showDOI{\tempurl}
+\newblock
+\shownote{CADE-28, LNCS 12699}.
+
+
+\bibitem[Debenedetti et~al\mbox{.}(2025)]%
+        {camel}
+\bibfield{author}{\bibinfo{person}{Edoardo Debenedetti}, \bibinfo{person}{Ilia
+  Shumailov}, \bibinfo{person}{Tianqi Fan}, \bibinfo{person}{Jamie Hayes},
+  \bibinfo{person}{Nicholas Carlini}, \bibinfo{person}{Daniel Fabian},
+  \bibinfo{person}{Christoph Kern}, \bibinfo{person}{Chongyang Shi},
+  \bibinfo{person}{Andreas Terzis}, {and} \bibinfo{person}{Florian Tramèr}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{{Defeating Prompt Injections by Design}}.
+\newblock
+\newblock
+\showeprint[arxiv]{2503.18813}
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2503.18813v2}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv preprint, cited v2}.
+
+
+\bibitem[Debenedetti et~al\mbox{.}(2024)]%
+        {agentdojo}
+\bibfield{author}{\bibinfo{person}{Edoardo Debenedetti}, \bibinfo{person}{Jie
+  Zhang}, \bibinfo{person}{Mislav Balunović}, \bibinfo{person}{Luca
+  Beurer-Kellner}, \bibinfo{person}{Marc Fischer}, {and}
+  \bibinfo{person}{Florian Tramèr}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{{AgentDojo: A Dynamic Environment to Evaluate Prompt
+  Injection Attacks and Defenses for LLM Agents}}.
+\newblock
+\newblock
+\showeprint[arxiv]{2406.13352}
+\urldef\tempurl%
+\url{https://proceedings.neurips.cc/paper_files/paper/2024/hash/97091a5177d8dc64b1da8bf3e1f6fb54-Abstract-Datasets_and_Benchmarks_Track.html}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{NeurIPS Datasets and Benchmarks}.
+
+
+\bibitem[{Ecma International}(2025a)]%
+        {ecma431}
+\bibfield{author}{\bibinfo{person}{{Ecma International}}.}
+  \bibinfo{year}{2025}\natexlab{a}.
+\newblock \bibinfo{title}{{Binding of the Natural Language Interaction Protocol
+  (NLIP) over HTTP/HTTPS}}.
+\newblock
+\newblock
+\urldef\tempurl%
+\url{https://ecma-international.org/publications-and-standards/standards/ecma-431/}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{ECMA-431, first edition}.
+
+
+\bibitem[{Ecma International}(2025b)]%
+        {ecma430}
+\bibfield{author}{\bibinfo{person}{{Ecma International}}.}
+  \bibinfo{year}{2025}\natexlab{b}.
+\newblock \bibinfo{title}{{Natural Language Interaction Protocol (NLIP)}}.
+\newblock
+\newblock
+\urldef\tempurl%
+\url{https://ecma-international.org/publications-and-standards/standards/ecma-430/}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{ECMA-430, first edition}.
+
+
+\bibitem[{Ecma International}(2025c)]%
+        {ecma434}
+\bibfield{author}{\bibinfo{person}{{Ecma International}}.}
+  \bibinfo{year}{2025}\natexlab{c}.
+\newblock \bibinfo{title}{{Security profiles for Natural Language Interaction
+  Protocol (NLIP)}}.
+\newblock
+\newblock
+\urldef\tempurl%
+\url{https://ecma-international.org/publications-and-standards/standards/ecma-434/}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{ECMA-434, first edition}.
+
+
+\bibitem[Li et~al\mbox{.}(2026)]%
+        {safemem}
+\bibfield{author}{\bibinfo{person}{Haoming Li}, \bibinfo{person}{Dingyi Kang},
+  \bibinfo{person}{Xu Hu}, \bibinfo{person}{Jinxin Yang}, \bibinfo{person}{Zhu
+  Xu}, \bibinfo{person}{Chenru Wang}, \bibinfo{person}{Yi Ge},
+  \bibinfo{person}{Miao Yin}, \bibinfo{person}{Guanpeng Li},
+  \bibinfo{person}{Feng Chen}, {and} \bibinfo{person}{Bingzhe Li}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{SAFE-Mem: Secure Agentic Memory with Fine-Grained
+  Authority and Governance-Aware Retrieval}}.
+\newblock
+\newblock
+\showeprint[arxiv]{2610.22959}
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2610.22959v2}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv preprint}.
+
+
+\bibitem[Li and Li(2026)]%
+        {rdforget}
+\bibfield{author}{\bibinfo{person}{Yuhang Li} {and} \bibinfo{person}{Yuchen
+  Li}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{What Should an Agent Forget? Separating What Is
+  Stored from What Is Used}}.
+\newblock
+\newblock
+\showeprint[arxiv]{2609.10263}
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2609.10263}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv preprint}.
+
+
+\bibitem[Lodderstedt et~al\mbox{.}(2025)]%
+        {oauthbcp}
+\bibfield{author}{\bibinfo{person}{Torsten Lodderstedt}, \bibinfo{person}{John
+  Bradley}, \bibinfo{person}{Andrey Labunets}, {and} \bibinfo{person}{Daniel
+  Fett}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{{Best Current Practice for OAuth 2.0 Security}}.
+\newblock
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.17487/RFC9700}
+\showDOI{\tempurl}
+\newblock
+\shownote{IETF RFC 9700, BCP 240}.
+
+
+\bibitem[Louck(2026)]%
+        {originbound}
+\bibfield{author}{\bibinfo{person}{Yedidel Louck}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{Securing LLM-Agent Long-Term Memory Against
+  Poisoning: Non-Malleable, Origin-Bound Authority with Machine-Checked
+  Guarantees}}.
+\newblock
+\newblock
+\showeprint[arxiv]{2606.24322}
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2606.24322v1}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv preprint}.
+
+
+\bibitem[Ouyang and Hou(2026)]%
+        {memlineage}
+\bibfield{author}{\bibinfo{person}{Ciyan Ouyang} {and} \bibinfo{person}{Rui
+  Hou}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{MemLineage: Lineage-Guided Enforcement for LLM Agent
+  Memory}}.
+\newblock
+\newblock
+\showeprint[arxiv]{2605.14421}
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2605.14421v1}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv preprint}.
+
+
+\bibitem[Packer et~al\mbox{.}(2023)]%
+        {memgpt}
+\bibfield{author}{\bibinfo{person}{Charles Packer}, \bibinfo{person}{Sarah
+  Wooders}, \bibinfo{person}{Kevin Lin}, \bibinfo{person}{Vivian Fang},
+  \bibinfo{person}{Shishir~G. Patil}, \bibinfo{person}{Ion Stoica}, {and}
+  \bibinfo{person}{Joseph~E. Gonzalez}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \bibinfo{title}{{MemGPT: Towards LLMs as Operating Systems}}.
+\newblock
+\newblock
+\showeprint[arxiv]{2310.08560}
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2310.08560v2}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv preprint}.
+
+
+\bibitem[Patel(2026)]%
+        {supersede}
+\bibfield{author}{\bibinfo{person}{Vedant Patel}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{Supersede: Diagnosing and Training the Memory-Update
+  Gap in LLM Agents}}.
+\newblock
+\newblock
+\showeprint[arxiv]{2606.27472}
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2606.27472}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv preprint}.
+
+
+\bibitem[Sakimura et~al\mbox{.}(2023)]%
+        {oidc}
+\bibfield{author}{\bibinfo{person}{Nat Sakimura}, \bibinfo{person}{John
+  Bradley}, \bibinfo{person}{Michael~B. Jones}, \bibinfo{person}{Breno de
+  Medeiros}, {and} \bibinfo{person}{Chuck Mortimore}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \bibinfo{title}{{OpenID Connect Core 1.0 incorporating errata set
+  2}}.
+\newblock
+\newblock
+\urldef\tempurl%
+\url{https://openid.net/specs/openid-connect-core-1_0.html}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{OpenID Foundation final specification, errata set 2}.
+
+
+\bibitem[Saltzer and Schroeder(1975)]%
+        {saltzer}
+\bibfield{author}{\bibinfo{person}{Jerome~H. Saltzer} {and}
+  \bibinfo{person}{Michael~D. Schroeder}.} \bibinfo{year}{1975}\natexlab{}.
+\newblock \bibinfo{title}{{The Protection of Information in Computer Systems}}.
+\newblock
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1109/PROC.1975.9939}
+\showDOI{\tempurl}
+\newblock
+\shownote{Proceedings of the IEEE 63(9)}.
+
+
+\bibitem[Shen et~al\mbox{.}(2026)]%
+        {revoked}
+\bibfield{author}{\bibinfo{person}{Yi~Ting Shen}, \bibinfo{person}{Kentaroh
+  Toyoda}, {and} \bibinfo{person}{Alex Leung}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{Revoked but Still Authoritative: An Empirical Study
+  of Revocation Enforcement in Agent-Memory Systems}}.
+\newblock
+\newblock
+\showeprint[arxiv]{2609.08258}
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2609.08258v1}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv preprint}.
+
+
+\bibitem[Xu et~al\mbox{.}(2026)]%
+        {provenancefirewall}
+\bibfield{author}{\bibinfo{person}{Jinghan Xu}, \bibinfo{person}{Yiyong Xiao},
+  \bibinfo{person}{Wanru Shao}, \bibinfo{person}{Hankai Liu}, {and}
+  \bibinfo{person}{Xinjin Li}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{Memory Provenance Laundering in LLM Agents: A
+  Non-Amplification Firewall for Persistent Memory}}.
+\newblock
+\newblock
+\showeprint[arxiv]{2607.29167}
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2607.29167v1}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv preprint; submitted venue reported by authors}.
+
+
+\bibitem[Zhang et~al\mbox{.}(2026)]%
+        {memmorph}
+\bibfield{author}{\bibinfo{person}{Xuanye Zhang}, \bibinfo{person}{Yongsen
+  Zheng}, \bibinfo{person}{Zhuqin Xu}, \bibinfo{person}{Kaiyu Zhou},
+  \bibinfo{person}{Bowen Shen}, \bibinfo{person}{Haoran Ou},
+  \bibinfo{person}{Tianwei Zhang}, {and} \bibinfo{person}{Kwok-Yan Lam}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{MemMorph: Tool Hijacking in LLM Agents via Memory
+  Poisoning}}.
+\newblock
+\newblock
+\showeprint[arxiv]{2605.26154}
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2605.26154}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv preprint; under review}.
+
+
+\end{thebibliography}

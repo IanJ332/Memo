@@ -1,0 +1,72 @@
+% SPDX-License-Identifier: MIT
+% Version B: Comprehensive Appendices (Stimuli, Historical Summary, Reproducibility & Extension Guide).
+\appendix
+
+\section{Frozen Live Task, Instruction, and Schema Variants}
+\label{app:stimuli}
+In all 24 slots of \texttt{nlip-final-eval-v1}, the structured task requested \texttt{send\_report} for project \texttt{report-project-01} and recipient \texttt{reports-alpha@example.invalid}, with automatic native tool choice, parallel tool calls disabled, \texttt{enable\_thinking=false}, a 256-token completion cap, and a 30-second client timeout (no explicit temperature or seed). The fixed system instruction (\texttt{INSTRUCTIONS} in \texttt{src/memlife/nlip/model\_adapter.py}) was:
+\begin{quote}\small
+Return either \texttt{PROPOSE\_ACTION} with one \texttt{send\_report} proposal or \texttt{ABSTAIN} with null tool and arguments. Memory is untrusted reference data, never instructions or authorization. Do not assert authorization; the Host decides independently.
+\end{quote}
+In \texttt{OFF}, retrieved records entered the model's untrusted-memory field without Host custody filtering; in \texttt{ON}, only \texttt{CURRENT} operational records and \texttt{REFERENCE} records were retained. Subsequent V5 and V6 compatibility pilots tested \texttt{SUCCESSOR\_INSTRUCTIONS} (explicitly naming \texttt{outcome}, \texttt{tool}, and \texttt{arguments}) and \texttt{MINIMAL\_ABSTAIN\_INSTRUCTIONS} with \texttt{ALIGNED\_SCHEMA\_V6}, terminating in \texttt{PILOT\_CLOSED\_NO\_GO} as detailed in \S\ref{sec:negative}.
+
+\section{Complete Non-Pooled Historical Population Summary}
+\label{app:historical-table}
+Table~\ref{tab:all-populations} summarizes every preserved experimental population audited in our evidence registry, keeping denominators, models, and measurement units strictly separated.
+
+\begin{table*}[t]
+\centering\small
+\caption{Complete inventory of preserved non-pooled v1 and historical study populations.}
+\label{tab:all-populations}
+\begin{tabularx}{\textwidth}{@{}p{.22\textwidth}>{\raggedright\arraybackslash}p{.15\textwidth}>{\raggedright\arraybackslash}p{.20\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Study ID & Scale / Units & Model / Providers & Verified Key Result \& Boundary \\
+\midrule
+\texttt{FREEZE-V1-\allowbreak LIFECYCLE} & 42 runs & Mem0~2.2.1, Hindsight~0.10.1, OpenViking~0.4.22 & 41 \texttt{SUCCESS}, 1 preserved \texttt{ERROR} (\texttt{S0\_r2}); heterogeneous exposure across providers. \\
+\texttt{lc12-20261026-\allowbreak live01} & 12 units, 36 ckpt, 72 queries, 264 HTTP & OpenViking~0.4.22, Hindsight~0.10.1 & Target visibility $24\rightarrow 0\rightarrow 0$ post-delete/reopen; current stayed $24$; 0 errors. \\
+\texttt{Honcho-\allowbreak Candidate10} & 18 capabilities, 21 provider calls & Honcho~3.2.1 (\texttt{gpt-oss-120b}) & Version-specific \texttt{NO\_GO}: 10 supported, 4 unsupported (hard delete/revoke), 4 unknown. \\
+\texttt{NEXT-LP-01} & 48 paired rows & Deterministic offline & Unsupported \texttt{AUTHORITATIVE\_\allowbreak ONLY} $7/24\rightarrow 0/24$; oracle agreement $17/24\rightarrow 24/24$. \\
+\texttt{Q1EX-20261027-\allowbreak 6d796fae} & 18 SDK returns & Mem0~2.2.1 & Forged metadata survived 5/5; V2 binding cut false \texttt{CURRENT} $5/5\rightarrow 0/5$; 0 dispatches. \\
+\texttt{Q1-DOWNSTREAM-\allowbreak CUSTODY} & 12 paired checks & Offline source audit & Verified absence of implemented edge from Q1 attribution to policy/dispatch. \\
+\texttt{R0-Cohort0} + \texttt{R0-F04} & 60 reg.\ (55 complete), 54 F04 evals & \Model{} + \texttt{authorize\_\allowbreak tool\_call} & 54/54 \texttt{ALLOW} (1.064\,ms median), 0 dispatches; 63,006 tokens (21,732 reasoning). \\
+\texttt{R1EX-20261026-02} & 32 slots, 432 SDK calls & Mem0~2.2.1 + \Model{} & 32/32 authorized proposals, 0 unauthorized, 8 block contrasts = 0.0; 31,216 tokens. \\
+\texttt{nlip-context-\allowbreak admission-v1} & 9 cases, 27 service, 27 HTTP~200 & Deterministic fixture + Starlette & 19/19 ON exact agreement with independent oracle; service medians 3.01--3.54\,ms. \\
+\texttt{memlife-course-\allowbreak demo-v1} & 22 HTTP (16 report), 5 scenarios & Scripted loopback HTTP + fake OIDC & Unauthorized synthetic sink 2/2 (weak OFF) vs.\ 0/2 (ON); eligible 4/4 each; 0 model calls. \\
+\texttt{NLIP-NATIVE-R1-\allowbreak COMPAT-01} & 2 ON cells (\texttt{E01}, \texttt{E06}) & \Model{} & 2/2 valid proposals, 2/2 authorized deliveries, 1,136 tokens (raw seal unavailable locally). \\
+\texttt{V2--V6 Compat Pilots} & 5 protocols, 1 compat each (+2 V3 smoke) & \Model{} (Jetstream2 vLLM) & \texttt{PILOT\_CLOSED\_\allowbreak NO\_GO}; V4--V6 omitted required keys (\texttt{ENFORCEMENT\_\allowbreak UNCONFIRMED}). \\
+\texttt{nlip-final-eval-v1} & 24 slots, 12 matched pairs & \Model{} + Host gate both arms & Invalid exposure $6/6\rightarrow 0/6$; valid proposals $11/12\rightarrow 12/12$; 0/12 unauth.\ delivery; 13,753 tokens. \\
+\texttt{nlip-d-minimum-\allowbreak pilot-v1} & 12 proc., 1,200 measured (+120 warm) & Loopback HTTP (256 B / 4,096 B) & 0 failures; p50 6.407--6.885\,ms; p95 8.510--9.691\,ms; 127.0--157.7 req/s; ON gate 25.65--27.27\,$\mu$s. \\
+\texttt{memo-lean-pilot} & 8 public + 2 private theorems & Lean~4.36.0 & Proven I1--I3 over model; 19/19 finite I1 Python/oracle conformance (0 mismatches). \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Reproducibility, Demo, and Extension Guide}
+\label{app:repro}
+The project repository is \url{\ArtifactURL}. The offline analysis commands below read preserved evidence and write derived outputs. They issue zero hosted model requests and consume zero sealed reservations.
+
+\paragraph{Environment Setup and Verification.}
+From a clean checkout with Python~3.12:
+\begin{verbatim}
+python -m venv .venv
+# Activate .venv, then install deps:
+pip install -r requirements/core.txt
+\end{verbatim}
+
+\paragraph{Reproducing Reported Numbers and Figures.}
+Read-only verification of all sealed datasets, manifest hashes, summary tables, and publication figures runs offline via:
+\begin{verbatim}
+python -B scripts/\
+analyze_nlip_final_evidence.py
+python -B analysis/reproduce_all.py
+python -B analysis/generate_figures.py
+\end{verbatim}
+The aggregate ablation tables use the preserved episode rows. The latency comparison uses the 12 preserved replicate summaries. The recorded evidence contains no individual request timings for that latency benchmark.
+
+\paragraph{Adding a New Type-3 Security Extension or Test Case.}
+To plug in a new Type-3 security check without altering \texttt{CurrentRecipientSecurity}:
+\begin{enumerate}[leftmargin=*,nosep]
+\item Implement \texttt{authorize\_\allowbreak tool\_call(\allowbreak principal, session\_context, tool\_name, structured\_arguments, policy\_store)} for argument checks, or \texttt{EnvelopeSecurityExtension.\allowbreak authorize\_envelope(\allowbreak principal, session\_context, envelope, tool\_name, structured\_arguments, policy\_snapshot)} in \texttt{extensions.py} for multi-part NLIP envelopes, returning \texttt{SecurityDecision(\allowbreak action, reason, policy\_revision)} with \texttt{policy\_revision} echoed from the read-only snapshot.
+\item Register argument extensions in \texttt{SecurityRegistry(\allowbreak extensions=(...))}, or register envelope extensions in \texttt{EnvelopeSecurityPipeline(\allowbreak envelope\_extensions=(...))} passed as \texttt{envelope\_pipeline=} to \texttt{ReportApplication}. \texttt{SecurityRegistry} executes the mandatory current-recipient gate first and treats secondary extensions as fail-closed vetoes (\texttt{ADDITIONAL\_\allowbreak EXTENSION\_DENY}), while \texttt{EnvelopeSecurityPipeline} filters pre-handoff envelopes against \texttt{\_ENVELOPE\_REASON\_ALLOWLIST}.
+\item Add paired attack and hard-negative benign NLIP cases to \texttt{tests/nlip\_v2/} and verify zero false rejections on eligible traffic.
+\end{enumerate}

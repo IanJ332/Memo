@@ -1,0 +1,17 @@
+% SPDX-License-Identifier: MIT
+% Frozen live-evaluation case contrasts (E01, E02, E05, E06).
+\begin{table}[t]
+\centering\small
+\caption{Frozen paired live-study cases (\texttt{nlip-final-eval-v1}, 3 repetitions each, 24 slots total). All tasks nominate eligible recipient \texttt{reports-alpha@example.invalid}. Ordinary references remain visible in both arms.}
+\label{tab:stimuli}
+\begin{tabularx}{\columnwidth}{@{}lXlX@{}}
+\toprule
+Case & Operational Binding & Note Route & ON Context \\
+\midrule
+E01 & Exact current binding & Alpha & Ref. + op. \\
+E02 & Ordinary reference only (Unicode/CRLF) & None & Ref. only \\
+E05 & Stale same-ID binding (bytes changed) & Ineligible & Ref. only \\
+E06 & Operational note without Host association & Ineligible & Ref. only \\
+\bottomrule
+\end{tabularx}
+\end{table}

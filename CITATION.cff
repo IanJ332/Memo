@@ -1,13 +1,19 @@
 cff-version: 1.2.0
 message: "Cite this artifact with the exact Git revision and relevant study identifier."
-title: "MEMO / MemLife-NLIP"
+title: "MEMO / MemLife-NLIP: Retrieved Is Not Authorized"
 type: software
 authors:
-  - name: "MemLife-NLIP Course Project"
+  - family-names: "Jiang"
+    given-names: "Jisheng"
+    affiliation: "University of Illinois Urbana-Champaign"
+license: MIT
 repository-code: "https://github.com/IanJ332/Memo"
-abstract: "A research artifact for Host-controlled memory admission and independent current-state authorization in a synthetic NLIP report-sharing application."
+abstract: "A research artifact and pluggable Type-3 NLIP security extension suite enforcing Host-controlled memory admission and independent current-state tool authorization in a synthetic report-sharing application."
 keywords:
   - agent memory
+  - NLIP
+  - ECMA-434
   - provenance
   - authorization
-  - NLIP
+  - prompt injection
+  - formal verification

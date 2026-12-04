@@ -1,0 +1,34 @@
+% SPDX-License-Identifier: MIT
+% Shared LaTeX macros, packages, and styling for both MEMO manuscripts.
+\usepackage{amsmath,booktabs,tabularx,xcolor,tikz,microtype,enumitem,multirow,array,graphicx}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
+\graphicspath{{../figures/}{figures/}}
+
+% Academic muted color palette (readable in both color and grayscale)
+\definecolor{MemoNavy}{HTML}{1B365D}
+\definecolor{MemoTeal}{HTML}{1D6F6E}
+\definecolor{MemoAmber}{HTML}{B45309}
+\definecolor{MemoCrimson}{HTML}{991B1B}
+\definecolor{MemoSlate}{HTML}{475569}
+\definecolor{MemoFillTrusted}{HTML}{EFF6FF}
+\definecolor{MemoFillDecision}{HTML}{DBEAFE}
+\definecolor{MemoFillUntrusted}{HTML}{F8FAFC}
+\definecolor{MemoFillWithheld}{HTML}{FEF2F2}
+
+% Canonical project macros (shared across Version A and Version B)
+\newcommand{\AuthorName}{Jisheng Jiang}
+\newcommand{\AuthorInst}{University of Illinois Urbana-Champaign}
+\newcommand{\AuthorCity}{Urbana}
+\newcommand{\AuthorState}{Illinois}
+\newcommand{\AuthorCountry}{USA}
+\newcommand{\System}{\textsc{MEMO}}
+\newcommand{\Model}{\texttt{qwen-3.8-27b}}
+\newcommand{\Admission}{Memory Admission}
+\newcommand{\Dispatcher}{\texttt{ProtectedDispatcher}}
+\newcommand{\ArtifactURL}{https://github.com/IanJ332/Memo}
+\providecommand{\Description}[1]{}
+\newcommand{\PairWidth}{.91\textwidth}
+\newif\ifshortpaper
+\newif\ifidentifiedpaper
+\identifiedpapertrue
+\setlength{\emergencystretch}{1.5em}

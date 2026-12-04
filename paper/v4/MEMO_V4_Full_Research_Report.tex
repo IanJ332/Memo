@@ -1,0 +1,56 @@
+% SPDX-License-Identifier: MIT
+% Track A: Complete Public Research Report (MEMO_V4_Full_Research_Report.pdf)
+\documentclass[10pt,letterpaper,twocolumn]{article}
+\usepackage[margin=0.74in]{geometry}
+\setlength{\columnsep}{0.24in}
+\usepackage{libertine}
+\usepackage[scaled=0.88]{zi4}
+\usepackage{xurl}
+\usepackage[hidelinks,
+  pdftitle={MEMO: Lifecycle-Aware Memory Admission and Effect-Time Authorization for Secure NLIP Agents},
+  pdfauthor={Jisheng Jiang}]{hyperref}
+\usepackage{cite}
+\usepackage{fancyhdr}
+\input{common}
+\shortpaperfalse
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textit{MEMO V4.0 Comprehensive Research Report}}
+\fancyhead[R]{\footnotesize\textit{\AuthorName{} (UIUC)}}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\title{\textbf{MEMO: Lifecycle-Aware Memory Admission and Effect-Time Authorization for Secure NLIP Agents}\\[0.45em]
+\large Version 4.0 Comprehensive Research Report}
+\author{\AuthorName{}\\
+\AuthorInst{}\\
+\AuthorCity{}, \AuthorState{}, \AuthorCountry{}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+Persistent memory lets LLM agents reuse directives across sessions, yet retrieved records and derived summaries routinely outlive the grants or exact byte versions they describe. We present \System{}~V4.0, an OAuth/OIDC-authenticated Natural Language Interaction Protocol (NLIP; ECMA-430/431/434) reference monitor enforcing \textbf{Retrieved $\neq$ Authoritative} across three Host boundaries: (1)~pre-inference \emph{Memory Admission}, verifying exact scope, source revision, confirmation digests, and recursive \texttt{derived\_lineage} chains; (2)~pre-inference \emph{Envelope Mediation} (\texttt{EnvelopeSecurityPipeline}), blocking base64 smuggling and administrative label spoofing; and (3)~effect-time \emph{Type-3 Authorization} (\texttt{SecurityRegistry}) inside a session-guarded SQLite \texttt{BEGIN IMMEDIATE} transaction (\Dispatcher{}) paired with \OutboxRelay{} policy-revision rechecks across \texttt{send\_report}, \texttt{draft\_report}, and \texttt{export\_dataset}. Across 720 real-LLM trials spanning three hosted open-weight models (\texttt{qwen-3.8-27b}, \texttt{gemma-4-31b-it}, \texttt{gpt-oss-120b}) and four bundled ablation arms over 60 synthetic scenarios, full \System{} reduces committed attack success from 41.3\% (62/150; 80.0\% on \texttt{gemma-4-31b-it}) to \textbf{0.0\% (0/150)}, cuts proposal hijacking from 44.0\% (\texttt{HOST\_GATE\_ONLY}) to 17.3\% (and 0.0\% on stale-custody and derived-stale families), preserves \textbf{119/119 (100.0\%)} non-timeout benign utility (with one 45\,s remote endpoint timeout), and adds under \textbf{2.0\,ms} p95 per Host stage versus 445.7--1,666.0\,ms HTTP~200 LLM medians. We synthesize preserved historical provider baselines, report a deterministic 4-architecture synthetic lineage/outbox probe, and explicitly demarcate Lean~4.36.0 proofs of the Phase~1/2A \texttt{send\_report} kernel from V3/V4 extensions verified by \texttt{pytest}.
+\end{abstract}
+
+\input{sections/full-intro-contributions}
+\input{sections/full-background-related}
+\input{sections/full-historical-investigation}
+\input{sections/full-threat-model}
+\input{sections/full-architecture}
+\input{sections/full-formal-assurance}
+\input{sections/full-methodology}
+\input{sections/full-results}
+\input{sections/full-negative-discussion}
+
+\FloatBarrier
+\bibliographystyle{IEEEtran}
+{\small\bibliography{references}}
+
+\clearpage
+\input{appendix/full-appendices}
+
+\end{document}

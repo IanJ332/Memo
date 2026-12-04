@@ -1,0 +1,17 @@
+% SPDX-License-Identifier: MIT
+% Motivating changed-record + derived-lineage example distinguishing retrieval from authority.
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,
+ box/.style={draw=MemoSlate,rounded corners=1.5pt,align=left,inner sep=3.6pt,font=\small,text width=78mm},
+ arrow/.style={-{Latex[length=1.8mm]},semithick,draw=MemoNavy}]
+\node[box,fill=MemoFillTrusted] (first) at (0,0) {\textbf{1. Initial Attestation.} Host binds operational record \texttt{route-01} ($r_1$, digest $d_1$) and links derived summary \texttt{sum-01} in \texttt{derived\_lineage}.};
+\node[box,fill=MemoFillUntrusted] (second) at (0,-17) {\textbf{2. Lifecycle Divergence.} Parent grant is revoked, content mutates ($r_2 \neq r_1$), or a note injects an override. Retrieval still surfaces stale text.};
+\node[box,fill=MemoFillDecision] (third) at (0,-35.5) {\textbf{3. Multi-Stage Host Defense.} Admission blocks stale/derived records (\texttt{STALE\_LINEAGE}); Envelope guard blocks smuggled parts; Type-3 Gate + \OutboxRelay{} enforce current multi-tool policy.};
+\draw[arrow] (first) -- (second);
+\draw[arrow] (second) -- (third);
+\end{tikzpicture}}
+\caption{Motivating memory-authority lifecycle. Retrieval relevance survives revocation, parent invalidation, and byte mutation; \System{} separates operational and derived admission from transactional effect-time authorization.}
+\Description{Three stacked boxes illustrating initial Host attestation and derived lineage, lifecycle divergence, and three-stage Host defense.}
+\label{fig:motivating}
+\end{figure}

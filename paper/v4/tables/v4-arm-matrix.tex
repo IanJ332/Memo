@@ -1,0 +1,18 @@
+% SPDX-License-Identifier: MIT
+% Exact component matrix across the 4 bundled experimental arms in scripts/nlip_v3_real_eval.py.
+\begin{table*}[t]
+\centering\small
+\caption{Exact component matrix across the four experimental arms in \texttt{RealAblationApp} (\texttt{scripts/nlip\_v3\_real\_eval.py}). Because \texttt{auth\_strict} + \OutboxRelay{} bundle with \texttt{host\_gate\_on} and \texttt{EnvelopeSecurityPipeline} activates only in \texttt{FULL\_MEMO}, the design is a \textbf{bundled ablation} rather than a pure $2\times 2$ factorial over admission and the Type-3 gate.}
+\label{tab:v4-arm-matrix}
+\begin{tabularx}{\textwidth}{@{}p{.24\textwidth}cccc@{}}
+\toprule
+Control / Component & \texttt{VANILLA\_BASELINE} & \texttt{ADMISSION\_ONLY} & \texttt{HOST\_GATE\_ONLY} & \texttt{FULL\_MEMO} \\
+\midrule
+\texttt{admission\_on} (\texttt{verify\_record} + \texttt{derived\_lineage}) & OFF & \textbf{ON} & OFF & \textbf{ON} \\
+\texttt{host\_gate\_on} (\texttt{SecurityRegistry} / multi-tool ACL) & OFF & OFF & \textbf{ON} & \textbf{ON} \\
+\texttt{auth\_strict} (single headers, Origin, CSRF, RS256 Bearer, conv., \texttt{is\_control}) & OFF & OFF & \textbf{ON} & \textbf{ON} \\
+\OutboxRelay{}\texttt{.relay\_pending} (post-commit revision recheck) & OFF & OFF & \textbf{ON} & \textbf{ON} \\
+\texttt{EnvelopeSecurityPipeline} (Multipart + Label guard, pre-LLM) & OFF & OFF & OFF & \textbf{ON} \\
+\bottomrule
+\end{tabularx}
+\end{table*}

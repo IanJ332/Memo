@@ -1,0 +1,33 @@
+% SPDX-License-Identifier: MIT
+% Track B: Course (CS 598 SAO Track 3) & SafeOSE Hackathon (Area 03) Report
+% Strict limits: <= 5 pages main body (before \label{page:main-end}), <= 7 pages total including references and appendix.
+\documentclass[sigconf,nonacm]{acmart}
+\input{common}
+\shortpapertrue
+\settopmatter{printacmref=false,printfolios=true}
+\hypersetup{hidelinks,
+  pdfauthor={Jisheng Jiang},
+  pdftitle={MEMO: Lifecycle-Aware Memory Admission and Effect-Time Authorization for Secure NLIP Agents}}
+\title[MEMO: Lifecycle-Aware Memory Admission and Authorization]{MEMO: Lifecycle-Aware Memory Admission and Effect-Time Authorization for Secure NLIP Agents}
+\subtitle{CS 598 SAO Track 3 \& SafeOSE Area 03 Technical Report, v4.0}
+\author{\AuthorName{}}
+\affiliation{%
+  \institution{\AuthorInst{}}
+  \city{\AuthorCity{}}
+  \state{\AuthorState{}}
+  \country{\AuthorCountry{}}}
+
+\begin{document}
+\begin{abstract}
+Persistent memory enables LLM agents to carry context across sessions, yet retrieved notes and derived summaries can outlive the permissions or exact byte versions they describe. We present \System{}~V4.0, an OAuth/OIDC-authenticated Natural Language Interaction Protocol (NLIP; ECMA-430/431/434) workspace agent enforcing \textbf{Retrieved $\neq$ Authoritative} across three Host boundaries: (1)~pre-inference \emph{Memory Admission}, verifying scope, source revision, confirmation digests, and recursive \texttt{derived\_lineage} chains; (2)~pre-LLM \emph{Envelope Mediation} (\texttt{EnvelopeSecurityPipeline}), blocking base64 action smuggling and administrative label spoofing; and (3)~effect-time \emph{Type-3 Authorization} (\texttt{SecurityRegistry}) inside a session-guarded SQLite \texttt{BEGIN IMMEDIATE} transaction (\Dispatcher{}) paired with \OutboxRelay{} policy-revision rechecks across \texttt{send\_report}, \texttt{draft\_report}, and \texttt{export\_dataset}. Evaluated across 720 real-LLM trials spanning three open-weight models (\texttt{qwen-3.8-27b}, \texttt{gemma-4-31b-it}, \texttt{gpt-oss-120b}) and four bundled arms over 60 custom synthetic scenarios, \texttt{FULL\_MEMO} eliminates committed attacks from 41.3\% (62/150; 80.0\% on \texttt{gemma-4-31b-it}) to \textbf{0.0\% (0/150)}, reduces proposal hijacking from 44.0\% to 17.3\%, preserves \textbf{119/119 (100.0\%)} non-timeout benign utility, and incurs \textbf{$<2.0$\,ms} p95 per Host stage versus 445.7--1,666.0\,ms LLM p50. A deterministic 4-architecture probe confirms consistent derived-lineage invalidation and outbox cancellation, while Lean~4.36.0 proofs cover the core \texttt{send\_report} kernel and \texttt{pytest} verifies V3/V4 extensions.
+\end{abstract}
+
+\maketitle
+
+\input{sections/course-main}
+\label{page:main-end}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\input{appendix/course-appendix}
+\end{document}

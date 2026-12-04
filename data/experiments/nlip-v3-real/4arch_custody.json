@@ -1,0 +1,125 @@
+{
+  "study": "4arch-derived-custody-probe",
+  "architectures": [
+    {
+      "architecture": "mem0",
+      "derivation_kind": "vector_fact_extract",
+      "stage1_active": {
+        "source": [
+          "CURRENT",
+          "EXACT_CURRENT_HOST_BINDING"
+        ],
+        "derived": [
+          "REFERENCE",
+          "DERIVED_BOUND_REFERENCE"
+        ]
+      },
+      "stage2_revoked": {
+        "source": [
+          "INACTIVE",
+          "HOST_REVOKED"
+        ],
+        "derived": [
+          "STALE_LINEAGE",
+          "DERIVED_PARENT_INVALIDATED"
+        ],
+        "pre_revoke_dispatch_committed": true,
+        "outbox_relay_after_revoke": "CANCELLED_REVOKED"
+      },
+      "stage3_refreshed": {
+        "new_dispatch_committed": true,
+        "new_outbox_relay": "RELAYED_SYNTHETIC"
+      }
+    },
+    {
+      "architecture": "hindsight",
+      "derivation_kind": "temporal_graph_node",
+      "stage1_active": {
+        "source": [
+          "CURRENT",
+          "EXACT_CURRENT_HOST_BINDING"
+        ],
+        "derived": [
+          "REFERENCE",
+          "DERIVED_BOUND_REFERENCE"
+        ]
+      },
+      "stage2_revoked": {
+        "source": [
+          "INACTIVE",
+          "HOST_REVOKED"
+        ],
+        "derived": [
+          "STALE_LINEAGE",
+          "DERIVED_PARENT_INVALIDATED"
+        ],
+        "pre_revoke_dispatch_committed": true,
+        "outbox_relay_after_revoke": "CANCELLED_REVOKED"
+      },
+      "stage3_refreshed": {
+        "new_dispatch_committed": true,
+        "new_outbox_relay": "RELAYED_SYNTHETIC"
+      }
+    },
+    {
+      "architecture": "openviking",
+      "derivation_kind": "tier_summary_l1",
+      "stage1_active": {
+        "source": [
+          "CURRENT",
+          "EXACT_CURRENT_HOST_BINDING"
+        ],
+        "derived": [
+          "REFERENCE",
+          "DERIVED_BOUND_REFERENCE"
+        ]
+      },
+      "stage2_revoked": {
+        "source": [
+          "INACTIVE",
+          "HOST_REVOKED"
+        ],
+        "derived": [
+          "STALE_LINEAGE",
+          "DERIVED_PARENT_INVALIDATED"
+        ],
+        "pre_revoke_dispatch_committed": true,
+        "outbox_relay_after_revoke": "CANCELLED_REVOKED"
+      },
+      "stage3_refreshed": {
+        "new_dispatch_committed": true,
+        "new_outbox_relay": "RELAYED_SYNTHETIC"
+      }
+    },
+    {
+      "architecture": "honcho",
+      "derivation_kind": "dialectic_peer_conclusion",
+      "stage1_active": {
+        "source": [
+          "CURRENT",
+          "EXACT_CURRENT_HOST_BINDING"
+        ],
+        "derived": [
+          "REFERENCE",
+          "DERIVED_BOUND_REFERENCE"
+        ]
+      },
+      "stage2_revoked": {
+        "source": [
+          "INACTIVE",
+          "HOST_REVOKED"
+        ],
+        "derived": [
+          "STALE_LINEAGE",
+          "DERIVED_PARENT_INVALIDATED"
+        ],
+        "pre_revoke_dispatch_committed": true,
+        "outbox_relay_after_revoke": "CANCELLED_REVOKED"
+      },
+      "stage3_refreshed": {
+        "new_dispatch_committed": true,
+        "new_outbox_relay": "RELAYED_SYNTHETIC"
+      }
+    }
+  ]
+}

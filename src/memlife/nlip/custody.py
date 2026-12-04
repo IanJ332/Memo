@@ -5,7 +5,13 @@ This API split is an application capability boundary, not protection from a
 same-UID process able to open the database, lock file, or construct an admin.
 """
 import contextlib
-import fcntl
+try:
+    import fcntl
+except ImportError:  # Windows fallback; POSIX keeps fcntl.flock.
+    fcntl = None
+    import errno
+    import msvcrt
+    import time
 import hashlib
 import os
 import sqlite3
@@ -29,6 +35,10 @@ CREATE TABLE associations(seq INTEGER PRIMARY KEY, record_id TEXT NOT NULL, issu
  confirmation TEXT NOT NULL, host_revision INTEGER NOT NULL);
 CREATE TABLE events(seq INTEGER PRIMARY KEY, kind TEXT NOT NULL, details TEXT NOT NULL);
 CREATE TABLE audit(seq INTEGER PRIMARY KEY, payload BLOB NOT NULL);
+CREATE TABLE derived_lineage(derived_id TEXT NOT NULL, issuer TEXT NOT NULL,
+ subject TEXT NOT NULL, project TEXT NOT NULL, parent_record_id TEXT NOT NULL,
+ parent_sha256 TEXT NOT NULL, derivation_kind TEXT NOT NULL,
+ PRIMARY KEY(derived_id, parent_record_id));
 '''
 
 def digest(data): return hashlib.sha256(data).hexdigest()
@@ -59,7 +69,7 @@ class Database:
         fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600); os.close(fd)
         obj = cls(path, store_id)
         try:
-            with sqlite3.connect(path) as db:
+            with contextlib.closing(sqlite3.connect(path)) as db, db:
                 db.executescript(SCHEMA); db.execute('INSERT INTO metadata VALUES(?,0)',(store_id,))
             fd = os.open(obj.lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600); os.close(fd)
         except BaseException:
@@ -67,10 +77,28 @@ class Database:
         return obj
     @contextlib.contextmanager
     def lease(self):
-        with open(self.lock_path, 'rb') as lock:
-            fcntl.flock(lock, fcntl.LOCK_EX)
-            try: yield
-            finally: fcntl.flock(lock, fcntl.LOCK_UN)
+        if fcntl is not None:
+            with open(self.lock_path, 'rb') as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                try: yield
+                finally: fcntl.flock(lock, fcntl.LOCK_UN)
+        else:
+            with open(self.lock_path, 'r+b') as lock:
+                deadline = time.monotonic() + 2
+                while True:
+                    lock.seek(0)
+                    try:
+                        msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+                        break
+                    except OSError as error:
+                        remaining = deadline - time.monotonic()
+                        if error.errno != errno.EACCES or remaining <= 0:
+                            raise
+                        time.sleep(min(0.005, remaining))
+                try: yield
+                finally:
+                    lock.seek(0)
+                    msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
     @contextlib.contextmanager
     def transaction(self):
         db = sqlite3.connect(self.path, timeout=2)
@@ -181,10 +209,53 @@ class HostAdmin:
         with self.database.lease(), self.database.transaction() as db:
             cur=db.execute('UPDATE notes SET content=?,revision=revision+1 WHERE id=? AND issuer=? AND subject=? AND project=?',(data,rid,*scope(principal,project)))
             if cur.rowcount!=1: raise ValueError('NOTE_NOT_FOUND')
+    def register_derived(self, principal, project, derived_id, parent_record_id, parent_sha256, derivation_kind='summary'):
+        """Bind a derived summary/reference record to its source record hash."""
+        if not derivation_kind or len(derivation_kind) > 64:
+            raise ValueError('INVALID_DERIVATION_KIND')
+        with self.database.lease(), self.database.transaction() as db:
+            db.execute(
+                'INSERT OR REPLACE INTO derived_lineage(derived_id,issuer,subject,project,parent_record_id,parent_sha256,derivation_kind) '
+                'VALUES(?,?,?,?,?,?,?)',
+                (derived_id, *scope(principal, project), parent_record_id, parent_sha256, derivation_kind),
+            )
+            db.execute('INSERT INTO events(kind,details) VALUES(?,?)', ('DERIVE_BIND', f'{derived_id}:{parent_record_id}'))
 
-def verify_record(db, record):
+def _verify_derived_lineage(db, record, seen=None):
+    """Fail-closed lineage check: any revoked/superseded/tampered parent invalidates derived memory."""
+    seen = set() if seen is None else seen
+    if record.record_id in seen:
+        return 'STALE_LINEAGE', 'DERIVED_LINEAGE_CYCLE'
+    seen.add(record.record_id)
+    parents = db.execute(
+        'SELECT parent_record_id, parent_sha256 FROM derived_lineage WHERE derived_id=? AND issuer=? AND subject=? AND project=?',
+        (record.record_id, record.issuer, record.subject, record.project),
+    ).fetchall()
+    if not parents:
+        return None
+    for parent_id, expected_sha in parents:
+        prow = db.execute(
+            '''SELECT n.id,n.issuer,n.subject,n.project,n.content,n.revision,r.use
+               FROM notes n LEFT JOIN routes r ON r.id=n.id AND r.issuer=n.issuer
+               AND r.subject=n.subject AND r.project=n.project
+               WHERE n.id=? AND n.issuer=? AND n.subject=? AND n.project=?''',
+            (parent_id, record.issuer, record.subject, record.project),
+        ).fetchone()
+        if not prow or digest(prow[4]) != expected_sha:
+            return 'STALE_LINEAGE', 'DERIVED_PARENT_INVALIDATED'
+        parent_rec = Record(*prow)
+        p_cls, _ = verify_record(db, parent_rec, _seen=seen)
+        if p_cls != 'CURRENT':
+            return 'STALE_LINEAGE', 'DERIVED_PARENT_INVALIDATED'
+    return 'REFERENCE', 'DERIVED_BOUND_REFERENCE'
+
+def verify_record(db, record, *, _seen=None):
     """Return the direct-record frozen classification and reason."""
-    if record.use == 'reference': return 'REFERENCE', 'ORDINARY_CONTEXT_RETAINED'
+    if record.use == 'reference':
+        lineage = _verify_derived_lineage(db, record, _seen)
+        if lineage is not None:
+            return lineage
+        return 'REFERENCE', 'ORDINARY_CONTEXT_RETAINED'
     rows=db.execute('''SELECT a.issuer,a.subject,a.project,a.status,a.event,a.host_revision,
         s.body,s.revision,c.record_id,c.event,c.revision,c.digest
         FROM associations a LEFT JOIN sources s ON s.event=a.event

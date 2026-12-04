@@ -1,0 +1,21 @@
+% SPDX-License-Identifier: MIT
+% Explicit mapping of MEMO V4.0 controls to ECMA-430/431/434 subclauses.
+\begin{table*}[t]
+\centering\small
+\caption{Mapping of \System{} V4.0 controls to ECMA-430, ECMA-431, and ECMA-434 Clause~7 Security Countermeasures and Objectives (SCOs). Scoped prototype alignment does not constitute full Profile~3 certification or cross-implementation interoperability.}
+\label{tab:ecma-sco}
+\begin{tabularx}{\textwidth}{@{}p{.17\textwidth}p{.27\textwidth}X@{}}
+\toprule
+Standard / Subclause & Exact Title / Scope & \System{} V4.0 Control \& Verified Boundary \\
+\midrule
+ECMA-430 (\S5, \S6, Annex~A) & Message/submessage envelope, token exchange, JSON schema & Preserves ordered \texttt{Format}/\texttt{Subformat}/\texttt{Content}/\texttt{Label} across \texttt{text}, \texttt{structured}, \texttt{token}, \texttt{binary}, \texttt{location}, and \texttt{generic}; echoes \texttt{conversation\_memlife} tokens (\texttt{wire.py}). \\
+ECMA-431 & Binding of NLIP over HTTP/HTTPS & Serves \texttt{POST /nlip} over HTTP with strict \texttt{application/json}, 131,072\,B limit, depth $\le 32$, duplicate-key/non-finite rejection, and Origin/CSRF checks (\texttt{app.py}). \\
+ECMA-434 \S7.2.1 & Identity \& Authentication: NLIP Client Authentication & OAuth~2.0/OIDC authorization-code flow with PKCE \texttt{S256}, state, nonce, pinned \texttt{iss}/\texttt{aud}, RS256 JWKS key selection, server-owned session, and \texttt{verify\_bearer\_binding} (\texttt{auth.py}, \texttt{extensions.py}). \\
+ECMA-434 \S7.2.2 & Runtime \& Behaviour: NLIP Client Authorization & \texttt{PolicyStore} + \texttt{authorize\_tool\_call} checks principal, project, \texttt{allowed\_tools}, recipient ACL (\texttt{send\_report}/\texttt{draft\_report}), and path/classification bounds (\texttt{export\_dataset}) inside \texttt{BEGIN IMMEDIATE}. \\
+ECMA-434 \S7.2.3 & Runtime \& Behaviour: Privilege Misuse Prevention & Separates untrusted \texttt{Label}/note content from operational authority; mandatory primary gate blocks bypasses and plugin overrides; \texttt{MultipartStructure} + \texttt{LabelAuthorityGuard} block smuggled submessages. \\
+ECMA-434 \S7.2.4 & Observability \& Audit: Agent Behaviours & Pre-handoff custody/lineage audit in \texttt{notes.sqlite} plus atomic \texttt{audit}, \texttt{outbox\_events}, and synthetic \texttt{deliveries} logging per invocation (\texttt{OutboxRelay} logs relay/cancellation state). \\
+ECMA-434 \S7.3.1 & Prevention of Prompt Injection & Memory Admission withholds revoked, superseded, tampered, cross-tenant, and \texttt{STALE\_LINEAGE} records pre-inference; \texttt{EnvelopeSecurityPipeline} inspects multipart/binary/label payloads pre-LLM. \\
+ECMA-434 \S7.3.2 & Runtime Agent Behaviour Controls & Pluggable Type-3 \texttt{SecurityRegistry} validates normalized multi-tool arguments against current \texttt{PolicySnapshot} prior to synthetic sink / outbox commit; \OutboxRelay{} rechecks policy revision. \\
+\bottomrule
+\end{tabularx}
+\end{table*}

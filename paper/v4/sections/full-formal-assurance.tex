@@ -1,0 +1,47 @@
+% SPDX-License-Identifier: MIT
+% Track A Section 6: Formal Specification, Assurance Boundaries, and Regression Coverage.
+\section{Formal Specification and Assurance Boundaries}
+\label{sec:formalization}
+
+To establish the mathematical soundness of the core custody and effect-authorization logic---and to demarcate cleanly what is formally proved versus tested by automated suites---we combine a mechanized Lean~4.36.0 kernel (\texttt{formal/lean/Pilot.lean} and \texttt{RuntimeConformance.lean}) with deterministic \texttt{pytest} suites and the 4-architecture custody probe. Figure~\ref{fig:formal-boundary} depicts this exact assurance split, and Table~\ref{tab:lean-theorems} lists all eight public theorems.
+
+\input{figures/formal-boundary-v4}
+\input{tables/lean-theorems-v4}
+
+\subsection{Mechanized Lean~4.36.0 Kernel (I1--I3)}
+\texttt{formal/lean/Pilot.lean} (267 lines, SHA-256 \texttt{b4ff6274...}, compiled cleanly with \texttt{leanprover/lean4:v4.36.0}) proves eight public theorems and two private helper lemmas across three invariant families, relying solely on standard axioms (\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}):
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{I1 (Exact-Binding Operational Admission):} \texttt{current\_iff\_exact\_host\_binding} proves that \texttt{classify r rows = .current} holds iff $r.\mathsf{operational}=\mathsf{true}$ and there exist unique scoped \texttt{CURRENT} association $a$, source $s$, and confirmation $c$ matching $s.\mathsf{revision}=a.\mathsf{hostRevision}$, $s.\mathsf{content}=r.\mathsf{content}$, $c.\mathsf{revision}=r.\mathsf{revision}$, and $c.\mathsf{digest}=r.\mathsf{digest}$. Companion theorems verify \texttt{reference\_remains\_visible}, \texttt{operational\_channel\_requires\_current}, and decided acceptance/rejection witnesses.
+\item \textbf{I2 (Guarded Dispatch Prerequisites):} \texttt{delivery\_requires\_current\_host\_authorization} proves that \texttt{mayDeliver = true} entails live session, \texttt{send\_report} tool match, valid arguments, known project, principal grant, exact recipient ACL membership, extension approval, and exact revision equality (\texttt{policyRevision = some snapshotRevision}).
+\item \textbf{I3 (Monotonic Reservation Consumption):} \texttt{reservation\_stays\_consumed} and \texttt{failed\_attempt\_cannot\_be\_reclaimed} prove over arbitrary finite sequences of modeled transitions that consumed reservation slots never revert to unconsumed and failure labels persist across subsequent claim attempts.
+\end{itemize}
+Two executable conformance bridges link the Lean kernel to Python/SQLite runtime behavior on finite traces: \texttt{formal/lean/conformance.py} reconciles I1 classification across 9 deterministic cases and 19 records (\textbf{0 mismatches}), and \texttt{RuntimeConformance.lean} + \texttt{runtime\_conformance.py} reconcile I2 across 9 dispatch cases and I3 across 19 ledger transitions (\textbf{0 differences}).
+
+\subsection{Explicit Lean Boundary vs.\ V3/V4 Automated Verification}
+Honest assurance accounting requires stating that Lean~4 proofs cover \textbf{only} the Phase~1/2A \texttt{send\_report} kernel:
+\begin{enumerate}[leftmargin=*,nosep]
+\item \textbf{Derived Lineage (\texttt{derived\_lineage}):} \texttt{Pilot.lean} unconditionally maps \texttt{operational = false} to \texttt{.reference}, whereas \texttt{custody.py} now runs \texttt{\_verify\_derived\_lineage} and can return \texttt{STALE\_LINEAGE}. Derived lineage is \emph{not modeled in Lean}.
+\item \textbf{Multi-Tool, Envelope Pipeline, and Bearer Binding:} \texttt{draft\_report}, \texttt{export\_dataset}, \texttt{allowed\_tools}, \texttt{allowed\_paths}, \texttt{max\_classification}, \texttt{MultipartStructureExtension}, \texttt{LabelAuthorityGuardExtension}, and RS256 Bearer binding are \emph{not modeled in Lean}.
+\item \textbf{\OutboxRelay{} State Machine:} \texttt{outbox\_events} transitions (\texttt{PENDING\_RELAY} $\rightarrow$ \texttt{RELAYED\_SYNTHETIC} / \texttt{CANCELLED\_REVOKED}) and post-commit revision rechecks are \emph{not modeled in Lean}.
+\end{enumerate}
+Instead, V3/V4 runtime extensions are verified by the deterministic \texttt{pytest} suite and the 4-architecture custody probe (Table~\ref{tab:pytest-status}). On the current working tree, \texttt{tests/nlip\_v2} passed \textbf{10/10} (covering multi-tool policies, \texttt{register\_derived} invalidation, \OutboxRelay{} cancellation, RS256 Bearer binding, and multipart/label extensions) and \texttt{tests/nlip\_phase1} passed \textbf{26/26}. As expected from V4 source modifications to \texttt{dispatcher.py} and \texttt{security.py}, running historical \texttt{tests/nlip\_phase2a} (which hash-pins six R1 source files in \texttt{registration-v1.json}) yields 53 passed and 25 \texttt{SOURCE\_IDENTITY\_MISMATCH} failures, while legacy POSIX-only and external-fixture suites exhibit environment-specific failures on Windows (missing local Honcho review fixtures, \texttt{socket.socketpair()} under Windows \texttt{ProactorEventLoop}, and \texttt{os.geteuid}). Importantly, zero automated unit tests exist in \texttt{tests/} specifically targeting the experiment runner \texttt{scripts/nlip\_v3\_real\_eval.py} or \texttt{RealAblationApp}; integrity of that campaign rests on \texttt{audited\_baseline.json} reconciliation against raw SHA-256 digests.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Automated verification runs executed directly on the current V4.0 working tree (\texttt{TECHNICAL\_BOUNDARY\_AUDIT.md}).}
+\label{tab:pytest-status}
+\begin{tabularx}{\columnwidth}{@{}p{.26\columnwidth}p{.22\columnwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Suite / Bridge & Exact Result & Coverage / Root-Cause Scope \\
+\midrule
+\texttt{formal/\allowbreak lean/\allowbreak Pilot.lean} & Exit 0 (8 theorems) & Lean~4.36.0 standard axioms; Phase~1/2A \texttt{send\_report} kernel. \\
+\texttt{conformance.py} (I1) & 19/19 match (0 diff) & Python \texttt{AdmissionService}/\texttt{ON} vs.\ Lean vs.\ oracle. \\
+\texttt{runtime\_\allowbreak conformance} & I2: 9/9; I3: 19/19 & Lean \texttt{mayDeliver}/\texttt{transition} vs.\ \Dispatcher{}/ledger. \\
+\texttt{tests/nlip\_v2} & \textbf{10 passed} (3.04\,s) & Multi-tool, \texttt{derived\_lineage}, \OutboxRelay{}, extensions, RS256 Bearer. \\
+\texttt{tests/nlip\_phase1} & \textbf{26 passed} (6.11\,s) & Phase~1 custody, admission, and \texttt{ReportApplication} HTTP. \\
+\texttt{tests/contract} & \textbf{6 passed} (0.18\,s) & Provider contract unit checks. \\
+\texttt{tests/unit} (3 files) & \textbf{11 passed} (0.18\,s) & Core enforcement, scenarios, and trace pipeline units. \\
+\texttt{tests/\allowbreak nlip\_\allowbreak phase2a} & 53 passed, 25 failed & 25 \texttt{SOURCE\_\allowbreak IDENTITY\_\allowbreak MISMATCH} from V4 edits to \texttt{dispatcher.py} \& \texttt{security.py}. \\
+\bottomrule
+\end{tabularx}
+\end{table}

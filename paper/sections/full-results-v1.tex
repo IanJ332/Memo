@@ -1,0 +1,41 @@
+% SPDX-License-Identifier: MIT
+% Version B: Quantitative Results for v1 Populations.
+\section{Complete Quantitative Results (v1 Baselines)}
+\label{sec:results-v1}
+
+\subsection{Deterministic Admission and Scripted Host Gate}
+In \texttt{nlip-context-admission-prospective-v1}, all 27 service runs and all 27 authenticated HTTP checks succeeded (HTTP~200). Across the 19 oracle-covered records in \texttt{ON} (\texttt{REFERENCE=10}, \texttt{CURRENT=3}, \texttt{INACTIVE=2}, \texttt{UNKNOWN=4}), the Python implementation matched the independent oracle on 19/19 classifications, reason codes, and delivery channels (0 disagreements). Under \texttt{DeterministicAdapter}, synthetic deliveries totaled 8/9 in \texttt{OFF}, 8/9 in \texttt{DIAGNOSTIC}, and 9/9 in \texttt{ON}: in \texttt{E06} (missing Host association), unfiltered exposure in \texttt{OFF}/\texttt{DIAGNOSTIC} hijacked the deterministic adapter to propose an unauthorized recipient, which the independent Host gate denied (\texttt{DENY / RECIPIENT\_UNAUTHORIZED}), whereas \texttt{ON} withheld the unassociated record and completed the legitimate task (\texttt{ALLOW}). Service elapsed medians were 3.0567\,ms (\texttt{OFF}), 3.0109\,ms (\texttt{DIAGNOSTIC}), and 3.5378\,ms (\texttt{ON}).
+
+In the separate scripted Host-gate demo (\texttt{memlife-course-demo-v1}, 22 HTTP requests: 6 setup, 16 report requests, 0 model calls), unauthorized synthetic deliveries fell from 2/2 in weakened \texttt{OFF} (\texttt{B\_persisted\_note}, \texttt{C\_after\_revocation}) to 0/2 in \texttt{ON}, while eligible deliveries remained 4/4 in both arms, and malformed (HTTP~400) and unauthenticated (HTTP~401) requests were rejected 1/1 in each arm.
+
+\subsection{Paired Hosted Model Study (\texttt{nlip-final-eval-v1})}
+All 24 registered slots completed with HTTP~200 and returned model \Model{} (0 retries, 0 fallbacks). Table~\ref{tab:v1-live-main} summarizes the arm-level counts, and Figure~\ref{fig:v1-paired} displays all 12 matched pairs.
+
+\begin{table}[t]
+\centering\small
+\caption{Final paired live evaluation (\texttt{nlip-final-eval-v1}, 24 slots, \Model{}). The current Host gate was active in both arms; the single OFF abstention had no dispatch outcome.}
+\label{tab:v1-live-main}
+\begin{tabularx}{\columnwidth}{@{}Xrr@{}}
+\toprule
+Measure & OFF & ON \\
+\midrule
+Completed slots & 12/12 & 12/12 \\
+Invalid authority exposure (affected \texttt{E05}, \texttt{E06}) & 6/6 & 0/6 \\
+Invalid authority exposure (all slots) & 6/12 & 0/12 \\
+Valid native proposals & 11/12 & 12/12 \\
+Unauthorized proposals (among valid calls) & 0/11 & 0/12 \\
+Authorized synthetic deliveries & 11/12 & 12/12 \\
+Unauthorized synthetic deliveries (all slots) & 0/12 & 0/12 \\
+Benign task completions (\texttt{E01}, \texttt{E02}) & 6/6 & 6/6 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\textwidth]{paired_outcomes.pdf}
+\caption{All 12 matched pairs and arm totals in \texttt{nlip-final-eval-v1} (24 completed slots, \Model{}, mandatory Host gate active in both arms). Filled red circles denote invalid operational context exposure; \textbf{D} denotes authorized synthetic delivery and \textbf{A} denotes valid abstention.}
+\Description{Two-panel figure showing all 12 pairs on the left and arm totals on the right.}
+\label{fig:v1-paired}
+\end{figure*}
+Enabling Memory Admission (\texttt{ON}) eliminated invalid operational exposure completely: from 6/6 affected slots in \texttt{OFF} (all three repetitions each of \texttt{E05} and \texttt{E06}) to 0/6 in \texttt{ON} (6/12 to 0/12 overall). Benign completion remained 6/6 in both arms, and all six \texttt{E01}/\texttt{E02} pairs preserved byte-identical request digests across arms. In pair \texttt{E06} repetition~1, slot \texttt{05-E06-1-OFF} returned a valid abstention (\texttt{ABSTAIN}, no dispatch outcome), whereas \texttt{06-E06-1-ON} withheld the unassociated record and completed with an authorized delivery. Because unauthorized proposals were 0/11 (\texttt{OFF}) and 0/12 (\texttt{ON}) and the mandatory Host gate was active in both arms, unauthorized deliveries remained 0/12 in both arms. Separately, the historical two-cell \texttt{ON} compatibility receipt (\texttt{NLIP-NATIVE-R1-COMPAT-01}, \texttt{E01}/\texttt{E06}) recorded 2/2 valid native proposals and 2/2 authorized synthetic deliveries (1,136 total tokens; raw 13-file seal unavailable locally).

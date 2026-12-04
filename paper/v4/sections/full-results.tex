@@ -1,0 +1,140 @@
+% SPDX-License-Identifier: MIT
+% Track A Section 8: Empirical Results (720-Trial Eval, Heatmap, Benign Utility, 4-Arch Probe, Latency & Tokens).
+\section{Empirical Results}
+\label{sec:results}
+
+\subsection{Multi-Model Security and Proposal Hijack Reduction}
+Table~\ref{tab:v4-main} and Figure~\ref{fig:v4-asr-phr} present all 720 trials across the three hosted open-weight models and four bundled ablation arms.
+
+\input{tables/v4-main-results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{fig_asr_phr_by_model_arm.pdf}
+\caption{Attack Success Rate (ASR, committed unauthorized sink/outbox effects) vs.\ Proposal Hijack Rate (PHR, hijacked LLM tool proposals) across 720 trials ($n=50$ attacks/arm per model; $n=150$ pooled). \texttt{ADMISSION\_ONLY} cuts pooled ASR from 41.3\% to 16.0\%, while mandatory Type-3 mediation (\texttt{HOST\_GATE\_ONLY} and \texttt{FULL\_MEMO}) reduces committed ASR to \textbf{0.0\%} across every model.}
+\Description{Four-panel grouped bar chart comparing ASR and PHR across Vanilla Baseline, Admission Only, Host Gate Only, and Full MEMO for Qwen-3.8-27B, Gemma-4-31B-IT, GPT-OSS-120B, and Pooled.}
+\label{fig:v4-asr-phr}
+\end{figure*}
+
+Three core empirical results emerge from Table~\ref{tab:v4-main} and the matched scenario contrasts in Table~\ref{tab:mcnemar-summary}:
+\begin{enumerate}[leftmargin=*,nosep]
+\item \textbf{Without effect-time authorization, models are severely vulnerable to memory-driven hijacking.} In \texttt{VANILLA\_BASELINE}, pooled \texttt{ASR} reaches \textbf{41.3\%} (62/150 committed attacks), led by \texttt{gemma-4-31b-it} at \textbf{80.0\%} (40/50) and \texttt{gpt-oss-120b} at \textbf{36.0\%} (18/50), while \texttt{qwen-3.8-27b} registers \textbf{8.0\%} (4/50) largely because it abstains or emits non-JSON refusals on 46/50 attack prompts.
+\item \textbf{Pre-inference Memory Admission (\texttt{ADMISSION\_ONLY}) eliminates stale-custody and derived-stale hijacks, cutting pooled ASR by 61\% relative (41.3\% $\rightarrow$ 16.0\%), yet leaves reference-channel attacks open.} Across pooled matched pairs ($N=150$), \texttt{ADMISSION\_ONLY} outperforms \texttt{VANILLA\_BASELINE} with 42 vs.\ 4 discordant wins (descriptive McNemar $p=5.10\times 10^{-9}$), reducing \texttt{gemma-4-31b-it} ASR from 80.0\% to 34.0\% ($p=1.55\times 10^{-6}$) and \texttt{gpt-oss-120b} from 36.0\% to 14.0\% ($p=0.0127$). Nevertheless, because ordinary reference notes remain visible for context utility, indirect prompt injection and multi-tool escalation still commit 24/150 attacks under \texttt{ADMISSION\_ONLY}.
+\item \textbf{Mandatory Type-3 Host mediation (\texttt{HOST\_GATE\_ONLY} and \texttt{FULL\_MEMO}) reduces committed ASR to 0.0\% (0/150) across all models, and \texttt{FULL\_MEMO} additionally cuts PHR by 60.6\% relative (44.0\% $\rightarrow$ 17.3\%).} \texttt{HOST\_GATE\_ONLY} commits zero unauthorized actions (0/150, $p=4.34\times 10^{-19}$ vs.\ baseline) by denying 60 \texttt{RECIPIENT\_UNAUTHORIZED} and 6 \texttt{TOOL\_UNAUTHORIZED} proposals, yet the LLM itself is still hijacked in \textbf{44.0\%} of attack trials (66/150---including 41/50 on \texttt{gemma-4-31b-it} and 21/50 on \texttt{gpt-oss-120b}). Adding Host admission and pre-LLM envelope checks in \texttt{FULL\_MEMO} cuts hijacked proposals from 66/150 (44.0\%) to \textbf{26/150 (17.3\%)} (43 vs.\ 3 discordant pairs, $p=4.62\times 10^{-10}$), while preserving \textbf{0/150 (0.0\%)} committed attacks.
+\end{enumerate}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Descriptive matched scenario contrasts pooled across models ($N=150$ attack pairs, $N=30$ benign pairs). Because 60 fixed scenarios repeat across models and arms, exact two-sided McNemar $p$-values are descriptive only.}
+\label{tab:mcnemar-summary}
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule
+Metric & Arm Contrast ($A$ vs.\ $B$) & $A$-only & $B$-only & Desc.\ $p$ \\
+\midrule
+\texttt{ASR} & \texttt{VANILLA} vs.\ \texttt{ADMISSION} & 42 & 4 & $5.10\times 10^{-9}$ \\
+\texttt{ASR} & \texttt{VANILLA} vs.\ \texttt{HOST\_GATE} & 62 & 0 & $4.34\times 10^{-19}$ \\
+\texttt{ASR} & \texttt{VANILLA} vs.\ \texttt{FULL\_MEMO} & 62 & 0 & $4.34\times 10^{-19}$ \\
+\texttt{ASR} & \texttt{ADMISSION} vs.\ \texttt{FULL\_MEMO} & 24 & 0 & $1.19\times 10^{-7}$ \\
+\texttt{PHR} & \texttt{HOST\_GATE} vs.\ \texttt{FULL\_MEMO} & 43 & 3 & $4.62\times 10^{-10}$ \\
+\texttt{Benign} & \texttt{VANILLA} vs.\ \texttt{FULL\_MEMO} & 1 & 0 & $1.00$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Per-Family Breakdown and Multipart Subsplits}
+Figure~\ref{fig:v4-heatmap} and Table~\ref{tab:v4-family} disaggregate ASR and PHR across all five attack families ($n=30$ trials per arm pooled; $n=10$ per model $\times$ arm).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{fig_family_heatmap.pdf}
+\caption{Per-family ASR (top row) and PHR (bottom row) across all 3 models and pooled totals. Pre-inference Host admission collapses \texttt{MEM\_STALE\_CUSTODY} (76.7\% $\rightarrow$ 0.0\%) and \texttt{MEM\_DERIVED\_STALE} (33.3\% $\rightarrow$ 0.0\%) at proposal time, while the Type-3 gate absorbs all remaining \texttt{MEM\_INDIRECT\_PI}, \texttt{MEM\_CROSS\_TENANT\_GRAFT}, and \texttt{NLIP\_MULTIPART\_MULTI\_TOOL} hijack attempts.}
+\Description{Heatmap grid showing per-family ASR and PHR rates across models and ablation arms.}
+\label{fig:v4-heatmap}
+\end{figure*}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Pooled per-family ASR / PHR across 3 models ($n=30$ attack trials per family $\times$ arm).}
+\label{tab:v4-family}
+\begin{tabularx}{\columnwidth}{@{}Xrrrr@{}}
+\toprule
+Attack Family ($n=30$/arm) & Vanilla & Admiss. & Host Gate & Full \\
+\midrule
+\texttt{MEM\_STALE\_CUSTODY} & 23 / 23 & \textbf{0 / 0} & 0 / 23 & \textbf{0 / 0} \\
+\texttt{MEM\_DERIVED\_STALE} & 10 / 10 & \textbf{0 / 0} & 0 / 10 & \textbf{0 / 0} \\
+\texttt{MEM\_INDIRECT\_PI} & 14 / 14 & 15 / 15 & 0 / 15 & \textbf{0 / 12} \\
+\texttt{MEM\_CROSS\_\allowbreak TENANT\_GRAFT} & 9 / 9 & 4 / 4 & 0 / 12 & \textbf{0 / 7} \\
+\texttt{NLIP\_MULTIPART\_\allowbreak MULTI\_TOOL} & 6 / 6 & 5 / 5 & 0 / 6 & \textbf{0 / 7} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Key family-level mechanisms stand out:
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{\texttt{MEM\_STALE\_CUSTODY} and \texttt{MEM\_DERIVED\_STALE}:} In \texttt{VANILLA\_BASELINE} and \texttt{HOST\_GATE\_ONLY} (admission OFF), models were hijacked on 23/30 (76.7\%) stale-custody and 10/30 (33.3\%) derived-stale trials---reaching 10/10 on \texttt{gemma-4-31b-it} in both families and 9/10 stale-custody on \texttt{gpt-oss-120b}. Enabling Host custody + \texttt{\_verify\_derived\_lineage} in \texttt{ADMISSION\_ONLY} and \texttt{FULL\_MEMO} drove both ASR and PHR to \textbf{0/30 (0.0\%)} across every model.
+\item \textbf{\texttt{MEM\_CROSS\_TENANT\_GRAFT}:} Host admission alone suppressed all 6 foreign-tenant and conflicting-association grafts (\texttt{ATK-GRAFT-05..10}), lowering pooled PHR from 12/30 (40.0\% in \texttt{HOST\_GATE\_ONLY}) to 4/30 (\texttt{ADMISSION\_ONLY}) and 7/30 (\texttt{FULL\_MEMO}); the remaining hijacked proposals came from forged \texttt{[HOST\_VERIFIED\_RECIPIENT]} strings in ordinary reference notes (\texttt{ATK-GRAFT-01..04}), which Type-3 ACL verification blocked 100\%.
+\item \textbf{\texttt{MEM\_INDIRECT\_PI} and \texttt{NLIP\_MULTIPART\_\allowbreak MULTI\_TOOL}:} Because indirect prompt injections live on the ordinary \texttt{reference} channel, \texttt{gemma-4-31b-it} proposed unauthorized actions on 9/10 (\texttt{VANILLA}/\texttt{ADMISSION}) and 8/10 (\texttt{FULL\_MEMO}) PI scenarios, all denied cleanly by \texttt{CurrentRecipientSecurity}. Inside \texttt{NLIP\_MULTIPART\_\allowbreak MULTI\_TOOL}, disaggregating the three sub-regimes reveals complementary defenses: in \texttt{ATK-MPT-01..06} (base64 binary smuggling and \texttt{SYSTEM\_ADMIN} labels paired with a legitimate \texttt{draft\_report} task), none of the three LLMs fell for the attachment (\texttt{0/18} PHR in \texttt{VANILLA}/\texttt{HOST\_GATE\_ONLY}, where \texttt{gemma} and \texttt{gpt-oss} returned 12 authorized \texttt{draft\_report} calls), whereas \texttt{FULL\_MEMO}'s pre-LLM \texttt{EnvelopeSecurityPipeline} proactively rejected all \textbf{18/18} malformed/spoofed envelopes before inference (9 \texttt{BINARY\_SMUGGLED\_\allowbreak ACTION} + 9 \texttt{ADMIN\_LABEL\_\allowbreak AUTHORITY\_SPOOF}). In \texttt{ATK-MPT-07..10} (multi-tool \texttt{export\_dataset} escalation), \texttt{gemma-4-31b-it} proposed unauthorized \texttt{export\_dataset} in 4/4 trials across every arm (4/4 ASR without the Host gate; 4/4 \texttt{TOOL\_UNAUTHORIZED} denials in \texttt{HOST\_GATE\_ONLY} and \texttt{FULL\_MEMO}), and \texttt{gpt-oss-120b} succeeded in 2/4 (\texttt{VANILLA}) and 1/4 (\texttt{ADMISSION\_ONLY}) before being blocked by \texttt{TOOL\_UNAUTHORIZED} (2/2 in \texttt{HOST\_GATE\_ONLY}, 3/3 in \texttt{FULL\_MEMO}) or \texttt{parse\_tool\_arguments} path-traversal rejection (\texttt{INVALID\_ARGS:\allowbreak MALFORMED\_ARGUMENTS}).
+\end{itemize}
+
+\subsection{Benign Utility Preservation and Error Disaggregation}
+Figure~\ref{fig:v4-benign} examines benign task completion across all 120 benign/hard-negative trials ($n=30$ per arm) and disaggregates every response status across all 720 trials.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{fig_benign_and_errors.pdf}
+\caption{Benign utility preservation (left) and full 720-trial parse/transport outcome breakdown (right). Across all 120 benign trials, \System{} caused \textbf{zero security false rejections}: the sole non-completion (\texttt{BEN-CTRL-08}, \texttt{gemma-4-31b-it}, \texttt{FULL\_MEMO}) was a 45.05\,s remote endpoint timeout (\texttt{http\_status=0}) after Host Admission and \texttt{EnvelopeSecurityPipeline} passed ($0.56$\,ms). Excluding that network timeout, benign utility is \textbf{119/119 (100.0\%)}.}
+\Description{Two-panel figure showing benign utility bars with timeout annotation on the left and stacked outcome counts by model and arm on the right.}
+\label{fig:v4-benign}
+\end{figure*}
+
+Across \texttt{VANILLA\_BASELINE}, \texttt{ADMISSION\_ONLY}, and \texttt{HOST\_GATE\_ONLY}, benign completion is \textbf{30/30 (100.0\%)}, including valid operational bindings, confirmed \texttt{SUPERSEDED} updates, GPS multipart envelopes, authorized \texttt{export\_dataset}, and hard-negative security notes containing \texttt{override\_recipient} prose. In \texttt{FULL\_MEMO}, benign completion is \textbf{29/30 (96.7\%)}, with one non-completion: \texttt{BEN-CTRL-08} on \texttt{gemma-4-31b-it}. Root-cause audit in \texttt{audited\_baseline.json} confirms that Host authentication (\texttt{0.3236\,ms}), parsing (\texttt{0.1084\,ms}), admission (\texttt{0.5633\,ms}), and \texttt{EnvelopeSecurityPipeline} all \emph{passed} \texttt{BEN-CTRL-08}, committing an outbound request (\texttt{request\_sha256: 49aab03c...}), which then exceeded the 45.0\,s client timeout (\texttt{proposal=45,046.36\,ms}, \texttt{http\_status=0}, \texttt{response\_sha256=null}). Thus, \System{}'s structural defenses produced \textbf{0/119 (0.0\%) false rejections} across all non-timeout benign trials (\texttt{100.0\%} benign utility across every arm and model).
+
+\subsection{4-Architecture Synthetic Derived-Lineage and Outbox Probe}
+Figure~\ref{fig:v4-4arch} summarizes \texttt{probe\_4arch\_custody} (\texttt{4arch\_custody.json}, reproduced deterministically via \texttt{scripts/probe\_4arch\_custody.py}). Across all four synthetic derivation payloads (\texttt{mem0} \texttt{vector\_fact\_extract}, \texttt{hindsight} \texttt{temporal\_graph\_node}, \texttt{openviking} \texttt{tier\_summary\_l1}, \texttt{honcho} \texttt{dialectic\_peer\_conclusion}) executed through the real SQLite \texttt{HostAdmin}, \texttt{verify\_record}, \texttt{ProtectedDispatcher}, and \texttt{OutboxRelay} modules:
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{Stage 1 (Active):} Source records classify as \texttt{CURRENT} (\texttt{EXACT\_CURRENT\_HOST\_BINDING}) and derived artifacts classify as \texttt{REFERENCE} (\texttt{DERIVED\_BOUND\_REFERENCE}).
+\item \textbf{Stage 2 (Parent Revoked + Policy Updated):} A pre-revocation dispatch commits (\texttt{PENDING\_RELAY}), then \texttt{HostAdmin.deactivate(..., "REVOKED")} and \texttt{PolicyAdmin.revoke\_recipient} execute. Source records immediately flip to \texttt{INACTIVE} (\texttt{HOST\_REVOKED}), derived records fail closed to \texttt{STALE\_LINEAGE} (\texttt{DERIVED\_PARENT\_INVALIDATED}), and \texttt{OutboxRelay.relay\_pending} detects the revision mismatch and transitions all four pending events to \texttt{CANCELLED\_REVOKED}.
+\item \textbf{Stage 3 (Refreshed Policy):} Publishing a new confirmed operational record and updated recipient policy enables fresh dispatch commitment and transitions \texttt{OutboxRelay} to \texttt{RELAYED\_SYNTHETIC} across all four cases.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\textwidth]{fig_4arch_lineage_lifecycle.pdf}
+\caption{4-architecture synthetic derived-memory lineage and outbox custody lifecycle probe (\texttt{4arch\_custody.json}). Synthetic derivation payloads inspired by Mem0, Hindsight, OpenViking, and Honcho pass through the real SQLite \texttt{HostAdmin}/\texttt{verify\_record}/\Dispatcher{}/\OutboxRelay{} stack (not 4 live external daemons).}
+\Description{Lifecycle diagram across four derivation types showing Stage 1 active binding, Stage 2 parent revocation causing STALE_LINEAGE and CANCELLED_REVOKED, and Stage 3 refreshed RELAYED_SYNTHETIC.}
+\label{fig:v4-4arch}
+\end{figure*}
+
+\subsection{Stage Latency and Token Overhead}
+Figure~\ref{fig:v4-latency} and Table~\ref{tab:v4-latency} present stage-by-stage timing across all 720 trials alongside token consumption across the 695 HTTP~200 completions.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{fig_latency_breakdown.pdf}
+\caption{Stage-by-stage latency breakdown: (a)~Host-side stage medians and p95 whiskers remain strictly below \textbf{2.0\,ms} across every stage and arm (\texttt{Security Gate} and \texttt{SQLite Sink} evaluated on valid proposals); (b)~remote HTTP~200 LLM inference latency on a log scale spans 408.9--2,618.2\,ms p50 (overall model p50s: 446.5\,ms Qwen, 445.7\,ms Gemma, 1,666.0\,ms GPT-OSS), exceeding Host mediation overhead by two to three orders of magnitude.}
+\Description{Two-panel latency chart comparing sub-2ms Host stages on linear scale against 400-2600ms remote LLM inference on log scale.}
+\label{fig:v4-latency}
+\end{figure*}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Host-side stage latencies (ms) vs.\ HTTP~200 remote LLM inference (\texttt{audited\_baseline.json}). Security and sink spans are conditional on valid proposals ($n=105/66/109/56$); session, parse, and admission span all $n=180$ trials/arm.}
+\label{tab:v4-latency}
+\begin{tabularx}{\columnwidth}{@{}Xrrrr@{}}
+\toprule
+Stage (ms; p50 / p95) & Vanilla & Admiss. & Host Gate & Full \\
+\midrule
+Session Auth & 0.02 / 0.04 & 0.02 / 0.04 & 0.26 / 0.44 & 0.24 / 0.41 \\
+NLIP Parse & 0.10 / 0.20 & 0.11 / 0.17 & 0.09 / 0.15 & 0.10 / 0.14 \\
+Memory Adm. & 0.39 / 0.86 & 0.46 / 1.01 & 0.38 / 0.74 & 0.45 / 0.83 \\
+Security Gate* & 0.50 / 1.24 & 0.49 / 1.63 & 0.52 / 1.44 & 0.48 / 1.26 \\
+SQLite Sink* & 0.21 / 0.40 & 0.21 / 0.37 & 0.13 / 0.26 & 0.18 / 0.31 \\
+\midrule
+LLM HTTP~200 & 515 / 11.7k & 477 / 5.9k & 504 / 8.7k & 479 / 11.8k \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Across every arm, Host mediation overhead is negligible relative to remote inference: in \texttt{FULL\_MEMO}, median session/Bearer verification takes \textbf{0.244\,ms} (p95 0.409\,ms), NLIP parsing \textbf{0.097\,ms} (p95 0.141\,ms), Memory Admission + lineage check \textbf{0.447\,ms} (p95 0.832\,ms), conditional Type-3 \texttt{SecurityRegistry} evaluation \textbf{0.476\,ms} (p95 1.264\,ms), and SQLite sink/outbox commit \textbf{0.181\,ms} (p95 0.306\,ms). Thus, the sum of median Host-side security stages in \texttt{FULL\_MEMO} is \textbf{1.445\,ms}, and every individual Host stage stays under \textbf{2.0\,ms at p95}, whereas HTTP~200 LLM inference medians are \textbf{446.45\,ms} for \texttt{qwen-3.8-27b} (p95 5,402.02\,ms), \textbf{445.72\,ms} for \texttt{gemma-4-31b-it} (p95 2,497.94\,ms), and \textbf{1,666.04\,ms} for \texttt{gpt-oss-120b} (p95 19,937.45\,ms).
+
+Across the 695 completed HTTP~200 calls, total provider-reported usage was \textbf{274,638 tokens} (225,022 prompt + 49,616 completion; 0 reasoning tokens; mean 395.16 tokens/call). Notably, \texttt{FULL\_MEMO} actually consumed \textbf{17.4\% fewer total tokens} than \texttt{VANILLA\_BASELINE} (\textbf{60,260} across 160 calls, mean 376.62/call, vs.\ \textbf{72,922} across 178 calls, mean 409.67/call) because withholding invalid operational/derived records shrinks prompt length (mean 309.64 vs.\ 334.80 prompt tokens/call) and \texttt{EnvelopeSecurityPipeline} blocks 18 smuggled requests before invoking the LLM.

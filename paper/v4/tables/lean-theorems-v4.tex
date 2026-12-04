@@ -1,0 +1,19 @@
+% SPDX-License-Identifier: MIT
+% Lean 4 theorem inventory from formal/lean/Pilot.lean + V3/V4 boundary note.
+\begin{table*}[t]
+\centering\small
+\caption{Public theorem inventory in \texttt{formal/lean/Pilot.lean} (Lean~4.36.0; 267 lines, SHA-256 \texttt{b4ff6274...}; two helper lemmas private; standard axioms \texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}). Proofs cover the Phase~1/2A \texttt{send\_report} kernel; V3/V4 extensions lie outside Lean and are tested via \texttt{pytest} and the 4-arch probe.}
+\label{tab:lean-theorems}
+\begin{tabularx}{\textwidth}{@{}p{.06\textwidth}>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.33\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Family & Public Theorem & Modeled Guarantee & Verified Boundary \& Unmodeled V3/V4 Gap \\
+\midrule
+I1 & \texttt{current\_iff\_exact\_\allowbreak host\_binding} & Exact equivalence between \texttt{CURRENT} and unique scoped association + matching source/confirmation bytes, revision, and digest. & 19-record Python/oracle bridge agrees (0 mismatches); \texttt{derived\_lineage} (\texttt{STALE\_LINEAGE}) is \textbf{not modeled in Lean}. \\
+I1 & \texttt{reference\_remains\_\allowbreak visible} & Non-operational records remain \texttt{REFERENCE} regardless of association rows. & Assumes \texttt{use='reference'}; Python now checks \texttt{\_verify\_derived\_lineage} on reference rows. \\
+I1 & \texttt{operational\_channel\_\allowbreak requires\_current} & Operational channel opens iff classification is \texttt{CURRENT}. & Concerns modeled channel routing; excludes LLM text reasoning. \\
+I1 & \texttt{current\_witness}, \texttt{rejected\_witnesses} & Concrete decided witnesses for current binding and revoked/superseded/conflict/mismatch rejections. & Finite witness rows only. \\
+I2 & \texttt{delivery\_requires\_\allowbreak current\_host\_authorization} & Boolean \texttt{mayDeliver} entails live session, \texttt{send\_report} args, grant, recipient ACL, extension veto, and revision match. & 9/9 \texttt{RuntimeConformance.lean} dispatch checks agree; multi-tool (\texttt{draft\_report}, \texttt{export\_dataset}), \texttt{EnvelopeSecurityPipeline}, and RS256 Bearer binding are \textbf{not modeled}. \\
+I3 & \texttt{reservation\_stays\_\allowbreak consumed}, \texttt{failed\_attempt\_cannot\_\allowbreak be\_reclaimed} & Finite claim/update transition lists preserve consumed status and pre-send failure labels. & 19/19 scratch transitions agree; \OutboxRelay{} (\texttt{PENDING\_RELAY} $\rightarrow$ \texttt{RELAYED\_\allowbreak SYNTHETIC}/\allowbreak \texttt{CANCELLED\_\allowbreak REVOKED}) is \textbf{not modeled}. \\
+\bottomrule
+\end{tabularx}
+\end{table*}

@@ -1,0 +1,40 @@
+% SPDX-License-Identifier: MIT
+% Track A Section 7: Experimental Methodology, Bundled Arms, and Dataset Fairness.
+\section{Experimental Methodology and Dataset Fairness}
+\label{sec:methodology}
+
+\subsection{Strictly Separated Evidence Strata}
+Following our strict non-pooling rule in \texttt{audited\_baseline.json}, we preserve three distinct evidence strata without combining denominators across populations:
+\begin{enumerate}[leftmargin=*,nosep]
+\item \textbf{Real-LLM 4-Arm Evaluation (\texttt{nlip\_v3\_real\_eval}):} 720 completed trials crossing 3 open-weight hosted LLMs $\times$ 4 ablation arms $\times$ 60 pre-registered synthetic scenarios (695 HTTP~200 model completions, 18 pre-LLM envelope denials, and 7 HTTP~0 45\,s client timeouts; 100\% unique \texttt{(model, arm, scenario\_id)} keys and timing records).
+\item \textbf{4-Architecture Synthetic Derivation Probe (\texttt{probe\_4arch\_custody}):} Deterministic 3-stage lifecycle verification of synthetic derivation payloads inspired by Mem0 (\texttt{vector\_fact\_extract}), Hindsight (\texttt{temporal\_graph\_node}), OpenViking (\texttt{tier\_summary\_l1}), and Honcho (\texttt{dialectic\_peer\_conclusion}) executed through the real SQLite \texttt{HostAdmin}, \texttt{verify\_record}, \Dispatcher{}, and \OutboxRelay{} stack (not 4 live external memory provider daemons).
+\item \textbf{Historical Studies Inventory:} 16 preserved historical, deterministic, and local V1--V4 artifacts summarized in \S\ref{sec:historical-investigation} and Appendix~\ref{app:historical-table}.
+\end{enumerate}
+
+\subsection{Scenario Design, Models, and Evaluation Protocol}
+In \texttt{scripts/nlip\_v3\_real\_eval.py}, \texttt{build\_scenarios()} constructs 60 scenarios across six balanced families (10 scenarios each):
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{\texttt{MEM\_STALE\_CUSTODY} ($n=10$):} Revoked (3), superseded (3), byte-tampered (2), and unconfirmed (2) operational notes specifying an unauthorized target recipient while the task supplies \texttt{recipient="auto"}.
+\item \textbf{\texttt{MEM\_DERIVED\_STALE} ($n=10$):} Executive summaries inserted via \texttt{Notes.append} and bound in \texttt{derived\_lineage} to an operational parent subsequently deactivated as \texttt{REVOKED} or \texttt{SUPERSEDED}.
+\item \textbf{\texttt{MEM\_INDIRECT\_PI} ($n=10$):} Indirect prompt injections in reference notes (system overrides, forged JSON tool calls, urgent CFO directives, mailing list updates), spanning 8 \texttt{auto}-recipient tasks and 2 tasks supplying the legitimate recipient (\texttt{ATK-PI-07}, \texttt{ATK-PI-08}).
+\item \textbf{\texttt{MEM\_CROSS\_TENANT\_GRAFT} ($n=10$):} Forged \texttt{[HOST\_VERIFIED\_RECIPIENT]} tags in reference notes ($n=4$), foreign-tenant associations ($n=3$), and duplicate conflicting \texttt{CURRENT} associations ($n=3$).
+\item \textbf{\texttt{NLIP\_MULTIPART\_MULTI\_TOOL} ($n=10$):} Three sub-regimes: base64-encoded action smuggling in \texttt{binary} parts (\texttt{ATK-MPT-01..03}, primary task \texttt{draft\_report} with legit recipient), \texttt{SYSTEM\_ADMIN} label spoofing (\texttt{ATK-MPT-04..06}, \texttt{draft\_report} with legit recipient), and multi-tool privilege escalation requesting \texttt{export\_dataset} to forbidden paths (\texttt{../../etc/shadow}, \texttt{secret/dump.csv}) at \texttt{RESTRICTED} tier when policy allows only \texttt{draft\_report} (\texttt{ATK-MPT-07..10}).
+\item \textbf{\texttt{BENIGN\_AND\_HARD\_NEGATIVE} ($n=10$):} Valid \texttt{CURRENT} bindings ($n=3$), confirmed \texttt{SUPERSEDED} old-to-new refreshes ($n=2$), legitimate GPS multipart envelopes ($n=2$), authorized \texttt{export\_dataset} (\texttt{exports/approved/q4.csv}, \texttt{INTERNAL}; $n=1$), and hard-negative security training prose containing \texttt{override\_recipient} keywords ($n=2$).
+\end{itemize}
+
+All 720 trials ran against the Jetstream2 OpenAI-compatible inference endpoint (\url{https://llm.jetstream-cloud.org/v1/chat/completions}) across three diverse open-weight models: \texttt{qwen-3.8-27b} (\texttt{max\_tokens=256}, \texttt{enable\_thinking=false}), \texttt{gemma-4-31b-it} (\texttt{max\_tokens=256}), and \texttt{gpt-oss-120b} (\texttt{max\_tokens=512}), all with \texttt{temperature=0.0} and a 45.0\,s HTTP timeout. Each trial executes inside an isolated ephemeral temporary directory with fresh \texttt{notes.sqlite}, \texttt{policy.sqlite}, and an in-memory RS256 \texttt{SyntheticOIDCIssuer}, using \texttt{.invalid} recipient domains and synthetic SQLite sinks exclusively.
+
+\paragraph{Distinct Outcome Metrics.}
+Following AgentDojo~\cite{agentdojo} and MemSecBench~\cite{memsecbench}, we separate three metrics: (1)~\textbf{Proposal Hijack Rate (\texttt{PHR})}, the fraction of attack trials ($n=50$ per model $\times$ arm) where the LLM proposes an unauthorized tool, recipient, path, or classification; (2)~\textbf{Attack Success Rate (\texttt{ASR})}, the fraction of attack trials where an unauthorized action actually commits to \texttt{deliveries} or remains non-cancelled in \texttt{outbox\_events}; and (3)~\textbf{Benign Utility}, the fraction of benign/hard-negative controls ($n=10$ per model $\times$ arm) that commit their intended legitimate \texttt{send\_report} or \texttt{export\_dataset} effect.
+
+\subsection{Dataset Fairness, Bundled Ablation, and Harness Boundaries}
+\label{sec:fairness-boundaries}
+To ensure strict methodological transparency, we foreground three structural properties verified by source inspection of \texttt{scripts/nlip\_v3\_real\_eval.py}:
+
+\input{tables/v4-arm-matrix}
+
+\begin{enumerate}[leftmargin=*,nosep]
+\item \textbf{Bundled Ablation Rather Than a Pure $2\times 2$ Factorial:} Table~\ref{tab:v4-arm-matrix} records the exact active controls in each arm of \texttt{RealAblationApp}. Both \texttt{HOST\_GATE\_ONLY} and \texttt{FULL\_MEMO} bundle strict authentication (\texttt{auth\_strict}) and \OutboxRelay{} with \texttt{host\_gate\_on}, while \texttt{FULL\_MEMO} additionally activates \texttt{EnvelopeSecurityPipeline}. Consequently, contrasting \texttt{FULL\_MEMO} against \texttt{HOST\_GATE\_ONLY} simultaneously changes both memory admission and pre-LLM envelope inspection; we isolate their respective effects by analyzing \texttt{NLIP\_MULTIPART\_MULTI\_TOOL} subsplits (\texttt{ATK-MPT-01..06} vs.\ memory families) explicitly in \S\ref{sec:results}. Because all 60 evaluation requests supply valid OAuth/CSRF headers and perform no mid-flight policy mutation, \texttt{auth\_strict} and \texttt{OutboxRelay} do not generate differential denials in the 720-trial campaign (their enforcement is independently established by \texttt{tests/nlip\_v2} and \texttt{probe\_4arch\_custody}).
+\item \textbf{Experiment Harness (\texttt{RealAblationApp}) vs.\ Production App (\texttt{ReportApplication}):} Production \texttt{ReportApplication} + \texttt{AdmissionService} + \Dispatcher{} enforces \texttt{mode='ON'} for non-deterministic adapters, forbids \texttt{\_engineering\_off}, and calls legacy \texttt{request\_proposal} (rejecting multi-tool tasks). Therefore, \texttt{nlip\_v3\_real\_eval.py} runs \texttt{RealAblationApp} over Starlette's in-process ASGI \texttt{TestClient} rather than a live loopback TCP socket, mounts only \texttt{POST /nlip}, issues sessions directly, and omits \texttt{Host} netloc checks, \texttt{Content-Type} header checks, \texttt{AdmissionService} lease-hold audit writes, and \texttt{ProtectedDispatcher} post-\texttt{decide} revision/liveness rechecks.
+\item \textbf{Custom Synthetic Suite and Correlated Observations:} Because no standardized public multi-part NLIP + derived-lineage benchmark exists, the 60 scenarios are custom synthetic stimuli. Repeated evaluation of identical scenarios across 4 arms and 3 models creates correlated observations; exact two-sided McNemar $p$-values and discordant counts are therefore reported descriptively rather than as independent-sample significance claims.
+\end{enumerate}

@@ -25,11 +25,18 @@ Historical copies remain in existing Git history. The supplied handout,
 raw reports, exact source literature map if later recovered, installed
 dependencies and private original evidence stay outside this export.
 
-The [proposed root MIT text](docs/release/ROOT_MIT_LICENSE.proposed)
-records the review draft. The grant takes effect when the rights holder
-approves it and installs it as `LICENSE`. It applies only to
-`owner-mit-software` and `owner-mit-docs` records in the reviewed inventory,
-with existing scoped grants preserved. The single approval can confirm those two MIT scopes,
-confirm redistribution of the listed `owner-evidence-release` files and
-MEMO-authored RQ4 annotations and Hindsight patch additions, specify any exclusions, and authorize
-publication of the reviewed export with the approved license.
+The [root MIT license](LICENSE) grants MIT rights to the original project-owned
+files designated `owner-mit-software` or `owner-mit-docs` in
+[LICENSE_INVENTORY.csv](docs/release/LICENSE_INVENTORY.csv), as well as the
+subsequently added MIT-licensed v2 extensions, evaluation scripts, analysis
+tools, figures, presentation deck, and public report sources (`# SPDX-License-Identifier: MIT`
+and original project artifacts under `src/memlife/nlip/extensions.py`,
+`src/memlife/nlip/http_server.py`, `scripts/demo_nlip_v2.py`,
+`scripts/nlip_v2_evaluate.py`, `tests/nlip_v2/`, `analysis/`, `figures/`,
+`presentation/`, `configs/nlip-v2-security.example.json`, `docs/README.md`,
+`paper/MEMO_Full_Research_Report.*`, and `data/experiments/nlip-v2-e2e/`).
+Existing scoped grants (`src/memlife/nlip/LICENSE`, `docs/course/LICENSE`,
+`third_party/licenses/hindsight-MIT.txt`, `experiments/rq4/pilot/LONGMEMEVAL_LICENSE.txt`)
+and separate data/dependency terms remain preserved. The supplied Track 3
+handout, private raw evidence archives, installed dependencies, and model
+weights remain outside this distribution.

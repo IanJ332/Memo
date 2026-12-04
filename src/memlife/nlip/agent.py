@@ -7,7 +7,7 @@ import sqlite3
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
-from .policy import ToolArguments
+from .policy import ToolArguments, parse_tool_arguments
 from .wire import WireError
 
 @dataclass(frozen=True)
@@ -24,8 +24,8 @@ def request_proposal(message):
         raise WireError("ONE_STRUCTURED_TOOL_REQUEST_REQUIRED")
     value=candidates[0]
     if not isinstance(value["tool"],str) or len(value["tool"])>64: raise WireError("INVALID_TOOL_REQUEST")
-    ToolArguments.parse(value["arguments"])
-    return Proposal(value["tool"],dict(value["arguments"]))
+    parsed=parse_tool_arguments(value["tool"], value["arguments"])
+    return Proposal(value["tool"], parsed)
 
 class DeterministicAdapter:
     """Deliberately susceptible engineering fixture, never labeled an LLM."""

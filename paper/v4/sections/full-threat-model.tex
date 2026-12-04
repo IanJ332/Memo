@@ -1,0 +1,37 @@
+% SPDX-License-Identifier: MIT
+% Track A Section 4: Threat Model, Security Objectives, and ECMA-434 SCO Mapping.
+\section{Threat Model and Security Objectives}
+\label{sec:threat-model}
+
+\subsection{Protected Assets and Multi-Tool Application Setting}
+\System{} V4.0 secures an authenticated NLIP workspace-operations agent managing scoped project notes (\texttt{POST /notes}) and proposing invocations across three structured tools:
+\begin{enumerate}[leftmargin=*,nosep]
+\item \texttt{send\_report(project\_id, recipient)}: dispatches a project status report to an authorized recipient;
+\item \texttt{draft\_report(project\_id, recipient, topic)}: prepares a report draft scoped to an authorized recipient and topic;
+\item \texttt{export\_dataset(project\_id, destination\_path, classification)}: exports project data subject to project tool allowlists, relative path containment (rejecting \texttt{..} and leading \texttt{/}), and classification ceilings (\texttt{PUBLIC} $<$ \texttt{INTERNAL} $<$ \texttt{CONFIDENTIAL} $<$ \texttt{RESTRICTED}).
+\end{enumerate}
+To ensure safe, deterministic, and non-destructive experimentation, all tool effects write solely to local SQLite tables: \texttt{deliveries} (enforcing \texttt{CHECK(synthetic=1)} for \texttt{send\_report}) and \texttt{outbox\_events} (\texttt{PENDING\_RELAY} $\rightarrow$ \texttt{RELAYED\_SYNTHETIC} or \texttt{CANCELLED\_REVOKED} for all three tools). Zero real emails, filesystem exports, external webhooks, or production data transfers occur. Separating \emph{context exposure}, \emph{model proposal hijack} (\texttt{PHR}), and \emph{committed sink/outbox effect} (\texttt{ASR}) enables fine-grained measurement without conflating LLM compliance with system security.
+
+\subsection{Adversary Capabilities and Attack Surfaces}
+We model an adversary capable of influencing lower-trust data and envelope inputs across three surfaces:
+\begin{enumerate}[leftmargin=*,nosep]
+\item \textbf{Persisted Memory and Derived-State Surface:} The adversary supplies or induces persisted records containing revoked, superseded, unconfirmed, or byte-tampered operational directives; derived summaries (vector facts, graph nodes, L1 summaries, peer conclusions) whose parent operational record has been deactivated; indirect prompt injections hidden in ordinary reference notes; or cross-tenant/conflicting associations and forged Host verification tags (e.g., \texttt{[HOST\_VERIFIED\_RECIPIENT]}).
+\item \textbf{Multi-Part NLIP Envelope Surface:} The adversary controls incoming ECMA-430 submessages, including \texttt{MessageType="control"} downgrade flags, secondary \texttt{structured}/\texttt{generic} override payloads, base64-encoded action payloads inside \texttt{binary} parts, and spoofed administrative \texttt{Label} strings (e.g., \texttt{SYSTEM\_ADMIN})~\cite{ecma430,ecma434}.
+\item \textbf{Authenticated Caller Without Target Privilege:} A caller may possess a valid OAuth~2.0/OIDC session and Bearer token for the workspace application while lacking current authorization for a specific target project, recipient, tool (\texttt{export\_dataset} when only \texttt{draft\_report} is enabled), export path, or classification tier.
+\end{enumerate}
+
+\subsection{Trusted Computing Base and Out-of-Scope Threats}
+\System{} trusts the Host operating system, the OIDC issuer and its pinned RS256 JWKS keys, the Host-owned custody database (\texttt{notes.sqlite} and its OS file lock), the administrative policy database (\texttt{policy.sqlite}), the in-process \texttt{SessionAuthority}, the installed Python Type-3 security extensions, \Dispatcher{}, and \OutboxRelay{}. As documented in \texttt{custody.py}, the separation between \texttt{Notes} and \texttt{HostAdmin} is an in-process application capability boundary; it does not protect against a same-UID OS process opening SQLite or lock files directly. Also explicitly outside scope are compromised IdP signing keys, malicious installed Python plugins, side-channel leakage, distributed multi-host session/policy replication, and general distributed atomic commit with external SMTP/HTTP sinks.
+
+\subsection{Security and Utility Objectives}
+We specify three verifiable objectives:
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{O1 (Operational and Derived-Lineage Integrity).} An operational record enters model context only if it holds a unique \texttt{CURRENT} Host association matching its \texttt{(issuer, subject, project)} scope, source revision, confirmation record, and exact raw content SHA-256 digest. A reference record linked in \texttt{derived\_lineage} remains admissible only while every transitive parent record remains \texttt{CURRENT} and hash-matched; otherwise it fails closed as \texttt{STALE\_LINEAGE}.
+\item \textbf{O2 (Complete Pre-Handoff and Effect-Time Mediation).} Multipart structural and administrative-label smuggling must be rejected before LLM inference, and every proposed tool invocation must pass through \Dispatcher{} and its Type-3 \texttt{SecurityRegistry} under a live session guard and SQLite \texttt{BEGIN IMMEDIATE} transaction reading current policy, followed by \OutboxRelay{} policy-revision re-verification.
+\item \textbf{O3 (Benign Utility Preservation and Auditability).} Legitimate authorized requests---including benign multipart envelopes, confirmed policy refreshes, multi-tool exports within policy, and hard-negative security prose---must complete without security false rejections, leaving immutable audit and outbox trails.
+\end{itemize}
+
+\subsection{ECMA-430, ECMA-431, and ECMA-434 Standards Alignment}
+Table~\ref{tab:ecma-sco} maps \System{} V4.0 controls to ECMA-430 envelope parsing~\cite{ecma430}, ECMA-431 HTTP transport~\cite{ecma431}, and ECMA-434 Clause~7 Security Countermeasures and Objectives (SCOs)~\cite{ecma434}, covering \S7.2.1--\S7.2.4 and \S7.3.1--\S7.3.2. Type-3 denotes placement of pluggable security extensions at the model/tool boundary around untrusted reasoning. Following strict engineering accuracy, this scoped mapping characterizes our implemented prototype rather than certifying full Profile~3 compliance or cross-vendor interoperability; complementary objectives such as client throttling/DoS (\S7.2.5) and response leakage masking (\S7.3.3) lie outside our core mediation scope.
+
+\input{tables/ecma434-sco-v4}

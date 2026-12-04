@@ -1,0 +1,24 @@
+% SPDX-License-Identifier: MIT
+% Formal Lean 4 assurance boundary vs V3/V4 automated tests and 4-architecture probe.
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,
+ b/.style={draw=MemoNavy,rounded corners=1.2pt,align=center,minimum width=27mm,
+  inner sep=3.2pt,font=\small,fill=MemoFillTrusted},
+ v4/.style={draw=MemoTeal,rounded corners=1.2pt,align=center,minimum width=27mm,
+  inner sep=3.2pt,font=\small,fill=MemoFillGreen},
+ a/.style={-{Latex[length=1.6mm]},semithick,draw=MemoNavy},
+ t/.style={-{Latex[length=1.6mm]},semithick,draw=MemoTeal}]
+\node[b,fill=MemoFillDecision] (lean) at (0,0) {Lean 4.36.0 Kernel\\I1--I3 (\texttt{send\_report})};
+\node[b] (python) at (33,0) {Python/SQLite\\I1--I3 Bridge};
+\node[v4] (v4code) at (67,0) {V3/V4 Extensions\\Lineage, Multi-tool, Outbox};
+\node[b,fill=MemoFillUntrusted,draw=MemoSlate,minimum width=59mm] (match) at (16.5,-16.5) {Mechanized I1: 19 rec.; I2: 9 cases; I3: 19 trans. (0 diff)};
+\node[v4,minimum width=31mm] (pytest) at (67,-16.5) {Pytest (10+26 pass)\\+ 4-Arch Probe};
+\draw[a] (lean.south) -- (lean.south |- match.north);
+\draw[a] (python.south) -- (python.south |- match.north);
+\draw[t] (v4code.south) -- (pytest.north);
+\end{tikzpicture}}
+\caption{Assurance boundary in \System{} V4.0. Lean~4.36.0 mechanically proves I1--I3 for the core \texttt{send\_report} kernel (left); V3/V4 extensions---derived lineage, multi-tool policies, envelope extensions, RS256 Bearer binding, and \OutboxRelay{}---lie outside Lean and are verified by deterministic \texttt{pytest} suites and the 4-architecture custody probe (right).}
+\Description{Diagram separating Lean 4.36.0 proofs and conformance for the send_report kernel from V3/V4 extensions verified by pytest and the 4-architecture probe.}
+\label{fig:formal-boundary}
+\end{figure}

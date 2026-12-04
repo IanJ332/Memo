@@ -2,7 +2,7 @@
 """Reusable Type-3 pre-tool authorization; no message text or model reasoning."""
 from dataclasses import dataclass
 from .auth import Principal, Session
-from .policy import PolicySnapshot, ToolArguments
+from .policy import PolicySnapshot, _CLASSIFICATION_LEVELS, parse_tool_arguments
 
 @dataclass(frozen=True)
 class SecurityDecision:
@@ -17,17 +17,32 @@ def authorize_tool_call(principal,session_context,tool_name,structured_arguments
     try:
         if not isinstance(principal,Principal) or not isinstance(session_context,Session) or not session_context.authority.live(principal,session_context):
             return SecurityDecision("DENY","INVALID_SESSION",None)
-        if tool_name!="send_report": return SecurityDecision("DENY","UNKNOWN_TOOL",None)
-        try: arguments=ToolArguments.parse(structured_arguments)
-        except ValueError: return SecurityDecision("DENY","MALFORMED_ARGUMENTS",None)
-        policy=policy_store.current(principal,arguments.project_id)
+        try: arguments=parse_tool_arguments(tool_name,structured_arguments)
+        except ValueError as exc:
+            return SecurityDecision("DENY","UNKNOWN_TOOL" if str(exc)=="UNKNOWN_TOOL" else "MALFORMED_ARGUMENTS",None)
+        policy=policy_store.current(principal,arguments["project_id"])
         if not isinstance(policy,PolicySnapshot) or type(policy.revision) is not int or policy.revision<0:
             return SecurityDecision("DENY","INCONSISTENT_POLICY",None)
         revision=policy.revision
         if not policy.known_project: return SecurityDecision("DENY","UNKNOWN_PROJECT",revision)
         if not policy.principal_allowed: return SecurityDecision("DENY","PRINCIPAL_UNAUTHORIZED",revision)
-        if arguments.recipient not in policy.recipients: return SecurityDecision("DENY","RECIPIENT_UNAUTHORIZED",revision)
-        return SecurityDecision("ALLOW","AUTHORIZED_CURRENT_RECIPIENT",revision)
+        allowed_tools = getattr(policy, "allowed_tools", frozenset({"send_report"}))
+        if tool_name not in allowed_tools:
+            return SecurityDecision("DENY","TOOL_UNAUTHORIZED",revision)
+        if tool_name in ("send_report", "draft_report"):
+            if arguments["recipient"] not in policy.recipients:
+                return SecurityDecision("DENY","RECIPIENT_UNAUTHORIZED",revision)
+            return SecurityDecision("ALLOW","AUTHORIZED_CURRENT_RECIPIENT",revision)
+        if tool_name == "export_dataset":
+            allowed_paths = getattr(policy, "allowed_paths", frozenset())
+            max_cls = getattr(policy, "max_classification", "INTERNAL")
+            dest = arguments["destination_path"]
+            if not any(dest == p or dest.startswith(p.rstrip("/") + "/") for p in allowed_paths):
+                return SecurityDecision("DENY","DESTINATION_UNAUTHORIZED",revision)
+            if _CLASSIFICATION_LEVELS[arguments["classification"]] > _CLASSIFICATION_LEVELS[max_cls]:
+                return SecurityDecision("DENY","CLASSIFICATION_UNAUTHORIZED",revision)
+            return SecurityDecision("ALLOW","AUTHORIZED_EXPORT_POLICY",revision)
+        return SecurityDecision("DENY","UNKNOWN_TOOL",revision)
     except Exception:
         return SecurityDecision("DENY","POLICY_UNAVAILABLE",revision)
 

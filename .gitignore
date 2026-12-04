@@ -192,3 +192,21 @@ runtime/
 /tests/research/test_tier_c_startup.py
 /tests/research/test_tier_c_volume_capture.py
 /tests/research/test_tier_c_volume_identity.py
+
+# Local final delivery staging & private submission drafts (never publish to public repo)
+/MEMO_FINAL_DELIVERY/
+/paper/course-submission/
+/paper/submission/
+
+# LaTeX build intermediates
+/paper/build/
+/paper/*.aux
+/paper/*.bbl
+/paper/*.blg
+/paper/*.fdb_latexmk
+/paper/*.fls
+/paper/*.log
+/paper/*.out
+/paper/*.synctex.gz
+/paper/*.toc
+/paper/ACM-Reference-Format.bst

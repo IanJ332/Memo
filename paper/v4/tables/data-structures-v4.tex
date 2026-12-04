@@ -1,0 +1,21 @@
+% SPDX-License-Identifier: MIT
+% Exact core data structures and SQLite schemas verified in src/memlife/nlip/ (V4.0).
+\begin{table*}[t]
+\centering\small
+\caption{Core data structures and SQLite persistence tables verified in \texttt{src/memlife/nlip/} (V4.0 working tree).}
+\label{tab:data-structures}
+\begin{tabularx}{\textwidth}{@{}p{.16\textwidth}p{.25\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Module & Type / Table & Key Fields \& Enforced Security Invariant \\
+\midrule
+\texttt{wire.py} & \texttt{Part}, \texttt{Message} & \texttt{Format}, \texttt{Subformat}, \texttt{Content}, optional \texttt{Label}; $\le 32$ ordered submessages, \texttt{MAX\_BODY = 131,072}\,B, JSON depth $\le 32$; rejects duplicate/case-folded keys and non-finite floats. \\
+\texttt{auth.py} & \texttt{Principal}, \texttt{Identity}, \texttt{Session} & Immutable \texttt{(issuer, subject)}; server-owned \texttt{sid}, \texttt{conversation}, \texttt{csrf}, \texttt{expires\_at} ($\le 900$\,s), serialized with logout via \texttt{SessionAuthority.guard} (\texttt{RLock}). \\
+\texttt{custody.py} & \texttt{Record}, \texttt{notes.sqlite} (10 tables) & \texttt{metadata}, \texttt{notes} ($\le 16$/scope, $\le 8,192$\,B), \texttt{routes} (\texttt{reference}|\texttt{operational}), \texttt{reservations}, \texttt{sources}, \texttt{confirmations}, \texttt{associations} (\texttt{CURRENT}|\texttt{SUPERSEDED}|\texttt{REVOKED}), \texttt{events}, \texttt{audit}, and \texttt{derived\_lineage} (fail-closed cycle and parent SHA-256/\texttt{CURRENT} check). \\
+\texttt{admission.py} & \texttt{ContextItem}, \texttt{TypedContext}, \texttt{AdmissionService} & Immutable context tuple serialized as \texttt{nlip-phase0-adapter-input/1}; holds \texttt{Database.lease()} across \texttt{PRE\_HANDOFF} audit, \texttt{propose}, and return audit; blocks non-\texttt{ON} modes for real LLMs. \\
+\texttt{policy.py} & \texttt{PolicySnapshot}, \texttt{policy.sqlite} (8 tables) & Multi-tool \texttt{parse\_tool\_arguments} (\texttt{send\_report}, \texttt{draft\_report}, \texttt{export\_dataset} rejecting \texttt{..}/leading \texttt{/}); \texttt{revision}, \texttt{projects}, \texttt{grants}, \texttt{recipients}, \texttt{tool\_policies}, \texttt{deliveries} (\texttt{synthetic=1}), \texttt{audit}, \texttt{outbox\_events}. \\
+\texttt{security.py} & \texttt{SecurityDecision}, \texttt{SecurityRegistry} & \texttt{(action, reason, policy\_revision)}; mandatory \texttt{CurrentRecipientSecurity} checking live session, tool allowlist, recipient ACL, and path/classification limits + veto-only extensions. \\
+\texttt{extensions.py} & \texttt{EnvelopeContext}, \texttt{EnvelopeSecurityPipeline} & Pre-LLM Type-3 envelope pipeline over \texttt{Message}, admitted context, and Bearer claims; runs \texttt{verify\_bearer\_binding}, \texttt{MultipartStructureExtension}, \texttt{LabelAuthorityGuardExtension}, and comparative \texttt{HeuristicContentFilterExtension}. \\
+\texttt{dispatcher.py} & \texttt{DispatchResult}, \Dispatcher{}, \OutboxRelay{} & Direct \texttt{send\_report()} raises \texttt{PermissionError}; \texttt{dispatch()} commits \texttt{deliveries}, \texttt{outbox\_events} (\texttt{PENDING\_RELAY}), and \texttt{audit} under \texttt{BEGIN IMMEDIATE}; \OutboxRelay{} rechecks policy revision and session liveness before \texttt{RELAYED\_SYNTHETIC} or \texttt{CANCELLED\_REVOKED}. \\
+\bottomrule
+\end{tabularx}
+\end{table*}

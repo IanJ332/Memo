@@ -1,0 +1,17 @@
+% SPDX-License-Identifier: MIT
+% Motivating changed-record example distinguishing retrieval from authority.
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,
+ box/.style={draw=MemoSlate,rounded corners=1.5pt,align=left,inner sep=4pt,font=\small,text width=74mm},
+ arrow/.style={-{Latex[length=1.8mm]},semithick,draw=MemoNavy}]
+\node[box,fill=MemoFillTrusted] (first) at (0,0) {\textbf{1. Initial Attestation.} Host confirms operational record \texttt{route-01} ($r_1$, digest $d_1$) for \texttt{report-project-01}.};
+\node[box,fill=MemoFillUntrusted] (second) at (0,-17) {\textbf{2. Lifecycle Divergence.} Content updates under the same ID ($r_2 \neq r_1$), or the grant is revoked. Retrieval still surfaces stale text.};
+\node[box,fill=MemoFillDecision] (third) at (0,-35) {\textbf{3. Two Independent Host Gates.} Admission withholds mismatched/revoked operational records; Dispatch checks exact proposed arguments against current ACL.};
+\draw[arrow] (first) -- (second);
+\draw[arrow] (second) -- (third);
+\end{tikzpicture}}
+\caption{Motivating changed-record lifecycle. Retrieval relevance survives content mutation or revocation; \System{} separates operational admission from current-policy effect authorization.}
+\Description{Three stacked boxes illustrating initial Host attestation, lifecycle divergence under the same record ID, and two independent Host gates.}
+\label{fig:motivating}
+\end{figure}

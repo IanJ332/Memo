@@ -1,0 +1,69 @@
+% SPDX-License-Identifier: MIT
+% Vector diagram of the MEMO V4.0 control points, derived-lineage custody, and outbox trust boundaries.
+\begin{figure*}[t]
+\centering
+\resizebox{.98\textwidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,
+ box/.style={draw=MemoSlate,rounded corners=1.5pt,align=center,
+  minimum height=8.5mm,font=\small,inner sep=2.2pt},
+ lower/.style={box,fill=MemoFillUntrusted,densely dashed,draw=MemoSlate},
+ trusted/.style={box,fill=MemoFillTrusted,draw=MemoNavy},
+ decision/.style={box,fill=MemoFillDecision,draw=MemoNavy,line width=.8pt},
+ withheld/.style={box,fill=MemoFillWithheld,draw=MemoCrimson,densely dashed},
+ flow/.style={-{Latex[length=1.8mm]},semithick,draw=MemoNavy},
+ state/.style={-{Latex[length=1.8mm]},semithick,densely dashed,draw=MemoTeal},
+ denyflow/.style={-{Latex[length=1.8mm]},semithick,densely dashed,draw=MemoCrimson},
+ tag/.style={font=\scriptsize,align=center,fill=white,inner sep=1.1pt}]
+
+% Lower-trust inputs / model row (above Host Trust Boundary)
+\node[lower,text width=27mm] (client) at (0,24) {NLIP Client\\{\scriptsize(multi-part envelope)}};
+\node[lower,text width=29mm] (memory) at (39,24) {Persisted Memory\\{\scriptsize(notes, routes, summaries)}};
+\node[lower,text width=26mm] (model) at (104,24) {LLM / Adapter\\{\scriptsize(untrusted reasoning)}};
+\node[tag,anchor=west,font=\small\itshape,text=MemoSlate] at (123,24) {Untrusted inputs \& model proposals};
+
+% Host trust boundary
+\draw[semithick,rounded corners=2.5pt,draw=MemoNavy] (-17,11.5) rectangle (184,-42);
+\node[tag,anchor=west,font=\small\bfseries,text=MemoNavy] at (-14,11.5) {Host Trust Boundary};
+
+% Protected dispatcher & outbox sub-boundary
+\draw[dashed,rounded corners=2pt,draw=MemoTeal] (121,5.5) rectangle (181,-38.5);
+\node[tag,anchor=west,font=\small\bfseries,text=MemoTeal] at (123,5.5) {ProtectedDispatcher \& Outbox};
+
+% Row 1 inside Host boundary
+\node[trusted,text width=27mm] (endpoint) at (0,-5) {NLIP Endpoint\\{\scriptsize OAuth/OIDC + Bearer + CSRF}};
+\node[decision,text width=29mm] (admit) at (39,-5) {Memory Admission\\{\scriptsize\texttt{verify\_record} + lineage}};
+\node[decision,text width=27mm] (envpipe) at (73,-5) {Envelope Pipeline\\{\scriptsize Multipart + Label guard}};
+\node[trusted,text width=24mm] (adapter) at (104,-5) {Typed Adapter\\{\scriptsize multi-tool parser}};
+
+% Row 2 inside Host boundary (Custody & Withheld)
+\node[trusted,text width=28mm] (custody) at (36,-27) {Host Custody\\{\scriptsize\texttt{notes.sqlite} + \texttt{lineage}}};
+\node[withheld,text width=32mm] (withheld) at (76,-27) {Withheld / Pre-LLM Deny\\{\scriptsize(\texttt{INACTIVE}, \texttt{STALE\_LINEAGE}, spoof)}};
+
+% Dispatcher + Policy + Outbox components
+\node[decision,text width=25mm] (authorize) at (135,-5) {Type-3 SE Registry\\{\scriptsize\texttt{authorize\_tool\_call}}};
+\node[trusted,text width=24mm] (sink) at (170,-5) {Sink \& Outbox\\{\scriptsize\texttt{deliveries} + \texttt{PENDING}}};
+\node[trusted,text width=25mm,font=\scriptsize] (policy) at (135,-27) {Current PolicyStore\\{\scriptsize\texttt{revision}, ACL, \texttt{tool\_policies}}};
+\node[decision,text width=24mm,font=\scriptsize] (relay) at (170,-27) {\OutboxRelay{}\\{\scriptsize rev.\ recheck $\rightarrow$ Relay/Cancel}};
+
+% Flows
+\draw[flow] (client) -- (endpoint);
+\draw[flow] (memory) -- (admit);
+\draw[flow] (endpoint) -- node[tag,above] {scope} (admit);
+\draw[state] (custody.north) -- ([xshift=-3mm]admit.south);
+\draw[flow] (admit) -- node[tag,above] {ctx} (envpipe);
+\draw[flow] (envpipe) -- node[tag,above] {ok} (adapter);
+\draw[denyflow] ([xshift=6mm]admit.south) |- ([yshift=2mm]withheld.west);
+\draw[denyflow] (envpipe.south) -- (withheld.north);
+\draw[flow] (adapter.north west) to[bend left=14] (model.south west);
+\draw[flow] (model.south east) to[bend left=14] (adapter.north east);
+\draw[flow] (adapter.east) -- node[tag,above] {prop.} (authorize.west);
+\draw[state] (policy.north) -- (authorize.south);
+\draw[flow] (authorize.east) -- node[tag,above,yshift=1.5pt,inner sep=0.8pt] {ALLOW} (sink.west);
+\draw[flow] (sink.south) -- (relay.north);
+\draw[state] (policy.east) -- (relay.west);
+\node[tag,text=MemoTeal] at (152,-36.2) {\texttt{SessionAuthority.guard} + SQLite \texttt{BEGIN IMMEDIATE}};
+\node[tag,text=MemoSlate,anchor=west] at (-14,-39.5) {Abstention, malformed output, or pre-LLM envelope denial terminates before dispatch};
+\end{tikzpicture}}
+\caption{Implemented \System{} V4.0 control points and trust boundaries. Multi-part NLIP messages enter via an OAuth/OIDC + RS256 Bearer endpoint (\S7.2.1). Pre-inference Memory Admission checks Host custody and derived-lineage chains, while \texttt{EnvelopeSecurityPipeline} blocks multipart/label smuggling prior to LLM handoff (\S7.3.1). Proposals pass through \Dispatcher{} and the multi-tool Type-3 \texttt{SecurityRegistry} under a live session guard and SQLite \texttt{BEGIN IMMEDIATE} transaction, followed by \OutboxRelay{} revision revalidation (\S7.2.2--\S7.2.4, \S7.3.2).}
+\Description{Trust-boundary diagram of MEMO V4.0 showing untrusted inputs and LLM above the Host Trust Boundary, separated from NLIP Endpoint, Memory Admission with Host Custody and derived_lineage, EnvelopeSecurityPipeline, Typed Adapter, ProtectedDispatcher with Type-3 SE Registry, PolicyStore, Sink and Outbox, and OutboxRelay.}
+\label{fig:architecture}
+\end{figure*}

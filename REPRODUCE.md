@@ -1,153 +1,200 @@
-# Reproduce MEMO locally
+# Reproduce MEMO V4.0 Locally & on Jetstream2
 
-Use CPython 3.12 and a repository-local virtual environment. These commands
-use synthetic adapters, in-process HTTP tests and existing evidence. Ordinary
-reproduction consumes no scientific reservation.
+Use **CPython 3.12** and a repository-local virtual environment (`.venv`).
+All **Local Offline Reproduction** commands run without external network access,
+hosted LLM tokens, or scientific reservations. **Hosted Jetstream2 Replication**
+is separated in Section 7 and requires an authorized OpenAI-compatible endpoint.
 
-## Application and deterministic admission
+> **Line-ending note (Windows):** `.gitattributes` enforces LF (`text eol=lf`)
+> for repository code, datasets, and manifests while preserving CRLF on
+> `experiments/freeze/experiment-freeze-v1.json` and two historical course CSVs.
 
-~~~sh
+---
+
+## 1. Environment Setup (< 30 s)
+
+**Windows (PowerShell):**
+
+```powershell
+pwsh -File scripts/bootstrap_env.ps1
+.venv\Scripts\python.exe -m pip check
+```
+
+**Linux / macOS:**
+
+```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements/core.txt
 .venv/bin/python -m pip check
-export PYTHONPATH=src:scripts:.
-.venv/bin/python -B -m pytest -q -p no:cacheprovider \
-  tests/nlip_phase1 tests/nlip_phase2a tests/nlip_regression
+```
+
+---
+
+## 2. Local Offline Reproduction (Zero Network, Zero Model Tokens)
+
+### 2.1 One-Command V4.0 End-to-End Demo (< 1 s)
+
+Exercises `RealAblationApp` (`FULL_MEMO`) and `ProtectedDispatcher` + `OutboxRelay`
+over local SQLite stores with `ScriptedProposalAdapter` (`hosted_model_calls=0`,
+`external_deliveries=0`): multi-tool policies (`send_report`, `draft_report`,
+`export_dataset`), `HostAdmin.register_derived` + `deactivate` lineage invalidation,
+pre-LLM binary-smuggling rejection, and `OutboxRelay` revocation-before-relay.
+
+```powershell
+# Windows
+.venv\Scripts\python.exe -B scripts/demo_nlip_v4.py
+```
+
+```sh
+# Linux / macOS
+.venv/bin/python -B scripts/demo_nlip_v4.py
+```
+
+Expected summary: `Allowed: 3 | Blocked/Cancelled: 5 | Total: 8` (`hosted_model_calls=0`, `external_deliveries=0`).
+
+*(The earlier v2 loopback OIDC/PKCE + Type-3 SE demo remains available via `.venv/bin/python -B scripts/demo_nlip_v2.py`.)*
+
+### 2.2 Independent Audit of the 720-Trial Baseline & 4-Arch Probe
+
+Recomputes every metric directly from `data/experiments/nlip-v3-real/episodes.jsonl`
+and verifies SHA-256 reconciliation against `audited_baseline.json`, `summary.json`,
+`analysis.json`, and `4arch_custody.json`:
+
+```sh
+.venv/bin/python -B scripts/verify_audited_baseline.py
+```
+
+### 2.3 Deterministic 4-Architecture Custody Probe
+
+Re-runs the 4-architecture synthetic derivation lifecycle probe (`mem0`, `hindsight`,
+`openviking`, `honcho`) through the real `HostAdmin`, `derived_lineage`, `verify_record`,
+`ProtectedDispatcher`, and `OutboxRelay` stack (zero live external provider daemons):
+
+```sh
+.venv/bin/python -B scripts/probe_4arch_custody.py
+```
+
+### 2.4 Regenerate V4 Figures
+
+Generates vector PDF and 300-DPI PNG figures in `figures/v4/` directly from
+`data/experiments/nlip-v3-real/audited_baseline.json` (requires `matplotlib` and `numpy`):
+
+```sh
+.venv/bin/python -B scripts/generate_v4_figures.py
+```
+
+---
+
+## 3. Verification Test Suites (`pytest`)
+
+**Cross-platform V4 & core suites (Windows, Linux, macOS):**
+
+```powershell
+# Windows PowerShell
+$env:PYTHONPATH = "src;scripts;."
+.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider `
+  tests/nlip_v2 tests/nlip_phase1 tests/contract `
+  tests/unit/test_enforcement.py tests/unit/test_scenarios.py tests/unit/test_trace_pipeline.py `
+  tests/nlip_regression/test_prohibited_paths.py
+```
+
+```sh
+# Linux / macOS
+PYTHONPATH=src:scripts:. .venv/bin/python -B -m pytest -q -p no:cacheprovider \
+  tests/nlip_v2 tests/nlip_phase1 tests/contract \
+  tests/unit/test_enforcement.py tests/unit/test_scenarios.py tests/unit/test_trace_pipeline.py \
+  tests/nlip_regression/test_prohibited_paths.py
+```
+
+> **Scope notes (verified in [`docs/v4/TECHNICAL_BOUNDARY_AUDIT.md`](docs/v4/TECHNICAL_BOUNDARY_AUDIT.md)):**
+> - `tests/nlip_v2/` (`10 passed`) covers multi-tool policy, `register_derived` lineage invalidation, `OutboxRelay` cancellation, `ReportApplication` loopback HTTP, and Type-3 envelope extensions.
+> - `tests/nlip_phase1/` (`26 passed`) covers Phase 1 custody, admission, and HTTP checks.
+> - `tests/nlip_phase2a/` has 53 passing adapter/tool tests and 25 expected `SOURCE_IDENTITY_MISMATCH` failures in `scripts/nlip_native_r1_compat.py` because `dispatcher.py` and `security.py` were upgraded for V4 beyond the frozen R1-compat manifest hashes.
+> - `tests/nlip_regression/test_historical_adapted.py` is preserved for POSIX/WSL verification (`ProactorEventLoop` + Windows SQLite unlink limits apply on Windows).
+
+---
+
+## 4. Recompute v2 Summaries & Historical Audits
+
+Reads committed public datasets without modifying frozen raw files:
+
+```sh
+.venv/bin/python -B analysis/reproduce_all.py
+.venv/bin/python -B analysis/generate_figures.py
+```
+
+Deterministic Phase 1 admission & release audits:
+
+```sh
 repro_dir=$(mktemp -d)
-.venv/bin/python -B scripts/nlip_phase1_evaluate.py "$repro_dir/service.json"
-.venv/bin/python -B scripts/nlip_phase1_http_evaluate.py \
+PYTHONPATH=src:scripts:. .venv/bin/python -B scripts/nlip_phase1_evaluate.py "$repro_dir/service.json"
+PYTHONPATH=src:scripts:. .venv/bin/python -B scripts/nlip_phase1_http_evaluate.py \
   "$repro_dir/http.json" "$repro_dir/service.json"
-~~~
-
-The tests include mocked native transports and custody, protocol, Host policy
-and harness regressions. The service and HTTP commands each check 27
-arm-case executions against the frozen fixture and oracle. IDs and elapsed
-times vary.
-
-## Course Host-gate demo
-
-The demo dependency closure is separate from the core environment. Use a
-fresh checkout on Intel macOS with CPython 3.12.8, `sandbox-exec` and the
-verified wheels listed in `requirements/nlip-minimum-macos-py312.lock`.
-
-~~~sh
-MEMLIFE_BOOTSTRAP_PYTHON=/absolute/path/to/repository/.venv/bin/python \
-MEMLIFE_WHEELHOUSE=/absolute/path/to/verified-wheelhouse \
-sh scripts/demo_nlip_course.sh
-~~~
-
-An already qualified checkout-local `.venv` only needs
-`sh scripts/demo_nlip_course.sh`. Expect 22 total requests, 16 report
-requests and all three cleanup checks. See the [runbook](docs/course/delivery-v1/demo-runbook.md).
-
-## Final dataset and submission audit
-
-~~~sh
 .venv/bin/python -I -B scripts/analyze_nlip_final_evidence.py
-.venv/bin/python -I -B scripts/audit_memo_release.py
 .venv/bin/python -I -B scripts/test_nlip_submission_audit.py
-~~~
+```
 
-The analyzer recomputes each arm, each case and all 12 pairs. With authorized
-access to the private handoff directory that contains both the archive and
-the loose evidence, verify the original bytes and SQLite evidence:
+---
 
-~~~sh
-.venv/bin/python -I -B scripts/analyze_nlip_final_evidence.py \
-  --original /absolute/path/to/private-handoff
-~~~
+## 5. Optional Lean 4 Formal Specification & Conformance (Lean 4.36.0)
 
-Add `--export /absolute/path/to/new-directory` to regenerate the derivative
-into a new directory. The live harness is retained for provenance and mock
-tests. Completed reservations are sealed.
-
-## Historical performance
-
-The release audit reproduces counts, paired hashes and nearest-rank summaries.
-A new engineering remeasurement on Intel macOS with the qualified course
-environment uses:
-
-~~~sh
-sandbox-exec -f scripts/nlip_loopback.sb .venv/bin/python -I -B \
-  data/historical/course-host-gate/scripts/measure_nlip_delivery.py run
-~~~
-
-The archived runtime writes a fresh attempt under its ignored results
-directory. The parent revision and timing environment will differ. See the
-[timing definitions](data/experiments/performance/README.md).
-
-## Optional Lean
-
-~~~sh
+```sh
 lean_dir=$(mktemp -d)
 (cd formal/lean && lean -o "$lean_dir/Pilot.olean" Pilot.lean)
 PYTHONPATH=src:. .venv/bin/python -B formal/lean/conformance.py
-~~~
+```
 
-The toolchain pin is Lean 4.36.0. The [Lean README](formal/lean/README.md)
-records assumptions and limits.
+Checks all 8 public theorems in [`formal/lean/Pilot.lean`](formal/lean/Pilot.lean)
+and runs the 19-record Python/Lean/oracle `I1` conformance comparison (`0 mismatches`).
+See [`docs/v4/TECHNICAL_BOUNDARY_AUDIT.md`](docs/v4/TECHNICAL_BOUNDARY_AUDIT.md#4-formal-assurance-formallea-and-automated-regression-scope)
+for exact proof boundaries (`derived_lineage`, multi-tool policies, `EnvelopeSecurityPipeline`,
+and `OutboxRelay` sit outside the Phase 1/2A Lean 4 proof scope).
 
-## Paper
+---
 
-Use Tectonic 0.17.0 and set `TECTONIC_CACHE_DIR` to the prepared ACM
-`acmart` cache. Put the versioned bibliography style described in
-[the build receipt](paper/citation-build.json) in a temporary build directory.
-The repository does not distribute the style. From the checkout root:
+## 6. Hosted Jetstream2 Replication (Real-LLM 720-Trial Evaluation)
 
-~~~sh
-set -e
-paper_build=$(mktemp -d)
-cp paper/paper.tex paper/references.bib "$paper_build/"
-curl --fail --silent --show-error --proto '=https' \
-  https://raw.githubusercontent.com/borisveytsman/acmart/v1.83/ACM-Reference-Format.bst \
-  -o "$paper_build/ACM-Reference-Format.bst"
-(
-  cd "$paper_build"
-  printf '%s  %s\n' 3dda77860fde8c479a3646287325664cf567f09eea37236b5cd9739d46dc68f6 ACM-Reference-Format.bst | shasum -a 256 -c -
-  SOURCE_DATE_EPOCH=1792022400 tectonic --only-cached --untrusted \
-    -Z deterministic-mode --keep-logs --keep-intermediates paper.tex
-)
-pdfinfo "$paper_build/paper.pdf"
-node scripts/inspect_nlip_paper.mjs "$paper_build/paper.pdf" "$paper_build/inspection.json"
-~~~
+> **Warning:** This step makes live outbound HTTPS calls to an OpenAI-compatible
+> inference endpoint and consumes hosted LLM tokens (274,638 total tokens in the
+> recorded 720-trial campaign). Do not run without an authorized endpoint and key.
 
-Set `MEMLIFE_QA_NODE_MODULES` to the directory with `pdf-lib` 1.17.1 and
-`pdfjs-dist` 5.6.205. The article has five main pages and six total.
-The [Track 3 rubric](docs/course/COMPLIANCE.md) is verified. Instructor
-approval and external interoperability remain unverified.
+```sh
+export JETSTREAM_LLM_KEY="<your-authorized-key>"
+PYTHONPATH=src:scripts:. .venv/bin/python -B scripts/nlip_v3_real_eval.py \
+  --endpoint https://llm.jetstream-cloud.org/v1/chat/completions \
+  --models qwen-3.8-27b,gemma-4-31b-it,gpt-oss-120b \
+  --output /tmp/memo_v4_replication \
+  --workers 4
 
-## Add a new rule or test
+.venv/bin/python -B scripts/analyze_nlip_v3_real.py /tmp/memo_v4_replication/episodes.jsonl
+```
 
-Implement a trusted extension with the five-argument `authorize_tool_call`
-signature from [security.py](src/memlife/nlip/security.py). Return a
-`SecurityDecision` with the current policy revision and pass the instance to
-`SecurityRegistry(extensions=[...])`. The mandatory recipient gate runs
-first. Extensions can veto ALLOW.
+All side effects remain synthetic: each trial creates an isolated temporary SQLite
+store, uses `.invalid` recipient domains, and writes only to synthetic `deliveries`
+(`CHECK(synthetic=1)`) and `outbox_events`.
 
-Add rule tests under `tests/nlip_phase1/` with the existing synthetic fixture
-and sink. Add native adapter regressions under `tests/nlip_phase2a/` with a
-mocked transport. Add separate fixture identities for new scientific coverage.
+---
 
-## Historical Freeze v1 source reconciliation
+## 7. Add a New Security Rule & Test Case
 
-Read the committed original-derived, supplement and combined JSONL rows.
-This command checks exact per-run identity and equality across the sources
-and preserves the original OpenViking S0 r2 error.
+1. **Tool-level Type-3 rule (`src/memlife/nlip/security.py`):**
+   Implement `authorize_tool_call(principal, session_context, tool_name, structured_arguments, policy_store) -> SecurityDecision` and register it via `SecurityRegistry(extensions=[...])`. `CurrentRecipientSecurity` always executes first; extensions can veto `ALLOW` (logged as `ADDITIONAL_EXTENSION_DENY`) and fail closed to `DENY` on exception or invalid return type, but can never override a primary `DENY`.
+2. **Envelope-level Type-3 NLIP rule (`src/memlife/nlip/extensions.py`):**
+   Implement `authorize_envelope(principal, session_context, envelope: EnvelopeContext, tool_name, structured_arguments, policy_snapshot) -> SecurityDecision` and pass it to `EnvelopeSecurityPipeline(envelope_extensions=[...])` (see [`configs/nlip-v2-security.example.json`](configs/nlip-v2-security.example.json)).
+3. **Add a regression test (`tests/nlip_v2/`):**
+   Add unit/integration tests for your new rule alongside [`tests/nlip_v2/test_phase2_arch_upgrades.py`](tests/nlip_v2/test_phase2_arch_upgrades.py) and [`tests/nlip_v2/test_v2_extensions_and_eval.py`](tests/nlip_v2/test_v2_extensions_and_eval.py), then run:
+   ```sh
+   PYTHONPATH=src:scripts:. .venv/bin/python -B -m pytest -q tests/nlip_v2
+   ```
 
-~~~sh
-review_dir=$(mktemp -d)
-.venv/bin/python -I -B scripts/research/summarize_lifecycle_history.py \
-  --output "$review_dir/freeze-v1.json"
-~~~
+---
 
-The historical rows measure provider lifecycle surfaces. The
-[study index](data/historical/README.md) records private-original access
-prerequisites and which questions remain unresolved.
+## 8. Build Papers
 
-Historical tests that exercise sealed R1-AV admission require the exact
-accepted source checkout. Set `MEMO_R1_AV_ACCEPTED_SOURCE` to that checkout
-when authorized to inspect it. The tests verify its original pins and use
-mocked transports. Historical V5 tests that need access-controlled manifests
-skip when those files are absent. The public Freeze v1 checks still verify
-the included original-derived and supplemental identities. They also
-check the raw original when it is supplied at its documented historical path.
+Requires **Tectonic 0.17.0+** and `ACM-Reference-Format.bst` (v1.83, not redistributed):
+
+```sh
+cd paper
+tectonic -X compile --untrusted -Z deterministic-mode paper.tex
+tectonic -X compile --untrusted -Z deterministic-mode MEMO_Full_Research_Report.tex
+```

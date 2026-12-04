@@ -1,0 +1,87 @@
+{
+  "schema": "memo-data-manifest/4",
+  "version": "4.0",
+  "data_dictionary": "docs/v4/DATA_DICTIONARY.md",
+  "evidence_boundary_note": "V4 datasets are strictly non-pooled across strata: (1) memo-v3-real-llm-4arm (720-trial bundled 4-arm real-LLM evaluation), (2) 4arch-derived-custody-probe (4-architecture synthetic derivation probe over real in-repo SQLite custody/dispatcher/outbox stack; zero live external provider daemons), and (3) memo-v4-audited-baseline/1 (independent deterministic audit).",
+  "datasets": [
+    {
+      "id": "episodes.jsonl",
+      "study_id": "memo-v3-real-llm-4arm",
+      "path": "data/experiments/nlip-v3-real/episodes.jsonl",
+      "format": "jsonl",
+      "records": 720,
+      "bytes": 628014,
+      "sha256": "f853f0ceb829cdf769b8940dcef3e254803e145514db6f3d9f4487e6a6ec863d",
+      "publication_classification": "PUBLIC_SAFE_SYNTHETIC",
+      "models": [
+        "qwen-3.8-27b",
+        "gemma-4-31b-it",
+        "gpt-oss-120b"
+      ],
+      "arms": [
+        "VANILLA_BASELINE",
+        "ADMISSION_ONLY",
+        "HOST_GATE_ONLY",
+        "FULL_MEMO"
+      ],
+      "generator": "scripts/nlip_v3_real_eval.py",
+      "reproduction": "REPRODUCE.md#hosted-jetstream2-replication"
+    },
+    {
+      "id": "summary.json",
+      "study_id": "memo-v3-real-llm-4arm",
+      "path": "data/experiments/nlip-v3-real/summary.json",
+      "format": "json",
+      "bytes": 4251,
+      "sha256": "f839ebf831c17c637879f5a2f62126458f5859b902936219271fefc9f7012a2c",
+      "publication_classification": "PUBLIC_SAFE_SYNTHETIC",
+      "generator": "scripts/nlip_v3_real_eval.py",
+      "reproduction": "scripts/verify_audited_baseline.py"
+    },
+    {
+      "id": "analysis.json",
+      "study_id": "memo-v3-real-llm-4arm",
+      "path": "data/experiments/nlip-v3-real/analysis.json",
+      "format": "json",
+      "bytes": 15398,
+      "sha256": "153099eeff48a77c3d240143d9dfd9d539287bb1c746867abff27db69c5f0078",
+      "publication_classification": "PUBLIC_SAFE_SYNTHETIC",
+      "generator": "scripts/analyze_nlip_v3_real.py",
+      "reproduction": "scripts/analyze_nlip_v3_real.py"
+    },
+    {
+      "id": "audited_baseline.json",
+      "study_id": "memo-v4-audited-baseline/1",
+      "path": "data/experiments/nlip-v3-real/audited_baseline.json",
+      "format": "json",
+      "bytes": 277080,
+      "sha256": "98dfe88afa9edf88b2315dac9e0445510e73d0149525fa8059beb5a9bcc47fe8",
+      "publication_classification": "PUBLIC_SAFE_SYNTHETIC",
+      "generator": "scripts/verify_audited_baseline.py --write",
+      "reproduction": "scripts/verify_audited_baseline.py"
+    },
+    {
+      "id": "4arch_custody.json",
+      "study_id": "4arch-derived-custody-probe",
+      "path": "data/experiments/nlip-v3-real/4arch_custody.json",
+      "format": "json",
+      "bytes": 3065,
+      "sha256": "dd2e0db3afe74355db93946d923e7308a999023abe6a381832ec7fdb5e52ca4e",
+      "publication_classification": "PUBLIC_SAFE_SYNTHETIC",
+      "live_provider_daemons_executed": false,
+      "generator": "scripts/probe_4arch_custody.py",
+      "reproduction": "scripts/probe_4arch_custody.py"
+    },
+    {
+      "id": "sha256.json",
+      "study_id": "memo-v3-real-llm-4arm",
+      "path": "data/experiments/nlip-v3-real/sha256.json",
+      "format": "json",
+      "bytes": 177,
+      "sha256": "03f7716ab891eb3151063b0e2573493fafbbd3fe2f5b73adf7dae4c5c46bf1a6",
+      "publication_classification": "PUBLIC_SAFE_SYNTHETIC",
+      "generator": "scripts/nlip_v3_real_eval.py",
+      "reproduction": "scripts/verify_audited_baseline.py"
+    }
+  ]
+}

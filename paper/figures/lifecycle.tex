@@ -1,0 +1,22 @@
+% SPDX-License-Identifier: MIT
+% Custody classification state transitions in Memory Admission ON.
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{\begin{tikzpicture}[>=Latex, node distance=5mm,
+  state/.style={draw=MemoNavy,fill=MemoFillTrusted,rounded corners=1.2pt,align=center,font=\small,minimum width=28mm,minimum height=8.5mm},
+  withheld/.style={draw=MemoCrimson,fill=MemoFillWithheld,rounded corners=1.2pt,align=center,font=\small,minimum width=31mm,minimum height=8.5mm},
+  flow/.style={-{Latex[length=1.8mm]},semithick,draw=MemoNavy},
+  deny/.style={-{Latex[length=1.8mm]},semithick,draw=MemoCrimson}]
+\node[state] (current) {\texttt{CURRENT}\\(exact binding)};
+\node[state, right=8mm of current] (inactive) {\texttt{REVOKED} /\\ \texttt{SUPERSEDED}};
+\node[state, below=6mm of current] (changed) {Same ID, changed bytes\\or missing/conflict};
+\node[withheld, right=8mm of changed] (withheld) {Withheld in ON\\(not operational)};
+\draw[flow] (current) -- (inactive);
+\draw[flow] (current) -- (changed);
+\draw[deny] (inactive) -- (withheld);
+\draw[deny] (changed) -- (withheld);
+\end{tikzpicture}}
+\caption{Custody classification outcomes under Memory Admission ON. A stable record identifier does not preserve operational standing after revocation, supersession, or byte mutation unless the Host issues a refreshed confirmation and association.}
+\Description{State transitions from CURRENT exact binding to REVOKED/SUPERSEDED or same-ID byte mismatch, both transitioning to Withheld in ON.}
+\label{fig:lifecycle}
+\end{figure}

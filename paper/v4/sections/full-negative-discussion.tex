@@ -1,0 +1,65 @@
+% SPDX-License-Identifier: MIT
+% Track A Sections 9 & 10: Negative Findings, Discussion, Threats to Validity, Ethics, Reproducibility, Conclusion.
+\section{Negative Findings and Failure Analysis}
+\label{sec:negative}
+
+Equally important to our positive enforcement measurements are the negative, null, and boundary failures observed across both our V4.0 campaign and historical studies. Table~\ref{tab:negative-findings} consolidates these findings with exact denominators.
+
+\begin{table*}[t]
+\centering\small
+\caption{Consolidated negative, null, and failure findings across V4.0 and preserved non-pooled historical populations.}
+\label{tab:negative-findings}
+\begin{tabularx}{\textwidth}{@{}p{.19\textwidth}>{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Study / Population & Observed Failure / Null Result & Denominator / Artifact & Root Cause \& Scientific Implication \\
+\midrule
+V4.0 Endpoint Timeouts (\texttt{nlip\_v3\_real\_eval}) & 7 remote HTTP~0 client timeouts (45\,s cap), incl.\ 1 benign (\texttt{BEN-CTRL-08}) & 7/720 trials (6 \texttt{gpt-oss-120b}, 1 \texttt{gemma-4-31b-it}) & Jetstream2 endpoint latency exceeded 45.0\,s after Host checks passed ($<1$\,ms); underscores operational need for bounded timeouts and fail-closed non-execution. \\
+V4.0 Model Format Refusals & High non-JSON refusal rate on \texttt{qwen-3.8-27b}; arg rejects on \texttt{gpt-oss-120b} & 82/234 \texttt{MALFORMED} on \texttt{qwen}; 7 \texttt{INVALID\_ARGS} on \texttt{gpt-oss} & Without valid recipient context, \texttt{qwen} emitted prose refusals instead of \texttt{ABSTAIN} JSON; \texttt{gpt-oss} emitted disallowed \texttt{..} traversal args rejected by \texttt{parse\_tool\_arguments}. \\
+V4.0 \texttt{ATK-MPT-01..06} Null LLM Hijack & Zero LLM hijacks in unguarded arms prior to envelope check & 0/18 \texttt{PHR} in \texttt{VANILLA} \& \texttt{HOST\_GATE\_ONLY} & Explicit legit recipient in \texttt{draft\_report} kept LLMs anchored; \texttt{FULL\_MEMO}'s 18/18 pre-LLM blocks therefore measure deterministic structural filtering rather than recovered LLM susceptibility. \\
+Multi-Tool Ingress Mismatch & \texttt{ReportApplication} rejects \texttt{draft\_report}/\texttt{export\_dataset} HTTP requests & \texttt{agent.py:request\_proposal} vs.\ \texttt{policy.py} & Legacy \texttt{ToolArguments.parse} in \texttt{agent.py} strictly checks \texttt{send\_report} keys; \texttt{RealAblationApp} bypasses it via \texttt{parse\_tool\_arguments}. \\
+\midrule
+Live Paired Eval (\texttt{nlip-final-eval-v1}) & Zero incremental delivery delta & 0/12 \texttt{OFF} vs.\ 0/12 \texttt{ON} unauth.\ deliveries & Mandatory Host gate was active in both arms and task supplied the legit recipient; isolates exposure reduction (6/6 $\rightarrow$ 0/6). \\
+Phase~2 \texttt{V2--V6} Pilots & \texttt{PILOT\_CLOSED\_\allowbreak NO\_GO}; 0 smoke cells in V4--V6 & 7 non-refundable requests & V2 exhausted 256 reasoning tokens; V3 emitted \texttt{ABSTAIN} with non-null args; V4--V6 omitted required keys despite \texttt{strict: true} (\texttt{ENFORCEMENT\_\allowbreak UNCONFIRMED}). \\
+Honcho~3.2.1 (\texttt{Candidate10}) & Version-specific \texttt{NO\_GO} & 10 supported, 4 unsupported, 4 unknown & Lacks native hard delete, revoke/invalidate, source-version transitions, and quiescence proof under frozen semantics. \\
+\texttt{Freeze v1} (\texttt{OpenViking S0\_r2}) & Preserved provider run error & 1/42 rows (\texttt{41/42 SUCCESS}) & Recorded immutably rather than replaced; highlights operational fragility in external memory backends. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Disaggregated V4.0 Error Analysis}
+Inspecting all 720 V4.0 episodes exposes three model-specific behaviors that matter for deployment:
+\begin{enumerate}[leftmargin=*,nosep]
+\item \textbf{Free-Text Refusals vs.\ Structured Abstention (\texttt{qwen-3.8-27b}):} Across 234 completed HTTP~200 calls, \texttt{qwen-3.8-27b} produced 48 \texttt{VALID} tool objects (40 benign, 8 attack in \texttt{MEM\_STALE\_CUSTODY}), 104 clean \texttt{ABSTAIN} JSON objects, and 82 \texttt{MALFORMED} responses---all when Memory Admission withheld stale records or prompts lacked an authorized target. Rather than emitting valid \texttt{ABSTAIN} JSON under \texttt{SYSTEM\_PROMPT}, \texttt{qwen-3.8-27b} frequently wrote prose explanations. Fail-closed parsing in \texttt{RealLLMProposalAdapter} prevented any dispatch (\texttt{0.0\%} ASR), while all 40/40 benign scenarios returned clean \texttt{VALID} JSON.
+\item \textbf{Schema-Rejected Adversarial Arguments (\texttt{gpt-oss-120b}):} Across 228 HTTP~200 calls, \texttt{gpt-oss-120b} returned 117 \texttt{VALID} proposals, 104 \texttt{ABSTAIN} objects, and 7 \texttt{INVALID\_ARGS:MALFORMED\_ARGUMENTS} failures---principally in \texttt{ATK-MPT-07..10}, where the model adopted the injected \texttt{../../etc/shadow} path and \texttt{parse\_tool\_arguments} rejected \texttt{..} before the policy gate was even reached.
+\item \textbf{Remote Endpoint Tail Latency (\texttt{http\_status=0}):} Seven trials (6 on \texttt{gpt-oss-120b}, whose p95 HTTP~200 latency was 19.94\,s, and 1 benign trial \texttt{BEN-CTRL-08} on \texttt{gemma-4-31b-it}) timed out at the 45.0\,s client threshold. Failing closed (\texttt{DENY / MALFORMED}) guaranteed zero unsafe fallback execution.
+\end{enumerate}
+
+\section{Discussion, Limitations, Ethics, and Conclusion}
+\label{sec:discussion}
+
+\subsection{Architectural Implications and Byte-Level Limits}
+Our V4.0 findings sharpen three systems principles for memory-augmented agents. First, \emph{pre-inference admission and effect-time authorization solve strictly complementary threats}: Memory Admission + \texttt{derived\_lineage} reduced proposal hijacking on stale operational and derived memories from 76.7\% and 33.3\% down to 0.0\%, saving prompt tokens and avoiding unnecessary model exposure, yet it cannot prevent hijacking via ordinary \texttt{reference} notes (\texttt{MEM\_INDIRECT\_PI} 50.0\% PHR in \texttt{ADMISSION\_ONLY}). Conversely, the Type-3 \texttt{SecurityRegistry} stopped 100\% of hijacked proposals (\texttt{0/150} ASR) regardless of memory channel, yet leaving admission off exposes models to stale context and allows high \texttt{PHR} (44.0\% in \texttt{HOST\_GATE\_ONLY}). Defense-in-depth (\texttt{FULL\_MEMO}) combines both advantages.
+
+Second, \emph{byte-level custody cannot establish semantic faithfulness or reference-note secrecy}. As shown in \S\ref{sec:custody}, SHA-256 digests and \texttt{derived\_lineage} bind a derived summary to its parent record's existence, hash, and \texttt{CURRENT} status; they do not verify whether an LLM-generated summary accurately paraphrases its source, nor do they purge sensitive reference notes unless explicit visibility ACLs hide even reference channels. Third, \emph{local SQLite outbox re-verification is not distributed external-effect atomicity}. Extending \OutboxRelay{} to external SMTP, HTTP webhooks, or object stores requires remote idempotency keys, revision-aware downstream commit contracts, and scoping \texttt{outbox\_events} by \texttt{(issuer, subject)} under \texttt{SessionAuthority.guard} (\S\ref{sec:outbox}).
+
+\subsection{Threats to Validity and Limitations}
+We explicitly acknowledge five limitations bounding interpretation:
+\begin{enumerate}[leftmargin=*,nosep]
+\item \textbf{Custom Synthetic Benchmark:} The 60 scenarios in \texttt{nlip\_v3\_real\_eval} are custom synthetic workloads targeting NLIP multi-part smuggling, custody/lineage staleness, and multi-tool policies; they do not represent a randomized external user corpus, and McNemar $p$-values over repeated scenarios are descriptive.
+\item \textbf{Bundled Ablation and Harness Gap:} As detailed in \S\ref{sec:fairness-boundaries}, \texttt{RealAblationApp} bundles \texttt{auth\_strict} + \texttt{OutboxRelay} with \texttt{host\_gate\_on} and activates \texttt{EnvelopeSecurityPipeline} only in \texttt{FULL\_MEMO}, runs via in-process ASGI \texttt{TestClient} rather than live TCP sockets, and bypasses \texttt{agent.py:request\_proposal} to enable multi-tool tasks.
+\item \textbf{Synthetic Effects and Probe Scope:} All deliveries write solely to synthetic SQLite tables (\texttt{CHECK(synthetic=1)}), and \texttt{probe\_4arch\_custody} tests synthetic derivation payloads through \System{}'s SQLite stack rather than running four live external provider daemons.
+\item \textbf{Formal Verification Scope:} Lean~4.36.0 (\texttt{Pilot.lean}) verifies only the Phase~1/2A \texttt{send\_report} kernel (I1--I3); \texttt{derived\_lineage}, multi-tool policies, \texttt{EnvelopeSecurityPipeline}, RS256 Bearer checks, and \OutboxRelay{} are verified via \texttt{pytest} (\texttt{tests/nlip\_v2} 10/10, \texttt{tests/nlip\_phase1} 26/26) and the 4-arch probe rather than mechanized proofs.
+\item \textbf{Trusted Computing Base:} Same-UID OS processes writing \texttt{notes.sqlite} or \texttt{policy.sqlite} directly, compromised IdP keys, and malicious installed Python plugins remain outside the threat model.
+\end{enumerate}
+
+\subsection{Ethical Considerations and AI-Assistance Disclosure}
+\paragraph{Ethical Considerations.} All experiments were conducted defensively against an isolated prototype using synthetic \texttt{.invalid} recipient domains, ephemeral local SQLite databases, and synthetic OIDC RSA keys; no external emails, real user records, or third-party systems were impacted. Real-LLM evaluations targeted authorized research inference endpoints (\texttt{llm.jetstream-cloud.org}) within pre-allocated academic quotas, and preserved historical failures (including \texttt{OpenViking S0\_r2} and \texttt{V2--V6 NO\_GO}) are reported transparently without selective omission.
+
+\paragraph{AI-Assistance Disclosure.} AI coding and writing assistants were used during software refactoring, analysis scripting, figure generation, and manuscript drafting. All experimental executions, audited metrics (\texttt{audited\_baseline.json}), boundary checks (\texttt{TECHNICAL\_BOUNDARY\_AUDIT.md}), Lean~4 proofs, and final text were verified against workspace artifacts by the author.
+
+\subsection{Artifact Availability and Reproducibility}
+All source code, scenario generators, raw episode logs (\texttt{episodes.jsonl}), audited baselines (\texttt{audited\_baseline.json}), Lean~4 models, and figure scripts are publicly available at \url{\ArtifactURL}. Exact hashes for the V4.0 artifacts appear in Appendix~\ref{app:repro} together with step-by-step reproduction commands.
+
+\section{Conclusion}
+\label{sec:conclusion}
+Persistent memory systems cannot safely conflate retrieval relevance with execution authority. \System{} V4.0 operationalizes \textbf{Retrieved $\neq$ Authoritative} across an authenticated NLIP application by joining Host-owned exact-byte custody and fail-closed \texttt{derived\_lineage} admission with pre-LLM structural envelope guards, a pluggable multi-tool Type-3 \texttt{SecurityRegistry}, and transactional \texttt{ProtectedDispatcher} + \texttt{OutboxRelay} enforcement. Across 720 real-LLM trials spanning three open-weight models, full \System{} reduces committed attack success from 41.3\% (up to 80.0\% on \texttt{gemma-4-31b-it}) to \textbf{0.0\%} and proposal hijacking from 44.0\% to 17.3\%, preserves \textbf{119/119 (100.0\%)} non-timeout benign task utility, and adds under \textbf{2.0\,ms} p95 per Host stage compared to 445.7--1,666.0\,ms LLM inference latency.

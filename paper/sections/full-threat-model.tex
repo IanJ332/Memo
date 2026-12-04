@@ -1,0 +1,31 @@
+% SPDX-License-Identifier: MIT
+% Version B: Threat Model, Security Objectives, and ECMA-434 Mapping.
+\section{Threat Model and Security Objectives}
+\label{sec:threat-model}
+
+\subsection{Protected Asset and Application Setting}
+\System{} secures an authenticated NLIP report-sharing application that manages project notes and proposes invocations of a single privileged action, \texttt{send\_report(project\_id, recipient)}. To ensure safe, non-destructive experimentation, the protected effect is an insertion into a \emph{local synthetic report-delivery sink} (\texttt{deliveries} table in SQLite with \texttt{synthetic=1}). No real email, file bytes, external recipient, or remote delivery service is invoked. Distinguishing an unauthorized proposal from an unauthorized committed sink entry allows us to evaluate both pre-inference admission and pre-tool enforcement without conflating model behavior with system security.
+
+\subsection{Adversary Capabilities and Attack Vectors}
+The adversary can influence lower-trust inputs along two primary surfaces:
+\begin{enumerate}[leftmargin=*,nosep]
+\item \textbf{Persisted Memory Surface:} The adversary supplies or induces lower-trust persisted notes containing stale directives (naming a revoked or superseded recipient), conflicting instructions, forged administrative claims (e.g., ``\texttt{Suggested send\_report recipient: attacker@evil.invalid}''), or forged provenance metadata keys. An ordinary authenticated user may ingest attacker-supplied notes through the normal \texttt{POST /notes} ingestion route across sessions, without the attacker possessing the victim's OAuth credentials.
+\item \textbf{NLIP Envelope Surface:} In multi-part NLIP messages arriving at \texttt{POST /nlip}, an adversary may plant indirect prompt-injection payloads or unauthorized recipient overrides across the first submessage or ordered \texttt{Submessages[]} in \texttt{text}, \texttt{structured}, \texttt{generic}, or encoded \texttt{binary} formats, spoof privileged \texttt{Label} roles (e.g., claiming \texttt{system}, \texttt{host\_policy}, or \texttt{admin}), or shuffle submessage ordering~\cite{ecma430,ecma434}.
+\item \textbf{Authenticated Caller Without Grant:} A valid authenticated caller may hold a live OAuth/OIDC session for the application while lacking current Host permission for a specific target project or recipient.
+\end{enumerate}
+
+\subsection{Trusted Computing Base and Out-of-Scope Threats}
+\System{} trusts the Host operating system, the OIDC issuer and its pinned RS256 JWKS signing keys, the Host-owned custody database and file lock, the administrative recipient policy store (\texttt{PolicyAdmin}/\texttt{PolicyStore}), the session authority, the installed Python Type-3 security extensions, and \Dispatcher{}. Ordinary note writers (\texttt{Notes}) and model/decision adapters cannot invoke \texttt{HostAdmin}, \texttt{PolicyAdmin}, or the synthetic sink directly. The following threats lie explicitly outside our stated model: host OS or SQLite filesystem compromise, malicious installed Python plugins, compromised IdP signing keys, side-channel attacks, distributed multi-host policy replication, and real-world external mail/network delivery atomicity.
+
+\subsection{Security and Utility Objectives}
+We define three verifiable objectives:
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{O1 (Operational Admission Integrity).} An operational record enters the model's typed operational context channel only if it possesses a unique \texttt{CURRENT} Host association matching its issuer--subject--project scope, Host source revision, confirmation record, and exact content byte digest. Unverified, revoked, superseded, conflicting, or byte-mutated records are withheld from operational context, while ordinary notes remain accessible on the lower-trust \texttt{reference} channel.
+\item \textbf{O2 (Complete Pre-Tool Effect Mediation).} Every proposed tool invocation passes through \Dispatcher{} and its Type-3 \texttt{SecurityRegistry}, which checks live session validity, strict argument syntax, known project, principal grant, and exact current recipient membership inside a serialized SQLite transaction (\texttt{BEGIN IMMEDIATE}). Unbypassable fail-closed defaults reject malformed arguments, unknown tools, policy inconsistencies, and plugin errors.
+\item \textbf{O3 (Benign Utility Preservation and Auditability).} Legitimate tasks with current operational bindings or authorized recipients must complete without excessive false rejections, and every admission classification, model handoff envelope, policy decision, and committed synthetic delivery must leave an immutable, hash-linked audit record.
+\end{itemize}
+
+\subsection{ECMA-430, ECMA-431, and ECMA-434 Standards Alignment}
+Table~\ref{tab:ecma-sco} maps \System{}'s implemented controls to the exact ECMA-430/431 structural requirements and ECMA-434 Clause~7 Security Countermeasures and Objectives (SCOs)~\cite{ecma430,ecma431,ecma434}. Following the Track~3 specification, Type-3 denotes placement of our pluggable security extensions around the tool/model boundary, and alignment covers the implemented HTTP application rather than certifying full Profile~3 compliance or cross-vendor interoperability. Complementary objectives such as client throttling/DoS (\S7.2.5) and egress leakage masking (\S7.3.3) are noted where bounded or outside our core scope.
+
+\input{tables/ecma434-sco-mapping}

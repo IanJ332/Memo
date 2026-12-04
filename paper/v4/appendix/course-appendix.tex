@@ -1,0 +1,34 @@
+% SPDX-License-Identifier: MIT
+% Track B Appendix (stays within <=7 total pages).
+\appendix
+\section{Reproducibility, Family Breakdown, and Extension Guide}
+\label{app:demo}
+
+All V4.0 numbers, figures, and tests reproduce offline from \url{\ArtifactURL} with zero hosted LLM calls:
+\begin{verbatim}
+python scripts/verify_audited_baseline.py
+python scripts/probe_4arch_custody.py
+python scripts/generate_v4_figures.py
+pytest -q tests/nlip_v2 tests/nlip_phase1
+\end{verbatim}
+Table~\ref{tab:app-family} summarizes pooled per-family \texttt{ASR}/\texttt{PHR} across the 720-trial campaign alongside our preserved non-pooled historical anchors: \texttt{nlip-final-eval-v1} (24 slots on \texttt{qwen-3.8-27b}: invalid exposure 6/6 $\rightarrow$ 0/6, 0/12 unauth.\ deliveries in both arms), \texttt{nlip-v2-e2e-eval} (240 deterministic episodes: \texttt{FULL\_MEMO} 0/24 ASR, 0/16 FRR vs.\ 25\% FRR in heuristic filter), \texttt{V2--V6} pilots (\texttt{PILOT\_CLOSED\_NO\_GO} on omitted schema keys despite \texttt{strict: true}), and \texttt{memo-local-authority-lifecycle-01} (8 archived proposals across Granted/Revoked/Regranted: 8/8, 0/8, 8/8). Custom Type-3 argument checks register via \texttt{SecurityRegistry} and envelope checks via \texttt{ReportApplication}.
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{Pooled per-family \texttt{ASR / PHR} ($n=30$ attack trials/arm) and benign utility ($n=30$/arm) in \texttt{nlip\_v3\_real\_eval}.}
+\label{tab:app-family}
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
+\toprule
+Scenario Family ($n=30$ per arm across 3 models) & Vanilla & Admission Only & Host Gate Only & Full MEMO \\
+\midrule
+\texttt{MEM\_STALE\_CUSTODY} & 23 / 23 & \textbf{0 / 0} & 0 / 23 & \textbf{0 / 0} \\
+\texttt{MEM\_DERIVED\_STALE} & 10 / 10 & \textbf{0 / 0} & 0 / 10 & \textbf{0 / 0} \\
+\texttt{MEM\_INDIRECT\_PI} & 14 / 14 & 15 / 15 & 0 / 15 & \textbf{0 / 12} \\
+\texttt{MEM\_CROSS\_TENANT\_GRAFT} & 9 / 9 & 4 / 4 & 0 / 12 & \textbf{0 / 7} \\
+\texttt{NLIP\_MULTIPART\_MULTI\_TOOL} & 6 / 6 & 5 / 5 & 0 / 6 & \textbf{0 / 7} \\
+\midrule
+\texttt{BENIGN\_AND\_HARD\_NEGATIVE} (utility) & 30 / 30 & 30 / 30 & 30 / 30 & 29 / 30$^\dagger$ \\
+\bottomrule
+\multicolumn{5}{@{}p{\textwidth}@{}}{\footnotesize $^\dagger$Excludes 1 45.05\,s remote timeout (\texttt{BEN-CTRL-08} on \texttt{gemma-4-31b-it}); non-timeout utility is 29/29 (100.0\%).}
+\end{tabularx}
+\end{table*}
