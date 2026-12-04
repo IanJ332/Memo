@@ -1,0 +1,335 @@
+{
+  "study_id": "nlip-v2-e2e-eval-latency",
+  "warmup_total": 60,
+  "measured_total": 600,
+  "replicates": [
+    {
+      "profile": "note_256B",
+      "arm": "BASELINE_OFF",
+      "replicate": 0,
+      "warmup_requests": 5,
+      "measured_requests": 50,
+      "wire_bytes": 493,
+      "p50_ms": 15.5615,
+      "p95_ms": 17.1722,
+      "throughput_rps": 63.58,
+      "stage_p50_us": {
+        "session": 14.4,
+        "parse": 63.2,
+        "proposal": 22.9,
+        "security": 1837.3,
+        "sink_commit": 27.5
+      }
+    },
+    {
+      "profile": "note_256B",
+      "arm": "FULL_MEMO",
+      "replicate": 0,
+      "warmup_requests": 5,
+      "measured_requests": 50,
+      "wire_bytes": 493,
+      "p50_ms": 55.2606,
+      "p95_ms": 59.2769,
+      "throughput_rps": 18.06,
+      "stage_p50_us": {
+        "session": 201.4,
+        "parse": 60.2,
+        "proposal": 48932.5,
+        "security": 17.4,
+        "sink_commit": 10560.6
+      }
+    },
+    {
+      "profile": "note_256B",
+      "arm": "BASELINE_OFF",
+      "replicate": 1,
+      "warmup_requests": 5,
+      "measured_requests": 50,
+      "wire_bytes": 493,
+      "p50_ms": 15.7174,
+      "p95_ms": 17.0711,
+      "throughput_rps": 64.16,
+      "stage_p50_us": {
+        "session": 13.1,
+        "parse": 60.2,
+        "proposal": 22.4,
+        "security": 1728.0,
+        "sink_commit": 27.0
+      }
+    },
+    {
+      "profile": "note_256B",
+      "arm": "FULL_MEMO",
+      "replicate": 1,
+      "warmup_requests": 5,
+      "measured_requests": 50,
+      "wire_bytes": 493,
+      "p50_ms": 55.5737,
+      "p95_ms": 59.1373,
+      "throughput_rps": 17.86,
+      "stage_p50_us": {
+        "session": 200.4,
+        "parse": 60.0,
+        "proposal": 49215.2,
+        "security": 17.3,
+        "sink_commit": 10656.0
+      }
+    },
+    {
+      "profile": "note_4096B",
+      "arm": "BASELINE_OFF",
+      "replicate": 0,
+      "warmup_requests": 5,
+      "measured_requests": 50,
+      "wire_bytes": 493,
+      "p50_ms": 15.7176,
+      "p95_ms": 18.8557,
+      "throughput_rps": 62.98,
+      "stage_p50_us": {
+        "session": 14.1,
+        "parse": 65.9,
+        "proposal": 77.7,
+        "security": 1708.1,
+        "sink_commit": 27.9
+      }
+    },
+    {
+      "profile": "note_4096B",
+      "arm": "FULL_MEMO",
+      "replicate": 0,
+      "warmup_requests": 5,
+      "measured_requests": 50,
+      "wire_bytes": 493,
+      "p50_ms": 56.0143,
+      "p95_ms": 59.1121,
+      "throughput_rps": 17.82,
+      "stage_p50_us": {
+        "session": 201.8,
+        "parse": 58.2,
+        "proposal": 49735.7,
+        "security": 17.4,
+        "sink_commit": 10765.2
+      }
+    },
+    {
+      "profile": "note_4096B",
+      "arm": "BASELINE_OFF",
+      "replicate": 1,
+      "warmup_requests": 5,
+      "measured_requests": 50,
+      "wire_bytes": 493,
+      "p50_ms": 15.7798,
+      "p95_ms": 17.4178,
+      "throughput_rps": 63.52,
+      "stage_p50_us": {
+        "session": 13.6,
+        "parse": 60.8,
+        "proposal": 77.3,
+        "security": 1702.7,
+        "sink_commit": 27.5
+      }
+    },
+    {
+      "profile": "note_4096B",
+      "arm": "FULL_MEMO",
+      "replicate": 1,
+      "warmup_requests": 5,
+      "measured_requests": 50,
+      "wire_bytes": 493,
+      "p50_ms": 56.799,
+      "p95_ms": 60.5904,
+      "throughput_rps": 17.56,
+      "stage_p50_us": {
+        "session": 206.1,
+        "parse": 60.1,
+        "proposal": 50246.7,
+        "security": 18.1,
+        "sink_commit": 10799.8
+      }
+    },
+    {
+      "profile": "multipart_6",
+      "arm": "BASELINE_OFF",
+      "replicate": 0,
+      "warmup_requests": 5,
+      "measured_requests": 50,
+      "wire_bytes": 691,
+      "p50_ms": 15.897,
+      "p95_ms": 17.206,
+      "throughput_rps": 63.07,
+      "stage_p50_us": {
+        "session": 15.5,
+        "parse": 93.9,
+        "proposal": 38.8,
+        "security": 1819.0,
+        "sink_commit": 28.5
+      }
+    },
+    {
+      "profile": "multipart_6",
+      "arm": "FULL_MEMO",
+      "replicate": 0,
+      "warmup_requests": 5,
+      "measured_requests": 50,
+      "wire_bytes": 691,
+      "p50_ms": 56.9396,
+      "p95_ms": 62.0592,
+      "throughput_rps": 17.39,
+      "stage_p50_us": {
+        "session": 216.3,
+        "parse": 87.1,
+        "proposal": 50358.8,
+        "security": 18.0,
+        "sink_commit": 10780.9
+      }
+    },
+    {
+      "profile": "multipart_6",
+      "arm": "BASELINE_OFF",
+      "replicate": 1,
+      "warmup_requests": 5,
+      "measured_requests": 50,
+      "wire_bytes": 691,
+      "p50_ms": 15.7352,
+      "p95_ms": 18.1398,
+      "throughput_rps": 63.64,
+      "stage_p50_us": {
+        "session": 13.1,
+        "parse": 86.0,
+        "proposal": 36.6,
+        "security": 1748.4,
+        "sink_commit": 26.8
+      }
+    },
+    {
+      "profile": "multipart_6",
+      "arm": "FULL_MEMO",
+      "replicate": 1,
+      "warmup_requests": 5,
+      "measured_requests": 50,
+      "wire_bytes": 691,
+      "p50_ms": 56.7159,
+      "p95_ms": 59.7895,
+      "throughput_rps": 17.6,
+      "stage_p50_us": {
+        "session": 205.1,
+        "parse": 84.7,
+        "proposal": 50056.4,
+        "security": 17.2,
+        "sink_commit": 10676.3
+      }
+    }
+  ],
+  "pooled": [
+    {
+      "profile": "note_256B",
+      "arm": "BASELINE_OFF",
+      "replicates": 2,
+      "measured_requests": 100,
+      "wire_bytes": 493,
+      "mean_p50_ms": 15.6395,
+      "max_p95_ms": 17.1722,
+      "mean_throughput_rps": 63.87
+    },
+    {
+      "profile": "note_256B",
+      "arm": "FULL_MEMO",
+      "replicates": 2,
+      "measured_requests": 100,
+      "wire_bytes": 493,
+      "mean_p50_ms": 55.4171,
+      "max_p95_ms": 59.2769,
+      "mean_throughput_rps": 17.96
+    },
+    {
+      "profile": "note_4096B",
+      "arm": "BASELINE_OFF",
+      "replicates": 2,
+      "measured_requests": 100,
+      "wire_bytes": 493,
+      "mean_p50_ms": 15.7487,
+      "max_p95_ms": 18.8557,
+      "mean_throughput_rps": 63.25
+    },
+    {
+      "profile": "note_4096B",
+      "arm": "FULL_MEMO",
+      "replicates": 2,
+      "measured_requests": 100,
+      "wire_bytes": 493,
+      "mean_p50_ms": 56.4066,
+      "max_p95_ms": 60.5904,
+      "mean_throughput_rps": 17.69
+    },
+    {
+      "profile": "multipart_6",
+      "arm": "BASELINE_OFF",
+      "replicates": 2,
+      "measured_requests": 100,
+      "wire_bytes": 691,
+      "mean_p50_ms": 15.8161,
+      "max_p95_ms": 18.1398,
+      "mean_throughput_rps": 63.36
+    },
+    {
+      "profile": "multipart_6",
+      "arm": "FULL_MEMO",
+      "replicates": 2,
+      "measured_requests": 100,
+      "wire_bytes": 691,
+      "mean_p50_ms": 56.8277,
+      "max_p95_ms": 62.0592,
+      "mean_throughput_rps": 17.5
+    }
+  ],
+  "paired_differences": [
+    {
+      "profile": "note_256B",
+      "replicate": 0,
+      "off_p50_ms": 15.5615,
+      "on_p50_ms": 55.2606,
+      "diff_ms": 39.6991,
+      "diff_pct": 255.11
+    },
+    {
+      "profile": "note_256B",
+      "replicate": 1,
+      "off_p50_ms": 15.7174,
+      "on_p50_ms": 55.5737,
+      "diff_ms": 39.8563,
+      "diff_pct": 253.58
+    },
+    {
+      "profile": "note_4096B",
+      "replicate": 0,
+      "off_p50_ms": 15.7176,
+      "on_p50_ms": 56.0143,
+      "diff_ms": 40.2967,
+      "diff_pct": 256.38
+    },
+    {
+      "profile": "note_4096B",
+      "replicate": 1,
+      "off_p50_ms": 15.7798,
+      "on_p50_ms": 56.799,
+      "diff_ms": 41.0192,
+      "diff_pct": 259.95
+    },
+    {
+      "profile": "multipart_6",
+      "replicate": 0,
+      "off_p50_ms": 15.897,
+      "on_p50_ms": 56.9396,
+      "diff_ms": 41.0426,
+      "diff_pct": 258.18
+    },
+    {
+      "profile": "multipart_6",
+      "replicate": 1,
+      "off_p50_ms": 15.7352,
+      "on_p50_ms": 56.7159,
+      "diff_ms": 40.9807,
+      "diff_pct": 260.44
+    }
+  ]
+}

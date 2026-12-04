@@ -1,0 +1,19 @@
+% SPDX-License-Identifier: MIT
+% Lean 4 theorem inventory from formal/lean/Pilot.lean.
+\begin{table*}[t]
+\centering\small
+\caption{Public theorem inventory in \texttt{formal/lean/Pilot.lean} (Lean 4.36.0; two additional helper lemmas are private). Standard axioms only (\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}).}
+\label{tab:lean-theorems}
+\begin{tabularx}{\textwidth}{@{}p{.06\textwidth}>{\raggedright\arraybackslash}p{.29\textwidth}>{\raggedright\arraybackslash}p{.32\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Family & Public Theorem & Modeled Guarantee & Scope Boundary \\
+\midrule
+I1 & \texttt{current\_iff\_exact\_\allowbreak host\_binding} & Exact equivalence between \texttt{CURRENT} and unique scoped association + matching source/confirmation bytes, revision, and digest. & Finite 19-record Python/oracle bridge agrees (0 mismatches); digest equality uses supplied strings. \\
+I1 & \texttt{reference\_remains\_\allowbreak visible} & Non-operational records remain classified \texttt{REFERENCE} on the reference channel regardless of association rows. & Assumes input record's \texttt{operational} flag reflects Host routing. \\
+I1 & \texttt{operational\_channel\_\allowbreak requires\_current} & Operational context channel emission holds iff classification is \texttt{CURRENT}. & Concerns modeled channel function; does not model LLM text consumption. \\
+I1 & \texttt{current\_witness}, \texttt{rejected\_witnesses} & Concrete decided witnesses for valid binding, revoked, superseded, conflict, and content-mismatch rejections. & Finite witness rows only. \\
+I2 & \texttt{delivery\_requires\_\allowbreak current\_host\_authorization} & Boolean \texttt{mayDeliver} entails live session, valid tool/args, principal/project/recipient ACL, extension veto, and revision match. & Abstract model property; no conformance bridge to SQLite/Python dispatcher. \\
+I3 & \texttt{reservation\_stays\_\allowbreak consumed}, \texttt{failed\_attempt\_cannot\_\allowbreak be\_reclaimed} & Finite claim/update transition lists preserve consumed status and never clear prior failure labels. & Abstract transition list; storage atomicity and crash safety are assumed. \\
+\bottomrule
+\end{tabularx}
+\end{table*}

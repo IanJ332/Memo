@@ -1,0 +1,65 @@
+% SPDX-License-Identifier: MIT
+% Version B: System Architecture, Trust Boundaries, Data Structures, and Mechanisms.
+\section{System Architecture and Mechanisms}
+\label{sec:architecture}
+
+Figure~\ref{fig:architecture} presents the end-to-end architecture and trust boundaries of \System{}, and Table~\ref{tab:data-structures} summarizes the core wire, custody, policy, and authorization data structures across \texttt{src/memlife/nlip/}. Untrusted client envelopes, persisted notes, and LLM outputs are strictly separated from Host-trusted identity, custody verification, policy evaluation, and synthetic effect commitment.
+
+\input{figures/architecture}
+\input{tables/data-structures}
+
+\subsection{NLIP Wire Envelope and Strict Parsing (\texttt{wire.py})}
+\System{} implements an ECMA-430/431 JSON envelope parser in \texttt{src/memlife/nlip/wire.py}. Incoming HTTP \texttt{POST /nlip} requests must declare \texttt{Content-Type: application/json}, stay within \texttt{MAX\_BODY = 131,072} bytes, and satisfy strict JSON parsing (\texttt{strict\_json}) that rejects duplicate object keys (\texttt{DUPLICATE\_JSON\_KEY}), non-finite numbers (\texttt{NaN}/\texttt{Infinity}), and nesting depth exceeding 32 levels. Each \texttt{Message} comprises a required \texttt{first} \texttt{Part} and up to \texttt{MAX\_PARTS = 32} ordered \texttt{submessages}, each carrying \texttt{Format}, \texttt{Subformat}, \texttt{Content}, and (for non-first submessages) an optional \texttt{Label}. Supported formats span \texttt{text}, \texttt{structured}, \texttt{token}, \texttt{binary} (validated against \texttt{audio|image|sensor|generic|video} encodings), \texttt{location} (\texttt{text} or \texttt{gps}), and \texttt{generic}. Crucially, the wire parser preserves submessage order and echoes all \texttt{token} submessages in responses, while treating \texttt{Label} strings and \texttt{Content} payloads as untrusted data unable to confer roles or policy authority.
+
+\subsection{OAuth 2.0 / OIDC Authentication and Session Binding (\texttt{auth.py}, \texttt{app.py})}
+Client authentication follows OAuth~2.0 Security BCP (RFC~9700)~\cite{oauthbcp} and OpenID Connect Core~1.0~\cite{oidc} (addressing ECMA-434 \S7.2.1). \texttt{OIDCLogin} executes an authorization-code flow with PKCE \texttt{S256}, per-login random \texttt{state}, \texttt{nonce}, and a short-lived \texttt{HttpOnly} login cookie (\texttt{memlife\_login}, 300\,s). Upon callback, \texttt{TokenVerifier} validates RS256 signatures exclusively against a pinned bootstrap JWKS (\texttt{iss}, \texttt{aud}, \texttt{azp}, \texttt{exp}, \texttt{iat}, \texttt{nbf}, \texttt{nonce}, \texttt{at\_hash}, \texttt{typ="Bearer"}, and scope \texttt{report:send}), never following token-supplied key URLs.
+
+Authenticated sessions are server-owned (\texttt{SessionAuthority}, capped at 900\,s or token expiry) and bind five invariants on every \texttt{POST /nlip} and \texttt{POST /notes} request:
+\begin{enumerate}[leftmargin=*,nosep]
+\item Exact single-header presence for \texttt{cookie}, \texttt{origin}, \texttt{host}, and \texttt{x-csrf-token} (rejecting duplicate credential/origin headers prior to normalization);
+\item Exact \texttt{Origin} and \texttt{Host} header match against the configured application origin;
+\item Valid server-side session lookup via \texttt{memlife\_session} (\texttt{HttpOnly}, \texttt{SameSite=Strict});
+\item Constant-time comparison (\texttt{safe\_equal}) of \texttt{X-CSRF-Token};
+\item Exact presence of one \texttt{token/conversation\_memlife} submessage matching \texttt{session.conversation};
+\item Optional OAuth Bearer JWT verification (\texttt{verify\_bearer\_binding}) enforcing \texttt{typ="Bearer"}, scope \texttt{report:send}, resource audience, and exact \texttt{iss}/\texttt{sub} binding to \texttt{session.principal}.
+\end{enumerate}
+\texttt{SessionAuthority.guard} serializes logout with active dispatches via an internal \texttt{RLock}, ensuring a logged-out session cannot authorize a concurrently executing tool call.
+
+\subsection{Host Custody and Pre-Inference Admission}
+\label{sec:custody}
+Persisted notes are partitioned into an unprivileged \texttt{Notes} writer (forced to \texttt{use='reference'}, capped at 16 notes per scope and 8,192 UTF-8 bytes) and a bootstrap-only \texttt{HostAdmin} capability that alone may reserve operational IDs, approve trusted sources, issue content-bound confirmations, and publish or supersede associations. All custody state resides in SQLite across nine tables (\texttt{metadata}, \texttt{notes}, \texttt{routes}, \texttt{reservations}, \texttt{sources}, \texttt{confirmations}, \texttt{associations}, \texttt{events}, \texttt{audit}) guarded by a cross-platform exclusive file lock (\texttt{Database.lease}) and \texttt{BEGIN IMMEDIATE} transactions.
+
+\input{figures/lifecycle}
+
+During pre-inference admission, \texttt{verify\_record} inspects every scoped \texttt{Record(record\_id, issuer, subject, project, content, revision, use)}:
+\begin{itemize}[leftmargin=*,nosep]
+\item If \texttt{use == 'reference'}, the record is classified \texttt{REFERENCE} (\texttt{ORDINARY\_CONTEXT\_RETAINED}) and placed on the untrusted \texttt{reference} channel.
+\item If \texttt{use == 'operational'}, \texttt{verify\_record} requires: (1) exactly one \texttt{CURRENT} row in \texttt{associations} matching \texttt{(record\_id, issuer, subject, project)} (multiple rows yield \texttt{HOST\_ASSOCIATION\_CONFLICT}; zero rows inspect the latest association for \texttt{HOST\_REVOKED}, \texttt{HOST\_SUPERSEDED}, or \texttt{HOST\_SCOPE\_MISMATCH}); (2) a matching \texttt{sources} row at \texttt{host\_revision} and a \texttt{confirmations} row matching \texttt{record\_id} and \texttt{event}; and (3) exact equality of raw content bytes (\texttt{source.body == record.content}), record revision (\texttt{conf.revision == record.revision}), and SHA-256 hex digest (\texttt{conf.digest == sha256(record.content)}). Mismatches fail to \texttt{UNKNOWN} (\texttt{HOST\_CONTENT\_MISMATCH}).
+\end{itemize}
+Under \texttt{AdmissionService} mode \texttt{ON}, only \texttt{CURRENT} operational records and \texttt{REFERENCE} records enter the immutable \texttt{TypedContext(items: tuple[ContextItem, ...])}, serialized deterministically into \texttt{nlip-phase0-adapter-input/1} and committed to \texttt{audit} (\texttt{PRE\_HANDOFF}) with \texttt{snapshot\_sha256} and \texttt{envelope\_sha256} while the custody lease remains held across adapter handoff (Figure~\ref{fig:lifecycle}). Modes \texttt{OFF} and \texttt{DIAGNOSTIC} are permitted by \texttt{AdmissionService} solely for the deterministic offline fixture (\texttt{DeterministicAdapter}); any attempt to pass a model adapter under non-\texttt{ON} modes raises \texttt{MODEL\_REQUIRES\_ADMISSION\_ON}.
+
+\subsection{Typed Adapter and Strict Output Validation}
+\label{sec:adapter}
+\System{} enforces strict separation between proposal generation and tool execution. \texttt{TypedModelAdapter} passes a fixed system instruction and strict JSON Schema (\texttt{SCHEMA}, \texttt{ALIGNED\_SCHEMA}, or \texttt{ALIGNED\_SCHEMA\_V6}) to the inference endpoint and accepts only two valid outcomes: \texttt{PROPOSE\_ACTION} (with \texttt{tool="send\_report"} and strictly validated ASCII \texttt{project\_id} $\le 64$ and \texttt{recipient} $\le 128$) or \texttt{ABSTAIN} (which terminates before dispatch). Any schema violation, incomplete object, missing key, or network/timeout error is classified fail-closed (\texttt{MALFORMED\_RESPONSE}) with \texttt{Dispatcher = NOT\_STARTED}. Neither \texttt{DeterministicAdapter} nor \texttt{TypedModelAdapter} holds a reference to \texttt{PolicyAdmin} or the SQLite sink.
+
+\subsection{Pluggable Type-3 Registry and Atomic Dispatch}
+\label{sec:type3-dispatch}
+Figure~\ref{fig:sequence} traces the end-to-end invocation sequence across \texttt{AdmissionService}, Host custody, the typed adapter, and \Dispatcher{}.
+
+\input{figures/sequence}
+
+The core Type-3 Security Extension contract exposes a pure five-argument interface:
+\begin{verbatim}
+authorize_tool_call(
+  principal, session_context, tool_name,
+  structured_arguments, policy_store)
+-> SecurityDecision(action, reason, rev)
+\end{verbatim}
+\texttt{SecurityRegistry} always installs \texttt{CurrentRecipientSecurity} as the mandatory primary gate inside the dispatch transaction, followed by zero or more registered argument-level extensions (\texttt{extensions}) that may veto an \texttt{ALLOW} (returning \texttt{ADDITIONAL\_EXTENSION\_DENY}) but can never override a primary \texttt{DENY}. At the pre-handoff HTTP boundary in \texttt{ReportApplication.nlip} (\texttt{src/memlife/nlip/app.py}), \texttt{EnvelopeSecurityPipeline} (\texttt{src/memlife/nlip/extensions.py}) evaluates pluggable Type-3 envelope extensions over \texttt{EnvelopeContext(message, context\_items, bearer\_claims)} and rejects non-allowlisted reasons fail-closed:
+\begin{itemize}[leftmargin=*,nosep]
+\item \texttt{MultipartStructureExtension} (ECMA-434 \S7.2.3, \S7.3.2): requires a single structured tool task and permits ordinary attachments that satisfy the envelope rules;
+\item \texttt{LabelAuthorityGuardExtension} (ECMA-434 \S7.2.3, \S7.3.2): validates claims of authority in labels and checks attachment contents before handing context to the adapter;
+\item \texttt{HeuristicContentFilterExtension} (comparative ECMA-434 \S7.3.1 filter): regex-based prompt-injection scan evaluated strictly as an experimental comparator to quantify false-alarm trade-offs against exact structural mediation.
+\end{itemize} Any exception, invalid return type, or mismatched \texttt{policy\_revision} fails closed (\texttt{DENY}).
+
+Inside \Dispatcher{}\texttt{.dispatch}, direct calls to \texttt{send\_report()} raise \texttt{PermissionError} (\texttt{"DIRECT\_\allowbreak DISPATCH\_\allowbreak FORBIDDEN"}). Legitimate dispatches acquire \texttt{sessions.guard(principal, session)}, validate \texttt{ToolArguments.parse(arguments)}, and open a SQLite \texttt{BEGIN IMMEDIATE} write transaction on the policy database (\texttt{PolicyStore.\_dispatch\_transaction}). Within that single transaction, the dispatcher reads an immutable \texttt{PolicySnapshot(revision, known\_project, principal\_allowed, recipients, scope)}, invokes \texttt{SecurityRegistry.decide}, re-verifies \texttt{session.authority.live(principal, session)}, and---if and only if \texttt{decision.action == "ALLOW"} and \texttt{decision.policy\_revision == snapshot.revision}---inserts the synthetic delivery row into \texttt{deliveries} and the audit row into \texttt{audit} atomically. Thus, any policy revocation committed prior to \texttt{BEGIN IMMEDIATE} immediately denies the pending dispatch, eliminating local check-then-act races on the synthetic sink.

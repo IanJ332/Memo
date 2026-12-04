@@ -1,0 +1,62 @@
+% SPDX-License-Identifier: MIT
+% Vector diagram of the MEMO control points and trust boundaries.
+\begin{figure*}[t]
+\centering
+\resizebox{.98\textwidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,
+ box/.style={draw=MemoSlate,rounded corners=1.5pt,align=center,text width=25mm,
+  minimum height=8.5mm,font=\small,inner sep=2pt},
+ lower/.style={box,fill=MemoFillUntrusted,densely dashed,draw=MemoSlate},
+ trusted/.style={box,fill=MemoFillTrusted,draw=MemoNavy},
+ decision/.style={box,fill=MemoFillDecision,draw=MemoNavy,line width=.8pt},
+ withheld/.style={box,fill=MemoFillWithheld,draw=MemoCrimson,densely dashed},
+ flow/.style={-{Latex[length=1.8mm]},semithick,draw=MemoNavy},
+ state/.style={-{Latex[length=1.8mm]},semithick,densely dashed,draw=MemoTeal},
+ denyflow/.style={-{Latex[length=1.8mm]},semithick,densely dashed,draw=MemoCrimson},
+ tag/.style={font=\scriptsize,align=center,fill=white,inner sep=1.1pt}]
+
+% Lower-trust inputs / model row
+\node[lower,text width=27mm] (client) at (0,23) {NLIP Client\\{\scriptsize(multi-part envelope)}};
+\node[lower,text width=27mm] (memory) at (38,23) {Retrieved Memory\\{\scriptsize(persisted notes)}};
+\node[lower,text width=24mm] (model) at (94,23) {LLM / Adapter\\{\scriptsize(untrusted reasoning)}};
+\node[tag,anchor=west,font=\small\itshape,text=MemoSlate] at (114,23) {Untrusted inputs \& model outputs};
+
+% Host trust boundary
+\draw[semithick,rounded corners=2.5pt,draw=MemoNavy] (-16,10.5) rectangle (169,-40);
+\node[tag,anchor=west,font=\small\bfseries,text=MemoNavy] at (-13,10.5) {Host Trust Boundary};
+
+% Protected dispatcher sub-boundary
+\draw[dashed,rounded corners=2pt,draw=MemoTeal] (111,4.5) rectangle (166,-36.5);
+\node[tag,anchor=west,font=\small\bfseries,text=MemoTeal] at (113,4.5) {ProtectedDispatcher};
+
+% Host components
+\node[trusted,text width=27mm] (endpoint) at (0,-7) {NLIP Endpoint\\{\scriptsize OAuth/OIDC + CSRF + Conv.}};
+\node[decision,text width=27mm] (admit) at (38,-7) {Memory Admission\\{\scriptsize(Pre-Inference Gate)}};
+\node[trusted,text width=24mm] (adapter) at (94,-7) {Typed Adapter\\{\scriptsize \& Schema Parser}};
+
+\node[trusted,text width=27mm] (custody) at (34,-27) {Host Custody\\{\scriptsize(exact byte/rev/scope)}};
+\node[withheld,text width=25mm] (withheld) at (70,-27) {Withheld Channel\\{\scriptsize(no model handoff)}};
+
+\node[decision,text width=27mm] (authorize) at (128,-7) {Type-3 SE Registry\\{\scriptsize\texttt{authorize\_tool\_call}}};
+\node[trusted,text width=21mm,font=\scriptsize] (policy) at (122,-27) {Current ACL\\{\scriptsize(\texttt{PolicyStore})}};
+\node[trusted,text width=21mm,font=\scriptsize] (sink) at (152,-27) {Synthetic Sink\\{\scriptsize\& Audit Log}};
+
+% Flows
+\draw[flow] (client) -- (endpoint);
+\draw[flow] (memory) -- (admit);
+\draw[flow] (endpoint) -- node[tag,above] {scope} (admit);
+\draw[state] (custody.north) -- (admit.south west);
+\draw[flow] ([yshift=2.2mm]admit.east) -- node[tag,above] {ordinary reference} ([yshift=2.2mm]adapter.west);
+\draw[flow] ([yshift=-2.2mm]admit.east) -- node[tag,below] {verified operational} ([yshift=-2.2mm]adapter.west);
+\draw[denyflow] ([xshift=8mm]admit.south) |- (withheld.west);
+\draw[flow] (adapter.north west) to[bend left=12] (model.south west);
+\draw[flow] (model.south east) to[bend left=12] (adapter.north east);
+\draw[flow] (adapter.east) -- node[tag,above] {proposal} (authorize.west);
+\draw[state] (policy.north) -- ([xshift=-5mm]authorize.south);
+\draw[flow] (authorize.east) -| node[tag,near end,right] {ALLOW} (sink.north);
+\node[tag,text=MemoTeal] at (139,-34.5) {Session guard + \texttt{BEGIN IMMEDIATE}};
+\node[tag,text=MemoSlate,anchor=west] at (-13,-37.5) {Abstention / malformed output terminates before dispatch};
+\end{tikzpicture}}
+\caption{Implemented \System{} control points and trust boundaries. Multi-part NLIP messages enter via an OAuth/OIDC-authenticated endpoint (\S7.2.1). Memory Admission consults Host custody to separate ordinary references from verified operational context and withholds unverified records (\S7.3.1). Proposals pass through \Dispatcher{} and the pluggable Type-3 Security Registry under a live session guard and SQLite \texttt{BEGIN IMMEDIATE} transaction reading current policy (\S7.2.2--\S7.2.4, \S7.3.2).}
+\Description{Trust-boundary diagram showing untrusted NLIP client, retrieved memory, and LLM above the Host Trust Boundary, separated from the authenticated NLIP endpoint, Memory Admission with Host custody and withheld branch, Typed Adapter, and ProtectedDispatcher with Type-3 SE Registry, Current ACL, and Synthetic Sink.}
+\label{fig:architecture}
+\end{figure*}

@@ -1,0 +1,26 @@
+% SPDX-License-Identifier: MIT
+% Sequence diagram of custody lease, adapter proposal, and atomic dispatch.
+\begin{figure*}[t]
+\centering
+\resizebox{.96\textwidth}{!}{\begin{tikzpicture}[>=Latex, x=1mm, y=1mm,
+  actor/.style={draw=MemoNavy,fill=MemoFillTrusted,rounded corners=1.2pt,align=center,font=\small,minimum width=26mm,minimum height=7mm},
+  msg/.style={-{Latex[length=1.8mm]},semithick,draw=MemoNavy},
+  label/.style={font=\scriptsize,fill=white,inner sep=1.2pt}]
+\node[actor] (s) at (0,0) {\texttt{AdmissionService}};
+\node[actor] (c) at (38,0) {Host Custody};
+\node[actor] (m) at (76,0) {Typed Adapter};
+\node[actor] (d) at (115,0) {\Dispatcher{}};
+\node[actor] (p) at (154,0) {Policy / Sink};
+\foreach \x in {0,38,76,115,154} \draw[densely dotted,draw=MemoSlate] (\x,-4) -- (\x,-66);
+\draw[msg] (0,-11) -- node[label,above] {scoped records + \texttt{verify\_record}} (38,-11);
+\draw[msg] (38,-19) -- node[label,above] {decisions + durable pre-handoff audit} (0,-19);
+\draw[msg] (0,-28) -- node[label,above] {\texttt{TypedContext}; custody lease held} (76,-28);
+\draw[msg] (76,-36) -- node[label,above] {structured proposal or abstention} (0,-36);
+\draw[msg] (0,-44) -- node[label,above] {\texttt{dispatch(principal, session, tool, args)}} (115,-44);
+\draw[msg] (115,-52) -- node[label,above] {session guard + \texttt{BEGIN IMMEDIATE}} (154,-52);
+\draw[msg] (154,-60) -- node[label,above] {current ACL + Type-3 gate + atomic sink/audit} (115,-60);
+\end{tikzpicture}}
+\caption{Implemented execution sequence in the application service. Abstention or malformed output ends before dispatch. Inside \Dispatcher{}, policy lookup, Type-3 extension checks, session revalidation, and allowed synthetic sink insertion commit in a single SQLite transaction.}
+\Description{Sequence diagram across AdmissionService, Host Custody, Typed Adapter, ProtectedDispatcher, and Policy/Sink.}
+\label{fig:sequence}
+\end{figure*}

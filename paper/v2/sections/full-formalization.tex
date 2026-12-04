@@ -1,0 +1,38 @@
+% SPDX-License-Identifier: MIT
+% Version B: Formal Lean 4 Model, Finite Conformance, and Assurance Boundaries.
+\section{Formal Lean 4 Model and Finite Conformance}
+\label{sec:formalization}
+
+To verify the internal consistency of our admission predicate, guarded dispatch prerequisites, and single-cell reservation monotonicity, we formalized the core logic in Lean~4.36.0 (\texttt{formal/lean/Pilot.lean}). The specification comprises eight public theorems and two private helper lemmas across three property families (Table~\ref{tab:lean-theorems}), relying exclusively on Lean's standard axioms (\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}).
+
+\input{tables/lean-theorems}
+
+\subsection{Modeled Invariant Families (I1--I3)}
+\paragraph{I1: Exact-Binding Operational Admission.}
+Let $A(r)$ denote the ordered list of \texttt{Association} rows matching record $r$'s \texttt{recordId} and \texttt{(issuer, subject, project)} scope with status \texttt{"CURRENT"}. Theorem \texttt{current\_iff\_exact\_host\_binding} proves that \texttt{classify r rows = .current} holds if and only if:
+\[
+\begin{aligned}
+& r.\mathsf{operational} = \mathsf{true} \;\land\; \exists\, a, s, c.\;
+  \mathsf{currentRows}(r,\mathsf{rows}) = [a] \\
+& \land\; a \in \mathsf{rows} \;\land\; a.\mathsf{source} = \mathsf{some}\;s \\
+& \land\; a.\mathsf{confirmation} = \mathsf{some}\;c \;\land\; s.\mathsf{revision} = a.\mathsf{hostRevision} \\
+& \land\; c.\mathsf{recordId} = r.\mathsf{recordId} \;\land\; c.\mathsf{event} = a.\mathsf{event} \\
+& \land\; s.\mathsf{content} = r.\mathsf{content} \;\land\; c.\mathsf{revision} = r.\mathsf{revision} \\
+& \land\; c.\mathsf{digest} = r.\mathsf{digest}.
+\end{aligned}
+\]
+Note that historical \texttt{REVOKED} or \texttt{SUPERSEDED} tombstones may coexist in \texttt{rows} alongside one unique \texttt{CURRENT} association. Companion theorems prove that non-operational records remain visible on the \texttt{reference} channel (\texttt{reference\_remains\_visible}), that the \texttt{operational} channel opens iff classification is \texttt{.current} (\texttt{operational\_channel\_requires\_current}), and provide concrete decided witnesses for current acceptance and revoked, superseded, duplicate-conflict, and content-mismatch rejections.
+
+\paragraph{I2: Guarded Dispatch Prerequisites.}
+Theorem \texttt{delivery\_requires\_current\_host\_authorization} proves that whenever the modeled Boolean delivery predicate \texttt{mayDeliver} evaluates to \texttt{true}, every represented gate condition holds: live session, \texttt{send\_report} tool match, well-formed arguments, known project, principal grant, exact recipient membership, additional extension approval, and exact equality between the decision revision and the guarded policy snapshot revision.
+
+\paragraph{I3: Monotonic Reservation Transitions.}
+To mirror the non-refundable reservation ledger invariant used in live hosted experiments, theorems \texttt{reservation\_stays\_consumed} and \texttt{failed\_attempt\_cannot\_be\_reclaimed} prove over arbitrary finite sequences of modeled claim and label-update transitions that once a slot reservation is consumed, it never transitions back to absent, and a recorded pre-send failure label cannot be cleared by subsequent claims.
+
+\subsection{Finite Conformance Bridge and Scope Boundaries}
+Figure~\ref{fig:formal-boundary} illustrates the exact assurance boundary. Using \texttt{formal/lean/conformance.py} and the nine-case deterministic fixture (\texttt{E01}--\texttt{E09}), we serialized all 19 record inputs from Python \texttt{ON} execution, evaluated \texttt{Pilot.lean}'s \texttt{classify} function, and compared classification, reason code, and delivery channel against both the Python implementation and the independent fixture oracle: all 19/19 record decisions matched with zero disagreements.
+
+\input{figures/formal-boundary}
+
+\paragraph{Explicit Scope Limits.}
+Finite I1 conformance does not constitute formal verification of the Python interpreter, SQLite locking/WAL behavior, SHA-256 collision resistance, OAuth/JWT cryptography, or LLM behavior. Moreover, families I2 and I3 remain abstract model theorems in \texttt{Pilot.lean} with no automated implementation-conformance bridge to \Dispatcher{} or the reservation SQLite ledger.

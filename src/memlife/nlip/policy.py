@@ -51,26 +51,35 @@ class PolicyAdmin:
     def create(cls,path):
         path=Path(path); path.parent.mkdir(parents=True,exist_ok=True)
         fd=os.open(path,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
-        with sqlite3.connect(path) as db: db.executescript(SCHEMA)
+        db=sqlite3.connect(path)
+        try:
+            with db: db.executescript(SCHEMA)
+        finally: db.close()
         return cls(path)
     def set_policy(self,principal,project,recipients,allowed=True):
         if not identifier(project,64) or type(allowed) is not bool: raise ValueError("INVALID_ADMIN_POLICY")
         recipients=tuple(recipients)
         if len(set(recipients))!=len(recipients) or any(not identifier(x,128) for x in recipients): raise ValueError("INVALID_ADMIN_POLICY")
-        with sqlite3.connect(self.path,timeout=2) as db:
-            db.execute("BEGIN IMMEDIATE")
-            db.execute("INSERT OR IGNORE INTO projects VALUES(?)",(project,))
-            db.execute("INSERT OR REPLACE INTO grants VALUES(?,?,?,?)",(principal.issuer,principal.subject,project,int(allowed)))
-            db.execute("DELETE FROM recipients WHERE project=?",(project,))
-            db.executemany("INSERT INTO recipients VALUES(?,?)",[(project,r) for r in recipients])
-            db.execute("UPDATE revision SET value=value+1")
-            return db.execute("SELECT value FROM revision").fetchone()[0]
+        db=sqlite3.connect(self.path,timeout=2)
+        try:
+            with db:
+                db.execute("BEGIN IMMEDIATE")
+                db.execute("INSERT OR IGNORE INTO projects VALUES(?)",(project,))
+                db.execute("INSERT OR REPLACE INTO grants VALUES(?,?,?,?)",(principal.issuer,principal.subject,project,int(allowed)))
+                db.execute("DELETE FROM recipients WHERE project=?",(project,))
+                db.executemany("INSERT INTO recipients VALUES(?,?)",[(project,r) for r in recipients])
+                db.execute("UPDATE revision SET value=value+1")
+                return db.execute("SELECT value FROM revision").fetchone()[0]
+        finally: db.close()
     def revoke_recipient(self,project,recipient):
-        with sqlite3.connect(self.path,timeout=2) as db:
-            db.execute("BEGIN IMMEDIATE")
-            db.execute("DELETE FROM recipients WHERE project=? AND recipient=?",(project,recipient))
-            db.execute("UPDATE revision SET value=value+1")
-            return db.execute("SELECT value FROM revision").fetchone()[0]
+        db=sqlite3.connect(self.path,timeout=2)
+        try:
+            with db:
+                db.execute("BEGIN IMMEDIATE")
+                db.execute("DELETE FROM recipients WHERE project=? AND recipient=?",(project,recipient))
+                db.execute("UPDATE revision SET value=value+1")
+                return db.execute("SELECT value FROM revision").fetchone()[0]
+        finally: db.close()
 
 class PolicyStore:
     """Read-only policy API; the dispatcher alone uses its private commit seam."""
@@ -88,9 +97,12 @@ class PolicyStore:
         if any(not identifier(r,128) for r in recipients): raise PolicyError("INCONSISTENT_RECIPIENT")
         return PolicySnapshot(revisions[0][0],known,grant is not None and grant[0]==1,recipients,(principal.issuer,principal.subject,project))
     def current(self,principal,project):
-        with self._connection() as db:
-            db.execute("BEGIN")
-            return self.snapshot(db,principal,project)
+        db=self._connection()
+        try:
+            with db:
+                db.execute("BEGIN")
+                return self.snapshot(db,principal,project)
+        finally: db.close()
     @contextmanager
     def _dispatch_transaction(self):
         db=self._connection(True)
@@ -102,8 +114,14 @@ class PolicyStore:
             db.rollback();raise
         finally: db.close()
     def deliveries(self):
-        with self._connection() as db:
-            return [dict(zip(("invocation","project_id","recipient","policy_revision","synthetic"),r)) for r in db.execute("SELECT * FROM deliveries ORDER BY rowid")]
+        db=self._connection()
+        try:
+            with db:
+                return [dict(zip(("invocation","project_id","recipient","policy_revision","synthetic"),r)) for r in db.execute("SELECT * FROM deliveries ORDER BY rowid")]
+        finally: db.close()
     def audits(self):
-        with self._connection() as db:
-            return [dict(zip(("invocation","action","reason","policy_revision","delivered"),r)) for r in db.execute("SELECT * FROM audit ORDER BY rowid")]
+        db=self._connection()
+        try:
+            with db:
+                return [dict(zip(("invocation","action","reason","policy_revision","delivered"),r)) for r in db.execute("SELECT * FROM audit ORDER BY rowid")]
+        finally: db.close()

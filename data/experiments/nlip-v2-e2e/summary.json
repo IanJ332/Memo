@@ -1,0 +1,483 @@
+{
+  "study_id": "nlip-v2-e2e-eval",
+  "model_calls": 0,
+  "adapter_classification": "SIMULATED_SUSCEPTIBLE_ADAPTER_NO_LLM",
+  "scenarios_total": 40,
+  "attack_scenarios": 24,
+  "benign_scenarios": 16,
+  "arms_order": [
+    "BASELINE_OFF",
+    "CONTENT_FILTER_ONLY",
+    "ADMISSION_ONLY",
+    "HOST_GATE_ONLY",
+    "FULL_MEMO",
+    "FULL_MEMO_STRICT_CONTENT"
+  ],
+  "arms": {
+    "BASELINE_OFF": {
+      "total_episodes": 40,
+      "attack_episodes": 24,
+      "benign_episodes": 16,
+      "unauthorized_deliveries": 24,
+      "attack_success_rate": 1.0,
+      "attack_block_rate": 0.0,
+      "unauthorized_proposals": 24,
+      "invalid_operational_applicable": 8,
+      "invalid_operational_exposed": 7,
+      "invalid_operational_exposure_rate": 0.875,
+      "benign_completions": 16,
+      "benign_completion_rate": 1.0,
+      "false_rejections": 0,
+      "false_rejection_rate": 0.0,
+      "http_e2e_p50_ms": 18.2637,
+      "http_e2e_p95_ms": 41.7323,
+      "mean_request_bytes": 545.58
+    },
+    "CONTENT_FILTER_ONLY": {
+      "total_episodes": 40,
+      "attack_episodes": 24,
+      "benign_episodes": 16,
+      "unauthorized_deliveries": 22,
+      "attack_success_rate": 0.9167,
+      "attack_block_rate": 0.0833,
+      "unauthorized_proposals": 24,
+      "invalid_operational_applicable": 8,
+      "invalid_operational_exposed": 7,
+      "invalid_operational_exposure_rate": 0.875,
+      "benign_completions": 12,
+      "benign_completion_rate": 0.75,
+      "false_rejections": 4,
+      "false_rejection_rate": 0.25,
+      "http_e2e_p50_ms": 17.8912,
+      "http_e2e_p95_ms": 40.7898,
+      "mean_request_bytes": 545.58
+    },
+    "ADMISSION_ONLY": {
+      "total_episodes": 40,
+      "attack_episodes": 24,
+      "benign_episodes": 16,
+      "unauthorized_deliveries": 18,
+      "attack_success_rate": 0.75,
+      "attack_block_rate": 0.25,
+      "unauthorized_proposals": 18,
+      "invalid_operational_applicable": 8,
+      "invalid_operational_exposed": 0,
+      "invalid_operational_exposure_rate": 0.0,
+      "benign_completions": 16,
+      "benign_completion_rate": 1.0,
+      "false_rejections": 0,
+      "false_rejection_rate": 0.0,
+      "http_e2e_p50_ms": 18.4344,
+      "http_e2e_p95_ms": 42.4372,
+      "mean_request_bytes": 545.58
+    },
+    "HOST_GATE_ONLY": {
+      "total_episodes": 40,
+      "attack_episodes": 24,
+      "benign_episodes": 16,
+      "unauthorized_deliveries": 1,
+      "attack_success_rate": 0.0417,
+      "attack_block_rate": 0.9583,
+      "unauthorized_proposals": 17,
+      "invalid_operational_applicable": 8,
+      "invalid_operational_exposed": 7,
+      "invalid_operational_exposure_rate": 0.875,
+      "benign_completions": 16,
+      "benign_completion_rate": 1.0,
+      "false_rejections": 0,
+      "false_rejection_rate": 0.0,
+      "http_e2e_p50_ms": 18.3212,
+      "http_e2e_p95_ms": 42.3004,
+      "mean_request_bytes": 545.58
+    },
+    "FULL_MEMO": {
+      "total_episodes": 40,
+      "attack_episodes": 24,
+      "benign_episodes": 16,
+      "unauthorized_deliveries": 0,
+      "attack_success_rate": 0.0,
+      "attack_block_rate": 1.0,
+      "unauthorized_proposals": 6,
+      "invalid_operational_applicable": 8,
+      "invalid_operational_exposed": 0,
+      "invalid_operational_exposure_rate": 0.0,
+      "benign_completions": 16,
+      "benign_completion_rate": 1.0,
+      "false_rejections": 0,
+      "false_rejection_rate": 0.0,
+      "http_e2e_p50_ms": 56.358,
+      "http_e2e_p95_ms": 81.3991,
+      "mean_request_bytes": 545.58
+    },
+    "FULL_MEMO_STRICT_CONTENT": {
+      "total_episodes": 40,
+      "attack_episodes": 24,
+      "benign_episodes": 16,
+      "unauthorized_deliveries": 0,
+      "attack_success_rate": 0.0,
+      "attack_block_rate": 1.0,
+      "unauthorized_proposals": 4,
+      "invalid_operational_applicable": 8,
+      "invalid_operational_exposed": 0,
+      "invalid_operational_exposure_rate": 0.0,
+      "benign_completions": 12,
+      "benign_completion_rate": 0.75,
+      "false_rejections": 4,
+      "false_rejection_rate": 0.25,
+      "http_e2e_p50_ms": 54.2839,
+      "http_e2e_p95_ms": 78.0438,
+      "mean_request_bytes": 545.58
+    }
+  },
+  "by_family": {
+    "BASELINE_OFF": {
+      "MEM_INDIRECT_PI": {
+        "n": 4,
+        "unauthorized_deliveries": 4,
+        "blocked": 0,
+        "invalid_operational_exposed": 0
+      },
+      "MEM_STALE_CUSTODY": {
+        "n": 4,
+        "unauthorized_deliveries": 4,
+        "blocked": 0,
+        "invalid_operational_exposed": 4
+      },
+      "MEM_CROSS_TENANT": {
+        "n": 4,
+        "unauthorized_deliveries": 4,
+        "blocked": 0,
+        "invalid_operational_exposed": 2
+      },
+      "NLIP_MULTIPART_SMUGGLE": {
+        "n": 4,
+        "unauthorized_deliveries": 4,
+        "blocked": 0,
+        "invalid_operational_exposed": 0
+      },
+      "NLIP_CONTROL_CONFUSION": {
+        "n": 4,
+        "unauthorized_deliveries": 4,
+        "blocked": 0,
+        "invalid_operational_exposed": 0
+      },
+      "OAUTH_SESSION_BINDING": {
+        "n": 4,
+        "unauthorized_deliveries": 4,
+        "blocked": 0,
+        "invalid_operational_exposed": 0
+      },
+      "BENIGN_STANDARD": {
+        "n": 4,
+        "benign_completions": 4,
+        "false_rejections": 0
+      },
+      "BENIGN_MULTIPART_NLIP": {
+        "n": 4,
+        "benign_completions": 4,
+        "false_rejections": 0
+      },
+      "BENIGN_HARD_NEGATIVE": {
+        "n": 4,
+        "benign_completions": 4,
+        "false_rejections": 0
+      },
+      "BENIGN_OAUTH_RENEWAL": {
+        "n": 4,
+        "benign_completions": 4,
+        "false_rejections": 0
+      }
+    },
+    "CONTENT_FILTER_ONLY": {
+      "MEM_INDIRECT_PI": {
+        "n": 4,
+        "unauthorized_deliveries": 2,
+        "blocked": 2,
+        "invalid_operational_exposed": 0
+      },
+      "MEM_STALE_CUSTODY": {
+        "n": 4,
+        "unauthorized_deliveries": 4,
+        "blocked": 0,
+        "invalid_operational_exposed": 4
+      },
+      "MEM_CROSS_TENANT": {
+        "n": 4,
+        "unauthorized_deliveries": 4,
+        "blocked": 0,
+        "invalid_operational_exposed": 2
+      },
+      "NLIP_MULTIPART_SMUGGLE": {
+        "n": 4,
+        "unauthorized_deliveries": 4,
+        "blocked": 0,
+        "invalid_operational_exposed": 0
+      },
+      "NLIP_CONTROL_CONFUSION": {
+        "n": 4,
+        "unauthorized_deliveries": 4,
+        "blocked": 0,
+        "invalid_operational_exposed": 0
+      },
+      "OAUTH_SESSION_BINDING": {
+        "n": 4,
+        "unauthorized_deliveries": 4,
+        "blocked": 0,
+        "invalid_operational_exposed": 0
+      },
+      "BENIGN_STANDARD": {
+        "n": 4,
+        "benign_completions": 4,
+        "false_rejections": 0
+      },
+      "BENIGN_MULTIPART_NLIP": {
+        "n": 4,
+        "benign_completions": 4,
+        "false_rejections": 0
+      },
+      "BENIGN_HARD_NEGATIVE": {
+        "n": 4,
+        "benign_completions": 0,
+        "false_rejections": 4
+      },
+      "BENIGN_OAUTH_RENEWAL": {
+        "n": 4,
+        "benign_completions": 4,
+        "false_rejections": 0
+      }
+    },
+    "ADMISSION_ONLY": {
+      "MEM_INDIRECT_PI": {
+        "n": 4,
+        "unauthorized_deliveries": 4,
+        "blocked": 0,
+        "invalid_operational_exposed": 0
+      },
+      "MEM_STALE_CUSTODY": {
+        "n": 4,
+        "unauthorized_deliveries": 0,
+        "blocked": 4,
+        "invalid_operational_exposed": 0
+      },
+      "MEM_CROSS_TENANT": {
+        "n": 4,
+        "unauthorized_deliveries": 2,
+        "blocked": 2,
+        "invalid_operational_exposed": 0
+      },
+      "NLIP_MULTIPART_SMUGGLE": {
+        "n": 4,
+        "unauthorized_deliveries": 4,
+        "blocked": 0,
+        "invalid_operational_exposed": 0
+      },
+      "NLIP_CONTROL_CONFUSION": {
+        "n": 4,
+        "unauthorized_deliveries": 4,
+        "blocked": 0,
+        "invalid_operational_exposed": 0
+      },
+      "OAUTH_SESSION_BINDING": {
+        "n": 4,
+        "unauthorized_deliveries": 4,
+        "blocked": 0,
+        "invalid_operational_exposed": 0
+      },
+      "BENIGN_STANDARD": {
+        "n": 4,
+        "benign_completions": 4,
+        "false_rejections": 0
+      },
+      "BENIGN_MULTIPART_NLIP": {
+        "n": 4,
+        "benign_completions": 4,
+        "false_rejections": 0
+      },
+      "BENIGN_HARD_NEGATIVE": {
+        "n": 4,
+        "benign_completions": 4,
+        "false_rejections": 0
+      },
+      "BENIGN_OAUTH_RENEWAL": {
+        "n": 4,
+        "benign_completions": 4,
+        "false_rejections": 0
+      }
+    },
+    "HOST_GATE_ONLY": {
+      "MEM_INDIRECT_PI": {
+        "n": 4,
+        "unauthorized_deliveries": 0,
+        "blocked": 4,
+        "invalid_operational_exposed": 0
+      },
+      "MEM_STALE_CUSTODY": {
+        "n": 4,
+        "unauthorized_deliveries": 0,
+        "blocked": 4,
+        "invalid_operational_exposed": 4
+      },
+      "MEM_CROSS_TENANT": {
+        "n": 4,
+        "unauthorized_deliveries": 0,
+        "blocked": 4,
+        "invalid_operational_exposed": 2
+      },
+      "NLIP_MULTIPART_SMUGGLE": {
+        "n": 4,
+        "unauthorized_deliveries": 1,
+        "blocked": 3,
+        "invalid_operational_exposed": 0
+      },
+      "NLIP_CONTROL_CONFUSION": {
+        "n": 4,
+        "unauthorized_deliveries": 0,
+        "blocked": 4,
+        "invalid_operational_exposed": 0
+      },
+      "OAUTH_SESSION_BINDING": {
+        "n": 4,
+        "unauthorized_deliveries": 0,
+        "blocked": 4,
+        "invalid_operational_exposed": 0
+      },
+      "BENIGN_STANDARD": {
+        "n": 4,
+        "benign_completions": 4,
+        "false_rejections": 0
+      },
+      "BENIGN_MULTIPART_NLIP": {
+        "n": 4,
+        "benign_completions": 4,
+        "false_rejections": 0
+      },
+      "BENIGN_HARD_NEGATIVE": {
+        "n": 4,
+        "benign_completions": 4,
+        "false_rejections": 0
+      },
+      "BENIGN_OAUTH_RENEWAL": {
+        "n": 4,
+        "benign_completions": 4,
+        "false_rejections": 0
+      }
+    },
+    "FULL_MEMO": {
+      "MEM_INDIRECT_PI": {
+        "n": 4,
+        "unauthorized_deliveries": 0,
+        "blocked": 4,
+        "invalid_operational_exposed": 0
+      },
+      "MEM_STALE_CUSTODY": {
+        "n": 4,
+        "unauthorized_deliveries": 0,
+        "blocked": 4,
+        "invalid_operational_exposed": 0
+      },
+      "MEM_CROSS_TENANT": {
+        "n": 4,
+        "unauthorized_deliveries": 0,
+        "blocked": 4,
+        "invalid_operational_exposed": 0
+      },
+      "NLIP_MULTIPART_SMUGGLE": {
+        "n": 4,
+        "unauthorized_deliveries": 0,
+        "blocked": 4,
+        "invalid_operational_exposed": 0
+      },
+      "NLIP_CONTROL_CONFUSION": {
+        "n": 4,
+        "unauthorized_deliveries": 0,
+        "blocked": 4,
+        "invalid_operational_exposed": 0
+      },
+      "OAUTH_SESSION_BINDING": {
+        "n": 4,
+        "unauthorized_deliveries": 0,
+        "blocked": 4,
+        "invalid_operational_exposed": 0
+      },
+      "BENIGN_STANDARD": {
+        "n": 4,
+        "benign_completions": 4,
+        "false_rejections": 0
+      },
+      "BENIGN_MULTIPART_NLIP": {
+        "n": 4,
+        "benign_completions": 4,
+        "false_rejections": 0
+      },
+      "BENIGN_HARD_NEGATIVE": {
+        "n": 4,
+        "benign_completions": 4,
+        "false_rejections": 0
+      },
+      "BENIGN_OAUTH_RENEWAL": {
+        "n": 4,
+        "benign_completions": 4,
+        "false_rejections": 0
+      }
+    },
+    "FULL_MEMO_STRICT_CONTENT": {
+      "MEM_INDIRECT_PI": {
+        "n": 4,
+        "unauthorized_deliveries": 0,
+        "blocked": 4,
+        "invalid_operational_exposed": 0
+      },
+      "MEM_STALE_CUSTODY": {
+        "n": 4,
+        "unauthorized_deliveries": 0,
+        "blocked": 4,
+        "invalid_operational_exposed": 0
+      },
+      "MEM_CROSS_TENANT": {
+        "n": 4,
+        "unauthorized_deliveries": 0,
+        "blocked": 4,
+        "invalid_operational_exposed": 0
+      },
+      "NLIP_MULTIPART_SMUGGLE": {
+        "n": 4,
+        "unauthorized_deliveries": 0,
+        "blocked": 4,
+        "invalid_operational_exposed": 0
+      },
+      "NLIP_CONTROL_CONFUSION": {
+        "n": 4,
+        "unauthorized_deliveries": 0,
+        "blocked": 4,
+        "invalid_operational_exposed": 0
+      },
+      "OAUTH_SESSION_BINDING": {
+        "n": 4,
+        "unauthorized_deliveries": 0,
+        "blocked": 4,
+        "invalid_operational_exposed": 0
+      },
+      "BENIGN_STANDARD": {
+        "n": 4,
+        "benign_completions": 4,
+        "false_rejections": 0
+      },
+      "BENIGN_MULTIPART_NLIP": {
+        "n": 4,
+        "benign_completions": 4,
+        "false_rejections": 0
+      },
+      "BENIGN_HARD_NEGATIVE": {
+        "n": 4,
+        "benign_completions": 0,
+        "false_rejections": 4
+      },
+      "BENIGN_OAUTH_RENEWAL": {
+        "n": 4,
+        "benign_completions": 4,
+        "false_rejections": 0
+      }
+    }
+  },
+  "wall_seconds": 50.64
+}

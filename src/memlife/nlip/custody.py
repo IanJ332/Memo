@@ -5,7 +5,13 @@ This API split is an application capability boundary, not protection from a
 same-UID process able to open the database, lock file, or construct an admin.
 """
 import contextlib
-import fcntl
+try:
+    import fcntl
+except ImportError:  # Windows fallback; POSIX keeps fcntl.flock.
+    fcntl = None
+    import errno
+    import msvcrt
+    import time
 import hashlib
 import os
 import sqlite3
@@ -59,7 +65,7 @@ class Database:
         fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600); os.close(fd)
         obj = cls(path, store_id)
         try:
-            with sqlite3.connect(path) as db:
+            with contextlib.closing(sqlite3.connect(path)) as db, db:
                 db.executescript(SCHEMA); db.execute('INSERT INTO metadata VALUES(?,0)',(store_id,))
             fd = os.open(obj.lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600); os.close(fd)
         except BaseException:
@@ -67,10 +73,28 @@ class Database:
         return obj
     @contextlib.contextmanager
     def lease(self):
-        with open(self.lock_path, 'rb') as lock:
-            fcntl.flock(lock, fcntl.LOCK_EX)
-            try: yield
-            finally: fcntl.flock(lock, fcntl.LOCK_UN)
+        if fcntl is not None:
+            with open(self.lock_path, 'rb') as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                try: yield
+                finally: fcntl.flock(lock, fcntl.LOCK_UN)
+        else:
+            with open(self.lock_path, 'r+b') as lock:
+                deadline = time.monotonic() + 2
+                while True:
+                    lock.seek(0)
+                    try:
+                        msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+                        break
+                    except OSError as error:
+                        remaining = deadline - time.monotonic()
+                        if error.errno != errno.EACCES or remaining <= 0:
+                            raise
+                        time.sleep(min(0.005, remaining))
+                try: yield
+                finally:
+                    lock.seek(0)
+                    msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
     @contextlib.contextmanager
     def transaction(self):
         db = sqlite3.connect(self.path, timeout=2)

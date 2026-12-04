@@ -1,0 +1,21 @@
+% SPDX-License-Identifier: MIT
+% Exact core data structures and SQLite schemas in src/memlife/nlip/.
+\begin{table*}[t]
+\centering\small
+\caption{Core data structures and SQLite persistence tables verified in \texttt{src/memlife/nlip/}.}
+\label{tab:data-structures}
+\begin{tabularx}{\textwidth}{@{}p{.18\textwidth}p{.24\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Module & Type / Table & Key Fields \& Security Invariant \\
+\midrule
+\texttt{wire.py} & \texttt{Part}, \texttt{Message} & \texttt{Format}, \texttt{Subformat}, \texttt{Content}, optional \texttt{Label}; ordered \texttt{submessages} ($\le 32$), \texttt{MAX\_BODY = 131,072}\,B; rejects duplicate JSON keys and non-finite floats. \\
+\texttt{auth.py} & \texttt{Principal}, \texttt{Identity}, \texttt{Session} & Immutable \texttt{(issuer, subject)}; server-owned \texttt{sid}, \texttt{conversation}, \texttt{csrf}, \texttt{expires\_at} ($\le 900$\,s), serialized by \texttt{SessionAuthority.guard}. \\
+\texttt{custody.py} & \texttt{Record}, SQLite (9 tables) & \texttt{notes}, \texttt{routes} (\texttt{reference}|\texttt{operational}), \texttt{reservations}, \texttt{sources}, \texttt{confirmations}, \texttt{associations} (\texttt{CURRENT}|\texttt{SUPERSEDED}|\texttt{REVOKED}), \texttt{events}, \texttt{audit}, \texttt{metadata}. \\
+\texttt{admission.py} & \texttt{ContextItem}, \texttt{TypedContext} & Immutable tuple of \texttt{(record\_id, channel, content)}; serialized as \texttt{nlip-phase0-adapter-input/1} and committed to \texttt{PRE\_HANDOFF} audit under exclusive file lease. \\
+\texttt{policy.py} & \texttt{ToolArguments}, \texttt{PolicySnapshot}, SQLite (6 tables) & Validated ASCII \texttt{project\_id} ($\le 64$) and \texttt{recipient} ($\le 128$); \texttt{revision}, \texttt{projects}, \texttt{grants}, \texttt{recipients}, \texttt{deliveries} (\texttt{synthetic=1}), \texttt{audit}. \\
+\texttt{security.py} & \texttt{SecurityDecision}, \texttt{SecurityRegistry} & \texttt{(action, reason, policy\_revision)}; mandatory primary \texttt{CurrentRecipientSecurity} + fail-closed secondary argument \texttt{extensions} (veto-only, \texttt{ADDITIONAL\_EXTENSION\_DENY}). \\
+\texttt{extensions.py} & \texttt{EnvelopeContext}, \texttt{EnvelopeSecurityPipeline} & Bundles \texttt{Message}, admitted \texttt{context\_items}, and \texttt{bearer\_claims} pre-handoff in \texttt{app.py}; runs \texttt{verify\_bearer\_binding}, \texttt{MultipartStructureExtension}, \texttt{LabelAuthorityGuardExtension}, and \texttt{HeuristicContentFilterExtension} with allowlisted veto reasons. \\
+\texttt{dispatcher.py} & \texttt{DispatchResult}, \Dispatcher{} & \texttt{(decision, delivered, security\_ns, total\_ns, sink\_ns, invocation)}; commits delivery + audit atomically inside \texttt{BEGIN IMMEDIATE}. \\
+\bottomrule
+\end{tabularx}
+\end{table*}

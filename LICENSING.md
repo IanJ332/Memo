@@ -33,3 +33,14 @@ with existing scoped grants preserved. The single approval can confirm those two
 confirm redistribution of the listed `owner-evidence-release` files and
 MEMO-authored RQ4 annotations and Hindsight patch additions, specify any exclusions, and authorize
 publication of the reviewed export with the approved license.
+
+
+## v2 research release
+
+The existing MIT terms cover the added project-authored defensive application,
+test, analysis, diagrams, report text and presentation. The saved v2 outcome and
+timing records come from a synthetic project study. The public slides contain
+project-authored summaries of those observations. Existing scoped attribution
+and third-party template and font terms continue to apply. The release excludes
+course-administrative files, original captures, installed dependencies, and
+private evidence.

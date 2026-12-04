@@ -1,0 +1,32 @@
+{
+  "schema": "memo-data-candidate-manifest/1",
+  "status": "SAVED_EVIDENCE",
+  "historical_release": "v1.0.0",
+  "historical_release_commit": "f7aa745357178ae717632ee47ab818fc9866f639",
+  "study_id": "nlip-v2-e2e-eval",
+  "source_revision": null,
+  "source_revision_status": "The saved outcomes do not bind an exact executed source commit.",
+  "environment": "Windows loopback HTTP/1.1, SQLite, synthetic OIDC issuer, deterministic adapter",
+  "observations": {
+    "scenarios": 40,
+    "adverse_scenarios": 24,
+    "benign_scenarios": 16,
+    "configuration_bundles": 6,
+    "episodes": 240,
+    "model_calls": 0,
+    "latency_replicate_summaries": 12,
+    "latency_measured_requests": 600,
+    "latency_warmups": 60
+  },
+  "verification": "Recompute the saved outcome summaries with analysis/reproduce_all.py and compare the resulting file digest. Per-request benchmark latencies are unavailable.",
+  "sha256": {
+    "data/experiments/nlip-v2-e2e/episodes.jsonl": "046e97af5338a14ae17e1eaab008bae40fe59c336cd14ae47c143738f2448723",
+    "data/experiments/nlip-v2-e2e/summary.json": "397bf2ef66b41b0a53bd728e45573e2c59b17cd50a0c00c023ba69e9fb812de2",
+    "data/experiments/nlip-v2-e2e/latency_benchmark.json": "ce90cfe7238f0b98f94ba98e1774d669ab53edf9a434a41a64c6398fc67ca838",
+    "analysis/reproduced_summary.json": "bd60ae8941fae19d1d155c27c263196cadf8d8743d5622c6f6deeb2a92046069",
+    "paper/v2/paper.pdf": "c09b29fc71110ef3e6c8afddadd37ed1bbfc57f806221feb5439f6c168fb9ce1",
+    "paper/v2/MEMO_Full_Research_Report.pdf": "e350849ac83e47a14180b33bab129f5b5bc7b5af2ef5fc0a5e6db135b313ef5c",
+    "presentation/MEMO_Presentation.pptx": "5762c20bcf335fc4777450524fabaf27de9f76be97231771a9ae40668d03aca5",
+    "presentation/slides.pdf": "b8f3499acb6568eb4ed6169b156f190e7d3a558a182471892f5433b3cccb71eb"
+  }
+}

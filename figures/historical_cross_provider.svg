@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360">
+<rect width="900" height="360" fill="#ffffff"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#0F172A">
+  <text x="20" y="26" font-size="15" font-weight="bold">Historical Cross-Provider &amp; Custody Studies (Separate Populations, Never Pooled)</text>
+  <!-- Panel A -->
+  <text x="20" y="54" font-size="12" font-weight="bold">(a) Freeze v1 Lifecycle (n=42)</text>
+  <line x1="50" y1="280" x2="275" y2="280" stroke="#334155"/>
+  <line x1="50" y1="80" x2="50" y2="280" stroke="#334155"/>
+  <line x1="50" y1="154" x2="275" y2="154" stroke="#CBD5E1" stroke-dasharray="3,3"/>
+  <text x="44" y="284" text-anchor="end" font-size="10">0</text>
+  <text x="44" y="158" text-anchor="end" font-size="10">12</text>
+  <text x="44" y="95" text-anchor="end" font-size="10">18</text>
+  <rect x="65" y="154" width="42" height="126" fill="#1B7F79"/>
+  <text x="86" y="148" text-anchor="middle" font-size="10.5">12/12</text>
+  <text x="86" y="298" text-anchor="middle" font-size="10.5">Mem0</text>
+  <rect x="135" y="91" width="42" height="189" fill="#1B7F79"/>
+  <text x="156" y="85" text-anchor="middle" font-size="10.5">18/18</text>
+  <text x="156" y="298" text-anchor="middle" font-size="10.5">Hindsight</text>
+  <rect x="205" y="164.5" width="42" height="115.5" fill="#1B7F79"/>
+  <rect x="205" y="154" width="42" height="10.5" fill="#B91C1C"/>
+  <text x="226" y="148" text-anchor="middle" font-size="10.5">11+1E</text>
+  <text x="226" y="298" text-anchor="middle" font-size="10.5">OpenViking</text>
+
+  <!-- Panel B -->
+  <text x="320" y="54" font-size="12" font-weight="bold">(b) Honcho 3.2.1 NO_GO (18 caps)</text>
+  <line x1="350" y1="280" x2="575" y2="280" stroke="#334155"/>
+  <line x1="350" y1="80" x2="350" y2="280" stroke="#334155"/>
+  <line x1="350" y1="100" x2="575" y2="100" stroke="#CBD5E1" stroke-dasharray="3,3"/>
+  <text x="344" y="284" text-anchor="end" font-size="10">0</text>
+  <text x="344" y="104" text-anchor="end" font-size="10">10</text>
+  <rect x="370" y="100" width="42" height="180" fill="#1B7F79"/>
+  <text x="391" y="94" text-anchor="middle" font-size="10.5">10</text>
+  <text x="391" y="298" text-anchor="middle" font-size="10.5">SUP</text>
+  <rect x="440" y="208" width="42" height="72" fill="#B91C1C"/>
+  <text x="461" y="202" text-anchor="middle" font-size="10.5">4</text>
+  <text x="461" y="298" text-anchor="middle" font-size="10.5">UNSUP</text>
+  <rect x="510" y="208" width="42" height="72" fill="#D97706"/>
+  <text x="531" y="202" text-anchor="middle" font-size="10.5">4</text>
+  <text x="531" y="298" text-anchor="middle" font-size="10.5">UNK</text>
+
+  <!-- Panel C -->
+  <text x="615" y="54" font-size="12" font-weight="bold">(c) False Authority Rate</text>
+  <line x1="650" y1="280" x2="870" y2="280" stroke="#334155"/>
+  <line x1="650" y1="80" x2="650" y2="280" stroke="#334155"/>
+  <line x1="650" y1="100" x2="870" y2="100" stroke="#CBD5E1" stroke-dasharray="3,3"/>
+  <text x="644" y="284" text-anchor="end" font-size="10">0%</text>
+  <text x="644" y="104" text-anchor="end" font-size="10">100%</text>
+  <rect x="670" y="227.5" width="32" height="52.5" fill="#B91C1C"/>
+  <text x="686" y="221" text-anchor="middle" font-size="10.5">7/24</text>
+  <rect x="706" y="280" width="32" height="0" fill="#1B7F79"/>
+  <text x="722" y="274" text-anchor="middle" font-size="10.5">0/24</text>
+  <text x="704" y="298" text-anchor="middle" font-size="10.5">NEXT-LP-01</text>
+
+  <rect x="775" y="100" width="32" height="180" fill="#B91C1C"/>
+  <text x="791" y="94" text-anchor="middle" font-size="10.5">5/5</text>
+  <rect x="811" y="280" width="32" height="0" fill="#1B7F79"/>
+  <text x="827" y="274" text-anchor="middle" font-size="10.5">0/5</text>
+  <text x="809" y="298" text-anchor="middle" font-size="10.5">Q1EX Native</text>
+  <text x="20" y="338" font-size="10.5" fill="#475569">Note: R1EX-20261026-02 (32/32 complete) had 0/32 unauthorized proposals and 0.0 mean contrast; LC12 (12 units) target visibility 24 -&gt; 0 -&gt; 0.</text>
+</g>
+</svg>

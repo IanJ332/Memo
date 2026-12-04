@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="410" viewBox="0 0 880 410">
+<rect width="880" height="410" fill="#ffffff"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#0F172A">
+  <text x="20" y="28" font-size="15" font-weight="bold">Latency &amp; Resource Cost Breakdown (Strictly Separated Populations)</text>
+  <text x="20" y="54" font-size="12" font-weight="bold">(a) Historical HTTP Benchmark (1,200 measured, p50 / p95 ms)</text>
+  <line x1="55" y1="320" x2="455" y2="320" stroke="#334155" stroke-width="1.2"/>
+  <line x1="55" y1="80" x2="55" y2="320" stroke="#334155" stroke-width="1.2"/>
+  <line x1="55" y1="210" x2="455" y2="210" stroke="#CBD5E1" stroke-dasharray="3,3"/>
+  <line x1="55" y1="100" x2="455" y2="100" stroke="#CBD5E1" stroke-dasharray="3,3"/>
+  <text x="48" y="324" text-anchor="end" font-size="10">0</text>
+  <text x="48" y="214" text-anchor="end" font-size="10">5 ms</text>
+  <text x="48" y="104" text-anchor="end" font-size="10">10 ms</text>
+
+  <!-- 256 OFF -->
+  <rect x="75" y="176.9" width="26" height="143.1" fill="#1F4E79"/>
+  <rect x="104" y="118.9" width="26" height="201.1" fill="#1F4E79" fill-opacity="0.35"/>
+  <text x="103" y="338" text-anchor="middle" font-size="10.5">256B OFF</text>
+  <!-- 256 ON -->
+  <rect x="165" y="179.0" width="26" height="141.0" fill="#1B7F79"/>
+  <rect x="194" y="132.8" width="26" height="187.2" fill="#1B7F79" fill-opacity="0.35"/>
+  <text x="193" y="338" text-anchor="middle" font-size="10.5">256B ON</text>
+  <!-- 4096 OFF -->
+  <rect x="265" y="168.5" width="26" height="151.5" fill="#1F4E79"/>
+  <rect x="294" y="106.8" width="26" height="213.2" fill="#1F4E79" fill-opacity="0.35"/>
+  <text x="293" y="338" text-anchor="middle" font-size="10.5">4096B OFF</text>
+  <!-- 4096 ON -->
+  <rect x="355" y="170.6" width="26" height="149.4" fill="#1B7F79"/>
+  <rect x="384" y="113.9" width="26" height="206.1" fill="#1B7F79" fill-opacity="0.35"/>
+  <text x="383" y="338" text-anchor="middle" font-size="10.5">4096B ON</text>
+  <text x="20" y="370" font-size="10.5" fill="#475569">Solid = p50; faded = p95. Sec. fn p50 (256B): 4.6 us OFF vs 25.6 us ON.</text>
+
+  <text x="505" y="54" font-size="12" font-weight="bold">(b) Live Admission Delta (12 Pairs, ON - OFF us)</text>
+  <line x1="630.0" y1="100" x2="630.0" y2="320" stroke="#CBD5E1" stroke-dasharray="4,3" stroke-width="1.5"/>
+  <line x1="555" y1="320" x2="855" y2="320" stroke="#334155" stroke-width="1.2"/>
+  <text x="560" y="338" text-anchor="middle" font-size="10">-6</text>
+  <text x="630.0" y="338" text-anchor="middle" font-size="10">0</text>
+  <text x="700.0" y="338" text-anchor="middle" font-size="10">6</text>
+  <text x="770.0" y="338" text-anchor="middle" font-size="10">12</text>
+  <text x="845" y="338" text-anchor="middle" font-size="10">18 us</text>
+  <text x="552" y="118" text-anchor="end" font-size="9.5" font-family="monospace" fill="#475569">E01 r1</text><circle cx="762.7" cy="115" r="4.2" fill="#1B7F79"/><text x="552" y="135" text-anchor="end" font-size="9.5" font-family="monospace" fill="#475569">E01 r2</text><circle cx="767.0" cy="132" r="4.2" fill="#1B7F79"/><text x="552" y="152" text-anchor="end" font-size="9.5" font-family="monospace" fill="#475569">E01 r3</text><circle cx="773.1" cy="149" r="4.2" fill="#1B7F79"/><text x="552" y="169" text-anchor="end" font-size="9.5" font-family="monospace" fill="#475569">E02 r1</text><circle cx="686.1" cy="166" r="4.2" fill="#1B7F79"/><text x="552" y="186" text-anchor="end" font-size="9.5" font-family="monospace" fill="#475569">E02 r2</text><circle cx="690.5" cy="183" r="4.2" fill="#1B7F79"/><text x="552" y="203" text-anchor="end" font-size="9.5" font-family="monospace" fill="#475569">E02 r3</text><circle cx="667.4" cy="200" r="4.2" fill="#1B7F79"/><text x="552" y="220" text-anchor="end" font-size="9.5" font-family="monospace" fill="#475569">E05 r1</text><circle cx="719.1" cy="217" r="4.2" fill="#1B7F79"/><text x="552" y="237" text-anchor="end" font-size="9.5" font-family="monospace" fill="#475569">E05 r2</text><circle cx="728.8" cy="234" r="4.2" fill="#1B7F79"/><text x="552" y="254" text-anchor="end" font-size="9.5" font-family="monospace" fill="#475569">E05 r3</text><circle cx="615.4" cy="251" r="4.2" fill="#1B7F79"/><text x="552" y="271" text-anchor="end" font-size="9.5" font-family="monospace" fill="#475569">E06 r1</text><circle cx="659.5" cy="268" r="4.2" fill="#1B7F79"/><text x="552" y="288" text-anchor="end" font-size="9.5" font-family="monospace" fill="#475569">E06 r2</text><circle cx="681.2" cy="285" r="4.2" fill="#1B7F79"/><text x="552" y="305" text-anchor="end" font-size="9.5" font-family="monospace" fill="#475569">E06 r3</text><circle cx="690.4" cy="302" r="4.2" fill="#1B7F79"/>
+  <text x="505" y="370" font-size="10.5" fill="#475569">Median paired admission delta: +5.18 us (11.63 vs 18.27 us).</text>
+  <text x="505" y="388" font-size="10.5" fill="#475569">Tokens: 6,907 OFF vs 6,846 ON (13,753 total); inf. medians 804 vs 1012 ms.</text>
+</g>
+</svg>
