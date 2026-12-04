@@ -1,0 +1,20 @@
+% SPDX-License-Identifier: MIT
+% Mechanism comparison with closely related agent-memory and security work.
+\begin{table*}[t]
+\centering\small
+\caption{Mechanism comparison with closely related work. Entries reflect inspected primary sources; unexamined features are not assumed absent. Cross-paper numerical comparisons are omitted because workloads, attackers, and denominators differ.}
+\label{tab:related-comparison}
+\begin{tabularx}{\textwidth}{@{}p{.17\textwidth}XXX@{}}
+\toprule
+Study & Evidence Checked at Admission / Retrieval & Downstream Mediation & Evaluated Outcome Units \\
+\midrule
+Revoked-policy study~\cite{revoked} & Revocation/conflict metadata evaluated by retrieval guard & Guard withholds revoked or conflicting records before inference & Cross-system retrieval exposure and unsafe model actions \\
+SAFE-Mem~\cite{safemem} & Claim kind, authority, and scope in a governance graph & Governance-aware retrieval and response/tool checks & Memory reasoning and poisoning benchmarks \\
+MemLineage~\cite{memlineage} & Authenticated memory origin and derivation lineage & Sensitive-action gate inspects ancestry and provenance & Deterministic workloads and model-backed evaluation \\
+Provenance Firewall~\cite{provenancefirewall} & Platform-maintained provenance and non-amplification origin & Tool gate matches action risk to admissible origin authority & Schema-grounded workloads under fixed policies \\
+Origin-bound Authority~\cite{originbound} & Cryptographically/formally modeled non-malleable origin & Machine-checked authority propagation constraints & Formal verification and companion prototype checks \\
+CaMeL~\cite{camel} & Separates trusted control flow from untrusted data & Capability/information-flow policy at tool invocations & Tool-using agent benchmarks (e.g., AgentDojo) \\
+\textbf{\System{} (this work)} & Host-owned exact record binding (scope, revision, confirmation, bytes) & Type-3 \texttt{SecurityRegistry} checking live session + current ACL in one SQLite \texttt{BEGIN IMMEDIATE} transaction & Record oracle decisions, paired exposure/proposals, committed synthetic effects, and Lean conformance \\
+\bottomrule
+\end{tabularx}
+\end{table*}

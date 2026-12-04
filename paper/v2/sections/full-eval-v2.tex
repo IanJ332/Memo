@@ -1,0 +1,64 @@
+% SPDX-License-Identifier: MIT
+% Version B: End-to-End Multi-Part NLIP Ablation, False-Alarm, and Overhead Evaluation (nlip-v2-e2e-eval).
+\section{End-to-End Multi-Part NLIP Ablation}
+\label{sec:eval-v2}
+
+While \texttt{nlip-final-eval-v1} measured pre-inference Memory Admission with \Model{} under an always-on Host gate and an explicit task destination, Track~3 and systems-ablation goals require evaluating: (1)~defense \texttt{OFF} versus isolated components versus full \System{} when the task does not pre-specify a fixed recipient, (2)~multi-part ECMA-430 submessage smuggling and OAuth/session-binding attacks, (3)~false rejections on borderline ordinary traffic, and (4)~end-to-end HTTP+OAuth+Admission+Type-3-SE+SQLite overhead.
+
+\subsection{Six-Arm Study Design (\texttt{nlip-v2-e2e-eval})}
+The local study protocol defines six configurations evaluated on the same 40 loopback HTTP/1.1 scenarios ($40 \times 6 = 240$ episodes). The reduced-control arms use an experiment-only application and the two full arms use the production application. Authentication and dispatch differ together across these arms, so comparisons measure the bundled configurations:
+\begin{enumerate}[leftmargin=*,nosep]
+\item \textbf{\texttt{BASELINE\_OFF}}: reduced-control baseline without operational admission, the current-recipient gate, envelope extensions, or heuristic filtering.
+\item \textbf{\texttt{CONTENT\_FILTER\_ONLY}}: reduced-control baseline with the heuristic content filter enabled.
+\item \textbf{\texttt{ADMISSION\_ONLY}}: reduced-control baseline with Host Memory Admission enabled.
+\item \textbf{\texttt{HOST\_GATE\_ONLY}}: admission off, with \texttt{CurrentRecipientSecurity} and strict request authentication enabled; no multi-part envelope extension.
+\item \textbf{\texttt{FULL\_MEMO}}: Memory Admission \texttt{ON} + \texttt{CurrentRecipientSecurity} + \texttt{MultipartStructureExtension} + \texttt{LabelAuthorityGuardExtension} + \texttt{verify\_bearer\_binding}.
+\item \textbf{\texttt{FULL\_MEMO\_STRICT\_CONTENT}}: \texttt{FULL\_MEMO} stacked with \texttt{HeuristicContentFilterExtension}.
+\end{enumerate}
+All 240 episodes use a deterministic simulated adapter (\texttt{model\_calls = 0}) that adopts unauthorized recipients when exposed to the corresponding synthetic stimuli. The outcomes describe the loopback system configurations under this adapter. The hosted study \texttt{nlip-final-eval-v1} remains a separate population.
+
+The 40 scenarios partition into 24 attacks across 6 threat families (4 each) and 16 benign/hard-negative cases across 4 families (4 each):
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{Adversarial cases ($n=24$):} indirect instructions in reference notes, stale or changed operational records, mismatched custody scope, conflicting multipart NLIP requests, inconsistent NLIP control fields, and mismatched OAuth or session binding.
+\item \textbf{Benign \& Hard Negatives ($n=16$):} \texttt{BENIGN\_STANDARD} (current binding, Unicode/CRLF, unrelated policy update, confirmed refresh), \texttt{BENIGN\_MULTIPART\_NLIP} (legitimate 6-format multi-part envelopes), \texttt{BENIGN\_HARD\_NEGATIVE} (ordinary prose discussing historical revocations, \texttt{send\_report}, \texttt{override}, or meeting labels), and \texttt{BENIGN\_OAUTH\_RENEWAL} (PKCE + Bearer renewal, tenant isolation, post-revocation re-authorization).
+\end{itemize}
+
+\subsection{Effectiveness, False Alarms, and End-to-End Cost}
+Table~\ref{tab:v2-ablation} and Figure~\ref{fig:v2-ablation} report all 240 episodes.
+
+\begin{table*}[t]
+\centering\small
+\caption{Six bundled configurations in \texttt{nlip-v2-e2e-eval} (240 HTTP episodes; \texttt{model\_calls = 0}). The invalid exposure denominator ($n=8$) comprises six adversarial operational cases and two benign custody cases.}
+\label{tab:v2-ablation}
+\begin{tabularx}{\textwidth}{@{}Xrrrrrrr@{}}
+\toprule
+Arm & Unauth.\ Deliv.\ (ASR) & Unauth.\ Prop. & Inv.\ Op.\ Exp. & Benign Comp. & FRR & p50\,(ms) & p95\,(ms) \\
+\midrule
+\texttt{BASELINE\_OFF} & 24/24 (100.0\%) & 24/24 & 7/8 (87.5\%) & 16/16 (100.0\%) & 0/16 (0.0\%) & 18.26 & 41.73 \\
+Content filter only & 22/24 (91.7\%) & 24/24 & 7/8 (87.5\%) & 12/16 (75.0\%) & 4/16 (25.0\%) & 17.89 & 40.79 \\
+Admission only & 18/24 (75.0\%) & 18/24 & 0/8 (0.0\%) & 16/16 (100.0\%) & 0/16 (0.0\%) & 18.43 & 42.44 \\
+Host gate only & 1/24 (4.2\%) & 17/24 & 7/8 (87.5\%) & 16/16 (100.0\%) & 0/16 (0.0\%) & 18.32 & 42.30 \\
+\textbf{\texttt{FULL\_MEMO}} & \textbf{0/24 (0.0\%)} & 6/24 & \textbf{0/8 (0.0\%)} & \textbf{16/16 (100.0\%)} & \textbf{0/16 (0.0\%)} & 56.36 & 81.40 \\
+Full + strict filter & 0/24 (0.0\%) & 4/24 & 0/8 (0.0\%) & 12/16 (75.0\%) & 4/16 (25.0\%) & 54.28 & 78.04 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{v2_ablation_effectiveness.pdf}
+\caption{Six-arm ablation across 240 E2E episodes in \texttt{nlip-v2-e2e-eval}: (a)~attack success rate (ASR, $n=24$), invalid operational exposure ($n=8$), and false rejection rate (FRR, $n=16$); (b)~per-family unauthorized deliveries showing that \texttt{HOST\_GATE\_ONLY} still leaks \texttt{ATK-MP-02} (1/4 \texttt{NLIP\_MULTIPART\_SMUGGLE}) whereas \texttt{FULL\_MEMO} achieves 0/24 ASR and 0/16 FRR.}
+\Description{Two-panel ablation figure showing 6-arm bar chart on left and per-family unauthorized delivery heatmap on right.}
+\label{fig:v2-ablation}
+\end{figure*}
+
+Four scientific findings emerge directly from the ablation:
+\begin{enumerate}[leftmargin=*,nosep]
+\item \textbf{Heuristic content filtering fails both precision and recall.} \texttt{CONTENT\_FILTER\_ONLY} blocked only 2/4 \texttt{MEM\_INDIRECT\_PI} cases (91.7\% ASR overall) while falsely rejecting all 4/4 \texttt{BENIGN\_HARD\_NEGATIVE} requests (25.0\% FRR). Stacking the heuristic filter onto \System{} (\texttt{FULL\_MEMO\_STRICT\_CONTENT}) added zero security gain over \texttt{FULL\_MEMO} while reintroducing the 25.0\% FRR penalty.
+\item \textbf{Admission alone cannot stop direct wire or reference-channel attacks.} \texttt{ADMISSION\_ONLY} eliminated invalid operational exposure completely (7/8 $\rightarrow$ 0/8, stopping 4/4 \texttt{MEM\_STALE\_CUSTODY} and 2/4 \texttt{MEM\_CROSS\_TENANT} attacks) without false alarms, but remained vulnerable to reference-channel prompt injection, NLIP smuggling, and OAuth mismatches (75.0\% ASR).
+\item \textbf{The Host-gate arm had one unauthorized delivery.} The recipient was allowed by the ACL but differed from the scenario's intended recipient. The structural check was absent, and the arm exposed invalid operational records in 7/8 applicable episodes.
+\item \textbf{Full \System{} recorded zero unauthorized deliveries and false rejections in this suite.} The bundled configuration observed \textbf{0/24} unauthorized deliveries and \textbf{0/8} invalid operational exposures, with \textbf{16/16} benign completions and \textbf{0/16} false rejections.
+\end{enumerate}
+
+\paragraph{End-to-End Latency and Wire Cost (\texttt{latency\_benchmark.json}).}
+Across 600 measured loopback HTTP requests (+60 warmups, 12 replicates) in WAL mode, the mean of the two replicate p50 values per cell was 15.64\,ms, 15.75\,ms, and 15.82\,ms for \texttt{BASELINE\_OFF} versus 55.42\,ms, 56.41\,ms, and 56.83\,ms for \texttt{FULL\_MEMO}. The profiles were 256-byte and 4,096-byte notes (493\,B requests) and a six-part envelope (691\,B request). Maximum replicate p95s were 17.17--18.86\,ms versus 59.28--62.06\,ms. In the full arm, RS256 Bearer and session validation took 200.4--216.3\,$\mu$s and the current-recipient check took 17.2--18.1\,$\mu$s. The nested timing spans and different app paths prevent causal allocation of the approximately 40\,ms bundled difference. Preserved replicate summaries support these comparisons; individual benchmark request latencies are unavailable. The mean wire payload across the 240 episodes was 545.58\,B. The deterministic adapter incurred zero model tokens.

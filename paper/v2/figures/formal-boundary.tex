@@ -1,0 +1,20 @@
+% SPDX-License-Identifier: MIT
+% Formal Lean 4 assurance boundary vs finite Python conformance.
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{\begin{tikzpicture}[x=1mm,y=1mm,
+ b/.style={draw=MemoNavy,rounded corners=1.2pt,align=center,minimum width=26mm,
+  inner sep=3.2pt,font=\small,fill=MemoFillTrusted},
+ a/.style={-{Latex[length=1.6mm]},semithick,draw=MemoNavy}]
+\node[b,fill=MemoFillDecision] (lean) at (0,0) {Lean 4.36.0 Rules\\I1--I3 Theorems};
+\node[b] (python) at (32,0) {Python ON\\Admission};
+\node[b] (oracle) at (64,0) {Independent\\Fixture Oracle};
+\node[b,fill=MemoFillUntrusted,draw=MemoSlate,minimum width=86mm] (match) at (32,-16) {Finite Conformance Bridge: I1 only (19 records, 0 disagreements)};
+\draw[a] (lean.south) -- (lean.south |- match.north);
+\draw[a] (python.south) -- (match.north);
+\draw[a] (oracle.south) -- (oracle.south |- match.north);
+\end{tikzpicture}}
+\caption{Formal assurance boundary. Lean proofs establish I1--I3 over modeled state; the finite conformance check tests I1 across 19 fixture records. Python runtime, SQLite locking, cryptography, and LLM reasoning lie outside the formal proof.}
+\Description{Diagram showing Lean 4 rules I1-I3, Python ON admission, and independent fixture oracle converging on a 19-record finite conformance bridge for I1 only.}
+\label{fig:formal-boundary}
+\end{figure}

@@ -1,5 +1,24 @@
+# Ensure deterministic LF hashes across Windows/POSIX for code, data, docs, and manifests.
+*.py text eol=lf
+*.sh text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.csv text eol=lf
+*.txt text eol=lf
+*.md text eol=lf
+*.tex text eol=lf
+*.bib text eol=lf
+*.mmd text eol=lf
+*.svg text eol=lf
+*.lean text eol=lf
+*.cff text eol=lf
+
 # Freeze v1's authoritative SHA-256 is over CRLF bytes on every platform.
 experiments/freeze/experiment-freeze-v1.json text eol=crlf
+# Historical course delivery CSVs retain their original CRLF bytes.
+docs/course/delivery-v1/claims-evidence.csv text eol=crlf
+docs/course/delivery-v1/qualification/claims-evidence.csv text eol=crlf
 
 # Candidate10's frozen transfer validator compares these working-tree bytes.
 experiments/acceptance/phase08b1-honcho-v3.2.1-static-audit.json text eol=lf

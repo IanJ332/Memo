@@ -1,0 +1,13 @@
+% SPDX-License-Identifier: MIT
+% Compact Appendix for Version A (stays within <= 7 total pages including References).
+\appendix
+\section{Runnable Demonstration and Rule Extension}
+\label{app:demo}
+The following offline checks verify recorded evidence and rebuild figures without hosted LLM calls. Activate the Python 3.12 virtual environment before installing dependencies:
+\begin{verbatim}
+python -m venv .venv
+pip install -r requirements/core.txt
+python -B analysis/reproduce_all.py
+python -B analysis/generate_figures.py
+\end{verbatim}
+Register custom argument rules in \texttt{SecurityRegistry} and custom envelope rules in \texttt{EnvelopeSecurityPipeline}. Each returns a \texttt{SecurityDecision}. The mandatory recipient check runs before secondary argument rules. Add paired denial and benign-acceptance fixtures for new rules.

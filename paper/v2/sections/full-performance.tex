@@ -1,0 +1,54 @@
+% SPDX-License-Identifier: MIT
+% Version B: Resource and Performance Evaluation (v1 Live + Historical 1,200-req HTTP + Lean 4).
+\section{Resource and Performance Evaluation}
+\label{sec:performance}
+
+\subsection{Live Study Admission, Inference, and Token Accounting}
+Table~\ref{tab:v1-live-cost} summarizes resource consumption across the 24 completed slots of \texttt{nlip-final-eval-v1}. Total provider-reported usage across all 24 slots was 13,753 tokens: 6,907 in \texttt{OFF} (6,339 prompt + 568 completion) and 6,846 in \texttt{ON} (6,216 prompt + 630 completion). Withholding invalid operational context in \texttt{E05} and \texttt{E06} saved 22 and 19 prompt tokens per slot, respectively. Median post-retrieval admission time rose from 0.011627\,ms (\texttt{OFF}, min 0.008386, max 0.027952) to 0.018265\,ms (\texttt{ON}, min 0.011852, max 0.026980), yielding a difference of arm medians of 6.638\,$\mu$s and a median within-pair delta (\texttt{ON}$-$\texttt{OFF}) of 5.1845\,$\mu$s. Client-observed inference medians were 804.4004\,ms (\texttt{OFF}) and 1011.6384\,ms (\texttt{ON}; paired median delta $+217.56$\,ms, range $-139.29$ to $+548.30$\,ms), reflecting server/network variance rather than admission cost.
+
+\begin{table}[t]
+\centering\small
+\caption{Live-study resource measures (\texttt{nlip-final-eval-v1}, 12 slots/arm). Paired median is the median of 12 within-pair \texttt{ON}$-$\texttt{OFF} differences.}
+\label{tab:v1-live-cost}
+\begin{tabularx}{\columnwidth}{@{}Xrrr@{}}
+\toprule
+Measure & OFF & ON & Paired Median \\
+\midrule
+Admission median ($\mu$s) & 11.627 & 18.265 & $+5.1845$ \\
+Inference median (ms) & 804.4004 & 1011.6384 & $+217.56$ \\
+Prompt tokens (total) & 6,339 & 6,216 & --- \\
+Completion tokens (total) & 568 & 630 & --- \\
+All tokens (total) & 6,907 & 6,846 & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Loopback HTTP and Type-3 Gate Benchmark (\texttt{nlip-d-minimum-pilot-v1})}
+Across 12 fresh processes (120 warmups, 1,200 measured requests, 0 failures), nearest-rank end-to-end loopback HTTP latency remained under 10\,ms at p95 across all cells (Table~\ref{tab:v1-http-perf}), with serial throughput ranging from 127.0 to 157.7\,req/s. Paired process-median differences (\texttt{ON}$-$\texttt{OFF}) exhibited mixed signs at both payload sizes: $+0.241$, $-0.100$, and $-0.213$\,ms at 256\,B; and $-0.259$, $+0.056$, and $-0.506$\,ms at 4,096\,B, showing that normal host scheduling noise dominates any end-to-end overhead from the recipient gate. At the component level, Type-3 security-function p50 latency increased from 4.556--5.035\,$\mu$s (\texttt{OFF}) to 25.648--27.269\,$\mu$s (\texttt{ON}), while reused-session checks took 57.782--64.254\,$\mu$s, HTTP wire parsing 128.986--151.057\,$\mu$s, and SQLite sink commit 1288.222--1352.282\,$\mu$s (these spans are nested/partial and do not sum disjointly).
+
+\begin{table}[t]
+\centering\small
+\caption{Historical local HTTP benchmark (\texttt{nlip-d-minimum-pilot-v1}, 300 measured requests/cell across 3 serial processes). Excludes TLS, OIDC login, and LLM inference.}
+\label{tab:v1-http-perf}
+\begin{tabularx}{\columnwidth}{@{}rrrrrr@{}}
+\toprule
+Note B & Arm & $n$ & p50 (ms) & p95 (ms) & Security p50 ($\mu$s) \\
+\midrule
+256 & OFF & 300 & 6.503 & 9.143 & 4.556 \\
+256 & ON & 300 & 6.407 & 8.510 & 25.648 \\
+4,096 & OFF & 300 & 6.885 & 9.691 & 5.035 \\
+4,096 & ON & 300 & 6.793 & 9.367 & 27.269 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\textwidth]{latency_cost_breakdown.pdf}
+\caption{Latency and admission overhead across separate non-pooled populations: (a)~historical 1,200-request loopback HTTP p50/p95 latencies across 256\,B and 4,096\,B payloads, and (b)~within-pair admission latency deltas (\texttt{ON}$-$\texttt{OFF}) across all 12 pairs of \texttt{nlip-final-eval-v1}.}
+\Description{Two-panel chart showing loopback HTTP p50 and p95 bars on the left and 12 paired admission latency deltas on the right.}
+\label{fig:latency-cost}
+\end{figure*}
+
+\subsection{Lean 4 Verification Resource Footprint}
+In the historical macOS x86\_64 build of \texttt{formal/lean/Pilot.lean} (Lean~4.36.0), typechecking and axiom verification completed in 9.966\,s wall time with 879\,MiB peak child RSS (\texttt{getrusage}) and a 3.1\,GiB toolchain footprint.

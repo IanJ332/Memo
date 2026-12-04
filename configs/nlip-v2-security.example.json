@@ -1,0 +1,31 @@
+{
+  "schema": "memo-nlip-v2-security-config/1",
+  "description": "Example non-secret configuration for MEMO Type-3 NLIP envelope security extensions and OAuth Bearer binding.",
+  "application": {
+    "origin": "http://127.0.0.1",
+    "allow_multipart_formats": true,
+    "admission_mode": "ON",
+    "bearer_binding": {
+      "enabled": true,
+      "required_scope": "report:send",
+      "pkce_method": "S256",
+      "signing_algorithm": "RS256"
+    }
+  },
+  "security_registry": {
+    "mandatory_tool_gate": "CurrentRecipientSecurity",
+    "tool_extensions": [],
+    "envelope_extensions": [
+      "MultipartStructureExtension",
+      "LabelAuthorityGuardExtension"
+    ],
+    "optional_strict_extensions": [
+      "HeuristicContentFilterExtension"
+    ]
+  },
+  "notes": [
+    "Never store real OIDC client secrets, private keys, or provider tokens in configuration files.",
+    "Tool extensions implement authorize_tool_call(principal, session_context, tool_name, structured_arguments, policy_store).",
+    "Envelope extensions implement authorize_envelope(principal, session_context, envelope, tool_name, structured_arguments, policy_snapshot)."
+  ]
+}

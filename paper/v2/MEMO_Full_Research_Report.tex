@@ -1,0 +1,56 @@
+% SPDX-License-Identifier: MIT
+% Version B: Complete Public Research Report (MEMO_Full_Research_Report.pdf)
+\documentclass[10pt,letterpaper,twocolumn]{article}
+\usepackage[margin=0.78in]{geometry}
+\setlength{\columnsep}{0.24in}
+\usepackage{libertine}
+\usepackage[scaled=0.88]{zi4}
+\usepackage{xurl}
+\usepackage[hidelinks,
+  pdftitle={Retrieved Is Not Authorized: Separating Memory Admission from Tool Authorization in NLIP Agents},
+  pdfauthor={Jisheng Jiang}]{hyperref}
+\usepackage{cite}
+\usepackage{fancyhdr}
+\input{common}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textit{MEMO / MemLife-NLIP Full Technical Research Report}}
+\fancyhead[R]{\footnotesize\textit{\AuthorName{} (UIUC)}}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\title{\textbf{Retrieved Is Not Authorized: Separating Memory Admission from Tool Authorization in NLIP Agents}\\[0.5em]
+\large Complete Technical Research Report}
+\author{\AuthorName{}\\
+\AuthorInst{}\\
+\AuthorCity{}, \AuthorState{}, \AuthorCountry{}}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+Persistent memory lets LLM agents reuse context across sessions, yet retrieved content frequently outlives the administrative grant or exact byte version it appears to describe. We present \System{} (\emph{MemLife-NLIP}), a reference-monitored agent architecture grounded in the Ecma International Natural Language Interaction Protocol (NLIP; ECMA-430, ECMA-431, and ECMA-434). \System{} enforces the invariant \textbf{Retrieved $\neq$ Authoritative} by decoupling pre-inference operational \emph{Memory Admission}---governed by Host-owned scope, source revision, confirmation, and exact SHA-256 byte bindings---from an OAuth~2.0/OIDC-authenticated endpoint and a pluggable pre-tool Type-3 Security Extension (\texttt{SecurityRegistry}) executed inside a session-guarded SQLite \texttt{BEGIN IMMEDIATE} transaction (\Dispatcher{}). Across seven non-pooled historical provider and model studies (including Freeze~v1 across Mem0, Hindsight, and OpenViking; LC12 deletion nonvisibility; Honcho~3.2.1 \texttt{NO\_GO}; Q1 metadata-forgery qualification; R0/R1; and V2--V6 structured-output failures), deterministic and formal Lean~4.36.0 verification (8 theorems, 19/19 finite I1 conformance), a 24-slot hosted evaluation with \Model{} (eliminating invalid operational exposure from 6/6 OFF to 0/6 ON while revealing zero unauthorized deliveries under an always-on Host gate), a 1,200-request loopback latency benchmark, and an end-to-end 6-arm multi-part NLIP ablation and false-alarm evaluation, we characterize both the protection provided by layered Host mediation and the exact limits of current-model and local-transaction assumptions.
+\end{abstract}
+
+\input{sections/full-intro-motivation}
+\input{sections/full-related-work}
+\input{sections/full-threat-model}
+\input{sections/full-architecture-mechanisms}
+\input{sections/full-formalization}
+\input{sections/full-methodology-v1}
+\input{sections/full-results-v1}
+\input{sections/full-eval-v2}
+\input{sections/full-performance}
+\input{sections/full-negative-findings}
+\input{sections/full-discussion-conclusion}
+
+\bibliographystyle{IEEEtran}
+{\small\bibliography{references}}
+
+\clearpage
+\input{appendix/full-appendices}
+
+\end{document}

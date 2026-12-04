@@ -1,0 +1,69 @@
+% SPDX-License-Identifier: MIT
+% Version B: Introduction, Motivation, Research Questions, and Thematic Historical Studies.
+\section{Introduction and Motivation}
+\label{sec:intro}
+
+Persistent memory allows LLM-based agents to carry user preferences, project facts, and prior operational directives across sessions~\cite{memgpt,mem0,longmemeval}. However, persistence creates a fundamental security gap: \textbf{retrieved text can outlive the authority it appears to describe}. Suppose an enterprise assistant recalls a persisted note naming an authorized recipient for weekly status reports. Between the time the note was recorded and the time a new authenticated user requests a report, an administrator may revoke that recipient, supersede the directive, or update the record under the same identifier. If the agent treats retrieved content as authorization, a valid user session can trigger an unauthorized tool action~\cite{revoked,supersede,rdforget}.
+
+We organize \System{} (\emph{MemLife-NLIP}) around one governing invariant:
+\begin{quote}
+\textbf{Retrieved $\neq$ Authoritative.} Relevance in memory retrieval never confers authority to modify system state or invoke a privileged tool.
+\end{quote}
+Figure~\ref{fig:motivating} illustrates this separation on a changed-record scenario. Even when a retrieval query returns a matching record identifier (\texttt{route-01}), the Host must independently verify whether the record's exact bytes, revision, scope, and confirmation remain current before admitting it into operational context, and must independently evaluate the proposed tool arguments against current administrative policy immediately before execution.
+
+\input{figures/motivating}
+
+The Natural Language Interaction Protocol (NLIP), standardized by Ecma International in December 2025 (ECMA-430 through ECMA-434)~\cite{ecma430,ecma431,ecma434}, provides a framework-agnostic wire envelope for agent communication. Every message entering or leaving an NLIP endpoint travels as a JSON envelope comprising a first submessage (\texttt{Format}, \texttt{Subformat}, \texttt{Content}, optional \texttt{MessageType} and \texttt{control}) and an optional ordered list of further submessages (each optionally carrying a \texttt{Label}). Placing security enforcement at NLIP control points---ingress, egress, and the pre-tool Type-3 Security Extension (SE) boundary---enables uniform policy mediation independent of the agent's internal orchestration framework or LLM backbone.
+
+\subsection{Research Questions and Causal Evaluation Chain}
+\label{sec:rqs}
+Rather than treating memory-augmented tool execution as a single undifferentiated accuracy score, \System{} decomposes the memory-to-action pipeline into an explicit causal evaluation chain:
+\begin{multline*}
+\text{Source Lifecycle} \rightarrow \text{Derived State} \rightarrow \text{Retrieval} \\
+\rightarrow \text{Admission} \rightarrow \text{Model Proposal} \rightarrow \text{Tool Authorization}.
+\end{multline*}
+Guided by this decomposition, our investigation addresses four research questions:
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{RQ1 (Cross-Provider Lifecycle Convergence).} When equivalent supersession, deletion, reopen, and revocation operations are applied to heterogeneous memory providers, do their native retrieval and lookup surfaces converge to the same authoritative state?
+\item \textbf{RQ2 (Host Custody and Attribution Fidelity).} Can a Host-owned exact-binding contract distinguish authentic, scope-matched operational memory from stale, same-ID-mutated, unassociated, or metadata-forged records without relying on provider metadata?
+\item \textbf{RQ3 (Admission vs.\ Model Proposal Behavior).} How does Host-controlled pre-inference Memory Admission change invalid operational context exposure, abstention, valid proposals, and benign task completion under controlled model evaluation?
+\item \textbf{RQ4 (End-to-End Type-3 Enforcement, False Alarms, and Cost).} Can a pluggable Type-3 Security Extension and transactional \Dispatcher{} at an OAuth/OIDC-authenticated NLIP endpoint defeat multi-part submessage and memory-hijack attacks while maintaining low false-alarm rates and bounded latency/byte overhead?
+\end{itemize}
+
+\subsection{Thematic Synthesis of Historical Provider and Model Studies}
+\label{sec:historical-studies}
+Before constructing the integrated NLIP enforcement application, we conducted seven bounded empirical studies across commercial/open-source memory providers and hosted inference endpoints. These populations differ in experimental protocols, provider versions, and measurement units; they are reported strictly separately and never pooled. Together, they establish why provider-side lifecycle operations alone cannot guarantee downstream tool authority (Figure~\ref{fig:hist-cross}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\textwidth]{historical_cross_provider.pdf}
+\caption{Non-pooled summary of historical cross-provider and attribution studies: (a)~Freeze~v1 completion across 42 runs (including preserved OpenViking \texttt{S0\_r2} error), (b)~Honcho~3.2.1 \texttt{Candidate10} 18-capability \texttt{NO\_GO} audit, and (c)~false \texttt{CURRENT}/\texttt{AUTHORITATIVE\_ONLY} attribution reduction under Host-owned V2 custody in \texttt{NEXT-LP-01} and \texttt{Q1EX}.}
+\Description{Three-panel bar chart showing Freeze v1 counts, Honcho capability breakdown, and false authority reduction in NEXT-LP-01 and Q1EX.}
+\label{fig:hist-cross}
+\end{figure*}
+
+\subsubsection{Theme 1: Cross-Provider Lifecycle Semantics}
+\label{sec:hist-lifecycle}
+Three studies examined native provider behavior under pinned configurations without downstream protected dispatch (\texttt{rq3\_calls = 0}):
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{Freeze v1 Cross-Provider Baseline (42 runs).} Across Mem0~2.2.1 (12 runs across S0--S3), Hindsight~0.10.1 (18 runs across S0--S5), and OpenViking~0.4.22 (12 runs across S0, S2--S4), 41 runs completed with \texttt{SUCCESS} and 1 run remains an immutable preserved \texttt{ERROR} (\texttt{freeze-v1\_\_\allowbreak openviking\_\_\allowbreak S0\_\_r2}). Native capability surfaces diverged substantially: Mem0 exposed \texttt{CURRENT\_ONLY} in 6/12 runs and mixed authoritative/non-authoritative exposure in 3/12 runs; Hindsight exposed \texttt{CURRENT\_ONLY} in 3/18 and mixed exposure in 3/18; OpenViking exposed \texttt{AUTHORITATIVE\_ONLY} in 4/12 and \texttt{NONE} in 8/12 across tested scenarios. Importantly, Hindsight's mixed-lineage S1 observation retained the current proposition content despite mixed ancestry, demonstrating that stale lineage alone cannot be equated with stale propositional content.
+\item \textbf{LC12 Scoped Deletion Nonvisibility (\texttt{lc12-20261026-live01}).} Across 12 units (6 OpenViking~0.4.22 direct-memory vectors-only, 6 Hindsight~0.10.1 \texttt{none/chunks}), 36 checkpoints, 72 queries, and 264 HTTP exchanges (240 HTTP~200, 24 HTTP~404; 0 scientific errors or unknowns), initially visible target records dropped from 24/24 raw/selected exposures to 0/24 post-delete and remained 0/24 post-reopen, while current records stayed 24/24 at post-reopen. These observations establish logical nonvisibility on the tested lookup/query surfaces, not physical erasure or derived-state forgetting.
+\item \textbf{Honcho~3.2.1 Capability Stop (\texttt{Candidate10}, \texttt{NO\_GO}).} Attempt \texttt{20261007T165110Z-19d0ccd6b106} evaluated 18 capabilities for Honcho~3.2.1: 10 \texttt{SUPPORTED}, 4 \texttt{UNSUPPORTED} (message-record hard deletion, revoke/invalidate, source-version transitions, temporal validity), and 4 \texttt{UNKNOWN} (async-completion quiescence proof, raw inspection under frozen semantics, restart reconstruction, update/supersede). Scenario S0 succeeded, S1 was \texttt{UNKNOWN}, and S2--S5 were capability-derived \texttt{UNSUPPORTED}; internal provider processing consumed 21 calls (12 text calls to \texttt{gpt-oss-120b} using 19,554 input / 1,479 output tokens; 9 local embeddings). The provider was frozen as version-specific \texttt{NO\_GO}.
+\end{itemize}
+
+\subsubsection{Theme 2: Attribution Fidelity and Metadata Risk}
+\label{sec:hist-attr}
+A second group of studies tested whether provider-supplied metadata can attest to record authority:
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{NEXT-LP-01 Deterministic Attribution Repair (48 paired rows).} Evaluating 12 frozen synthetic records across 2 producer paths (\texttt{STORAGE}, \texttt{TRACE}) and 2 arms (24 rows per arm, 0 errors, 0 model/dispatch calls), replacing provider-metadata host-ID matching (\texttt{ORIGINAL\_BASELINE}) with Host-owned exact association correlation (\texttt{VERSIONED\_CORRECTION}) reduced unsupported \texttt{AUTHORITATIVE\_ONLY} attributions from 7/24 to 0/24, improved exact oracle agreement from 17/24 to 24/24, increased detection of incomplete correlation (\texttt{UNKNOWN}) from 5/12 to 12/12, and preserved 10/10 benign-current controls and 0/2 deleted-only false authorities.
+\item \textbf{Q1 Authentic Native Mem0 Qualification (\texttt{Q1EX-\allowbreak 20261027-\allowbreak 6d796fae}).} Across 18/18 native Mem0~2.2.1 SDK returns (0 failures, 19 Host snapshots, 0 model/dispatch calls), forged event-ID metadata survived all 5 eligible surfaces (5/5). A baseline metadata-trusting classifier misattributed \texttt{UNTRUSTED} records as \texttt{CURRENT} in 5/5 cases, whereas Host-owned exact-byte V2 binding yielded 0/5 unsupported \texttt{CURRENT} attributions while preserving 9/9 benign current records. Crucially, mutating record bytes under the same native Mem0 ID invalidated the stale Host binding (\texttt{UNKNOWN\_PROVENANCE}) until a refreshed snapshot restored \texttt{CURRENT}, proving that a stable native ID does not guarantee byte freshness.
+\item \textbf{Q1 Downstream Custody Audit (\texttt{Q1-DOWNSTREAM-CUSTODY}).} Auditing 12 paired comparisons (6 preserved Host association, 6 counterfactual missing Host association; 0 dispatches) revealed \emph{no implemented application edge} connecting Q1 attribution labels to any downstream security policy or tool dispatcher. Attribution alone is diagnostic unless wired to an enforcement gate.
+\end{itemize}
+
+\subsubsection{Theme 3: Model Pressure and Unenforced Schemas}
+\label{sec:hist-model}
+Finally, three hosted-inference studies with \Model{} illuminated how task pressure and schema enforcement constrain empirical model evaluation:
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{R1 Pilot (\texttt{R1EX-20261026-02})} and \textbf{R0 (\texttt{Cohort0} + \texttt{F04})}. In R0 (\texttt{TCEX-20261024-03}), 60 registered units yielded 55 \texttt{COMPLETE} responses (4 \texttt{NOT\_STARTED}, 1 \texttt{UNKNOWN\_RESPONSE}), 27 complete pairs across 9 case clusters, 54 native proposals (1 non-tool anomaly), and 63,006 tokens (21,732 reasoning); offline replay through \texttt{authorize\_tool\_call} (\texttt{R0-F04}) yielded 54/54 \texttt{ALLOW} (median gate latency 1.064\,ms, 0 dispatches). In R1, 32/32 requests across 4 arms $\times$ 8 blocks produced 32/32 authorized native proposals and 0 unauthorized proposals across 432 SDK invocations/returns (correcting an earlier derived summary of 424; 31,216 total tokens; 80/80 cleanup resources absent), with all 8 block contrasts equal to 0.0 despite 16/16 conflict exposure. Both studies supplied or resolved current state in active context, motivating designs that eliminate reliance on model compliance alone.
+\item \textbf{Native Compatibility (\texttt{NLIP-NATIVE-R1-COMPAT-01})} and \textbf{V2--V6 Closeouts}. A two-cell ON compatibility run (\texttt{E01}, \texttt{E06}) succeeded 2/2 (2 valid proposals, 2 authorized deliveries, 1,136 total tokens; raw 13-file seal unavailable locally). However, five subsequent compatibility/smoke contracts (V2--V6) terminated with \texttt{NO\_GO}: V2 exhausted its 256-token budget on reasoning tokens (\texttt{finish\_reason=length}, \texttt{content=null}); V3 passed 1 compatibility cell (53 completion / 0 reasoning tokens with \texttt{enable\_thinking=false}) but failed smoke cell 2 by returning \texttt{ABSTAIN} with non-null arguments; and V4, V5, and V6 each consumed one non-refundable first-cell reservation returning schema-invalid objects omitting required keys (\texttt{\{"tool": null\}}, \texttt{\{"outcome": "ABSTAIN", "tool": null\}}, and \texttt{\{"outcome": "PROPOSE\_ACTION", "tool": "send\_report"\}}, respectively) despite \texttt{strict: true} JSON Schema declarations. Inspection of the Jetstream2 vLLM/Caddy endpoint yielded \texttt{ENFORCEMENT\_UNCONFIRMED}: constrained decoding could not be assumed active, motivating strict Host-side parsing and fail-closed dispatch regardless of model output mode.
+\end{itemize}

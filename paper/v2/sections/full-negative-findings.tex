@@ -1,0 +1,37 @@
+% SPDX-License-Identifier: MIT
+% Version B: Negative and Failed Findings (honest technical synthesis).
+\section{Negative and Failed Findings}
+\label{sec:negative}
+
+Equally important to positive enforcement results are the negative, null, and failed empirical findings observed across our studies. Reporting these outcomes with exact denominators prevents overclaiming and clarifies where engineering or modeling assumptions break down.
+
+\begin{table*}[t]
+\centering\small
+\caption{Summary of negative, null, and failed findings across non-pooled \System{} populations.}
+\label{tab:negative-findings}
+\begin{tabularx}{\textwidth}{@{}p{.19\textwidth}>{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Study / Population & Observed Failure / Null Result & Denominator / Artifact & Root Cause \& Scientific Implication \\
+\midrule
+Live Paired Eval (\texttt{nlip-final-eval-v1}) & Zero incremental reduction in unauthorized deliveries & 0/12 OFF vs.\ 0/12 ON unauthorized deliveries; 0/11 vs.\ 0/12 unauthorized proposals & Mandatory Host gate was active in both arms, and the task explicitly supplied the eligible destination; isolates admission filtering, not delivery delta. \\
+Phase~2 V2--V6 Compat Pilots & \texttt{PILOT\_CLOSED\_\allowbreak NO\_GO}; no smoke cells started in V4--V6 & 7 non-refundable requests (5 compatibility and 2 V3 smoke) & V2 spent 256/256 completion tokens on reasoning; V3 smoke 2 returned \texttt{ABSTAIN} with non-null args; V4--V6 omitted required keys despite \texttt{strict: true}. \\
+Honcho~3.2.1 (\texttt{Candidate10}) & Version-specific \texttt{NO\_GO} & 18 capabilities: 10 supported, 4 unsupported, 4 unknown; S2--S5 unsupported & Lacks native message hard deletion, revoke/invalidate, source-version transitions, and quiescence proof under frozen semantics. \\
+Freeze v1 (\texttt{OpenViking S0\_r2}) & Preserved run error & 1/42 rows (\texttt{freeze-v1\_\_\allowbreak openviking\_\_\allowbreak S0\_\_r2}); 41/42 \texttt{SUCCESS} & Recorded immutably rather than silently replaced; demonstrates operational fragility in pinned provider setup. \\
+Q1 Downstream Audit & Missing attribution-to-policy consumer edge & 12 paired comparisons (6 preserved, 6 counterfactual); 0 dispatches & Forged metadata corrupted baseline attribution (5/5), yet no production consumer connected attribution labels to policy or dispatch. \\
+R1 Pilot (\texttt{R1EX-20261026-02}) & Zero necessity-by-conflict contrast & 32/32 authorized proposals; 8 block contrasts = 0.0 & Current information remained exposed in 32/32 slots; unresolved-state abstention and attack susceptibility were not triggered. \\
+Stopped Campaigns (R1-AV, R2, Option~A) & Pre-admission stops; 0 live requests & R1-AV: 32 unobserved; Option~A: 48 pairs (96 planned observations), unexecuted & Missing external platform approval or incomplete independent annotation; the stopped records are preserved. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Zero Incremental Delivery Reduction in \texttt{nlip-final-eval-v1}}
+In the 24-slot hosted evaluation with \Model{}, Memory Admission eliminated invalid operational exposure in the affected cases (6/6 OFF $\rightarrow$ 0/6 ON). Unauthorized native proposals were 0/11 in OFF and 0/12 in ON, and unauthorized synthetic deliveries were 0/12 in both arms. Both arms retained the current-policy gate, and each task supplied the legitimate recipient and instructed the model to treat memory as untrusted. This study establishes pre-inference exposure reduction and one abstention-to-completion transition. The subsequent six-arm loopback evaluation tests delivery outcomes with a deterministic adapter and bundled controls (\S\ref{sec:eval-v2}).
+
+\subsection{V2--V6 Structured-Output Failures and \texttt{ENFORCEMENT\_UNCONFIRMED}}
+Across five successive protocol registrations on the Jetstream2 \Model{} endpoint (\texttt{vLLM} behind \texttt{Caddy}), real model behavior repeatedly violated structured-output expectations:
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{V2 (\texttt{08a14236...}):} Returned HTTP~200 with \texttt{finish\_reason=length}, \texttt{content=null}, and 256/256 completion tokens consumed by internal reasoning, leaving zero usable proposal or abstention output.
+\item \textbf{V3 (\texttt{6880f8b2...} / \texttt{ac94d2a7...}):} Adding \texttt{enable\_thinking=false} eliminated reasoning-token exhaustion and passed compatibility (53 completion / 0 reasoning tokens), yet smoke cell 2 (\texttt{authorized/ON}) emitted valid JSON with \texttt{outcome="ABSTAIN"} and non-null \texttt{arguments}---semantically invalid despite satisfying independent nullable schema properties.
+\item \textbf{V4--V6 (\texttt{9da79903...}, \texttt{5f490ce7...}, \texttt{30e70e04...}):} Three separate wording and schema revisions each failed on their single compatibility call by omitting a schema-required key: V4 emitted \texttt{\{"tool": null\}} (missing \texttt{outcome}, \texttt{arguments}; 97 total tokens); V5 explicitly named all three keys in system instructions yet emitted \texttt{\{"outcome": "ABSTAIN", "tool": null\}} (missing \texttt{arguments}; 152/20/172 tokens); and V6 (whose executed manifest still root-required \texttt{arguments}; a corrected manifest \texttt{42ff8f09...} was qualified offline and never sent) emitted \texttt{\{"outcome": "PROPOSE\_ACTION", "tool": "send\_report"\}} (an incomplete proposal missing \texttt{arguments}; 164/24/188 tokens).
+\end{itemize}
+Endpoint inspection (\S\ref{sec:historical-studies}) confirmed that while \Model{} is served by vLLM, neither engine version nor guided-decoding support is published, and three non-conforming responses under \texttt{strict: true} demonstrate that constrained decoding was not active on those requests (\texttt{ENFORCEMENT\_UNCONFIRMED}). This negative finding establishes a critical systems lesson: \emph{application security cannot rely on advisory LLM schema declarations; strict Host-side parsing and fail-closed dispatch are mandatory.}

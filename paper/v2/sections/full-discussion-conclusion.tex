@@ -1,0 +1,30 @@
+% SPDX-License-Identifier: MIT
+% Version B: Discussion, Limitations, Ethics, Reproducibility, Conclusion, Disclosure.
+\section{Discussion, Limitations, and Ethics}
+\label{sec:discussion}
+
+\subsection{Architectural Implications}
+Our cross-provider and application-level evidence supports two complementary design rules for agentic memory security:
+\begin{enumerate}[leftmargin=*,nosep]
+\item \textbf{Decouple retrieval relevance from operational standing.} Memory providers optimize for recall and extraction, and heterogeneous backends (Mem0, Hindsight, OpenViking, Honcho) diverge on deletion durability, derived-state propagation, and metadata mutability. Treating provider identifiers or metadata as authority allows same-ID byte mutation or forged keys to masquerade as current policy. Host-owned exact-byte, scope, and confirmation custody closes this gap at the pre-inference boundary.
+\item \textbf{Enforce current policy at the Type-3 pre-tool boundary.} Because LLMs remain vulnerable to indirect prompt injection across multi-part NLIP submessages and may emit schema-violating or hijacked arguments even under \texttt{strict: true} declarations, pre-inference admission alone is insufficient. Placing a pluggable Type-3 \texttt{SecurityRegistry} inside an atomic, session-guarded transaction (\Dispatcher{}) ensures that no untrusted note, spoofed NLIP \texttt{Label}, or model output can commit an unauthorized effect.
+\end{enumerate}
+
+\subsection{Scope and Limitations}
+We state the boundaries of our claims explicitly:
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{Single protected action and local synthetic sink.} The implementation protects \texttt{send\_report(project\_id, recipient)} writing to a local SQLite table (\texttt{deliveries}). Real external email, remote APIs, or distributed queues would require an outbox or two-phase commit architecture rather than single-database \texttt{BEGIN IMMEDIATE} atomicity.
+\item \textbf{Trusted Host assumptions.} Host OS integrity, uncompromised SQLite files/locks, trusted Python Type-3 extensions, and pinned OIDC JWKS signing keys are assumed. Compromise of the Host or database permits direct bypass.
+\item \textbf{Hosted model breadth and sampling limits.} Live hosted evaluation covers a single model (\Model{}), four synthetic case templates, and three repetitions per case, with unknown provider-side sampling parameters (neither temperature nor seed was set) and \texttt{ENFORCEMENT\_UNCONFIRMED} structured-output enforcement. It cannot estimate population-level attack success rates across arbitrary natural conversations or model families.
+\item \textbf{Standards and formal scope.} ECMA-434 alignment describes our implemented control points and does not constitute formal Profile~3 certification or multi-vendor NLIP interoperability. Lean~4 proofs establish modeled invariants I1--I3, with finite implementation conformance checked only for I1 across 19 deterministic records.
+\end{itemize}
+
+\subsection{Ethical Considerations and Responsible Disclosure}
+All experimental fixtures, project identifiers, notes, recipients (\texttt{*.invalid}), OIDC fake-issuer keys, and delivery sinks are strictly synthetic. No personal data, production credentials, external email servers, or real user histories were used. Consumed hosted reservations and historical sealed attempts (Freeze v1, R0, R1, LC12, Q1, V2--V6, \texttt{nlip-final-eval-v1}) remain immutable and are never replayed or retroactively altered. Public artifacts exclude private administrative records, infrastructure credentials, and raw private archives.
+
+\section{Conclusion}
+\label{sec:conclusion}
+Persistent memory creates an authority gap when retrieved context outlives the administrative grant or content version it describes. \System{} addresses this gap by separating Host-controlled operational memory admission from independent, transactional Type-3 tool authorization at an authenticated NLIP endpoint. The hosted comparison measured reduced exposure with the Host gate on in both arms. The separate deterministic loopback comparison measured synthetic delivery, utility, and cost under six bundled configurations. The results characterize the implemented local boundary under the stated Host assumptions.
+
+\section*{Generative AI Assistance Disclosure}
+AI tools assisted with implementation, analysis scripts, figures, and manuscript drafting. The manuscript identifies the evidence underlying its empirical claims.

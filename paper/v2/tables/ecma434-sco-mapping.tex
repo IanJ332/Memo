@@ -1,0 +1,21 @@
+% SPDX-License-Identifier: MIT
+% Explicit mapping of MEMO controls to ECMA-430/431/434 subclauses.
+\begin{table*}[t]
+\centering\small
+\caption{Mapping of \System{} controls to ECMA-430, ECMA-431, and ECMA-434 Clause 7 Security Countermeasures and Objectives (SCOs). Scoped prototype alignment does not constitute Profile 3 certification or cross-implementation interoperability.}
+\label{tab:ecma-sco}
+\begin{tabularx}{\textwidth}{@{}p{.17\textwidth}p{.27\textwidth}X@{}}
+\toprule
+Standard / Subclause & Exact Title / Scope & \System{} Control \& Boundary \\
+\midrule
+ECMA-430 (\S5, \S6, Annex A) & Message/submessage envelope, token exchange, JSON schema & Preserves ordered \texttt{Format}/\texttt{Subformat}/\texttt{Content}/\texttt{Label} across \texttt{text}, \texttt{structured}, \texttt{token}, \texttt{binary}, \texttt{location}, and \texttt{generic}; echoes conversation tokens. \\
+ECMA-431 & Binding of NLIP over HTTP/HTTPS & Serves \texttt{POST /nlip} over HTTP with strict \texttt{application/json}, size/depth/duplicate-key limits, and CSRF/Origin binding. \\
+ECMA-434 \S7.2.1 & Identity \& Authentication: NLIP Client Authentication & OAuth 2.0/OIDC authorization-code flow with PKCE S256, state, nonce, pinned \texttt{iss}/\texttt{aud}, RS256 JWKS key selection, and server-owned session. \\
+ECMA-434 \S7.2.2 & Runtime \& Behaviour: NLIP Client Authorization & \texttt{PolicyStore} + \texttt{authorize\_tool\_call} checks principal, project, and exact recipient inside a live-session-guarded transaction. \\
+ECMA-434 \S7.2.3 & Runtime \& Behaviour: Privilege Misuse Prevention & Separates untrusted \texttt{Label}/note content from operational authority; mandatory primary gate blocks bypasses and plugin overrides. \\
+ECMA-434 \S7.2.4 & Observability \& Audit: Agent Behaviours & Pre-handoff custody/context audit in SQLite plus atomic \texttt{audit} and synthetic \texttt{deliveries} logging per dispatch invocation. \\
+ECMA-434 \S7.3.1 & Prevention of Prompt Injection & Memory Admission withholds unverified/stale operational context before inference; submessage-level ingress inspection guards multi-part inputs. \\
+ECMA-434 \S7.3.2 & Runtime Agent Behaviour Controls & Type-3 \texttt{SecurityRegistry} validates structured \texttt{send\_report} tool arguments against current policy prior to local sink commit. \\
+\bottomrule
+\end{tabularx}
+\end{table*}

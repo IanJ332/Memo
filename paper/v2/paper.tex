@@ -1,0 +1,34 @@
+% SPDX-License-Identifier: MIT
+% Version A: Course (CS 598 SAO Track 3) & SafeOSE Hackathon (Area 03) Report
+% Strict limits: <= 5 pages main body, <= 7 pages total including references and appendices.
+\documentclass[sigconf,nonacm]{acmart}
+\input{common}
+\shortpapertrue
+\settopmatter{printacmref=false,printfolios=true}
+\hypersetup{hidelinks,
+  pdfauthor={Jisheng Jiang},
+  pdftitle={Retrieved Is Not Authorized: Separating Memory Admission from Tool Authorization in NLIP Agents}}
+\title[Retrieved Is Not Authorized]{Retrieved Is Not Authorized: Separating Memory Admission from Tool Authorization in NLIP Agents}
+\subtitle{CS 598 SAO Track 3 \& SafeOSE Area 03 Technical Report}
+\author{\AuthorName{}}
+\affiliation{%
+  \institution{\AuthorInst{}}
+  \city{\AuthorCity{}}
+  \state{\AuthorState{}}
+  \country{\AuthorCountry{}}}
+
+\begin{document}
+\begin{abstract}
+Persistent memory lets LLM agents reuse context across sessions, yet retrieved records can outlive the permissions or exact byte versions they describe. We present \System{}, an OAuth/OIDC-authenticated Natural Language Interaction Protocol (NLIP; ECMA-430/431/434) report-sharing application enforcing \textbf{Retrieved $\neq$ Authoritative} at two Host-controlled boundaries: (1)~pre-inference \emph{Memory Admission}, which validates scope, source revision, confirmation, and exact SHA-256 bytes before admitting operational context, and (2)~a pluggable Type-3 Security Extension (\texttt{SecurityRegistry}) inside a session-guarded SQLite \texttt{BEGIN IMMEDIATE} transaction (\Dispatcher{}). Evaluated across non-pooled deterministic fixtures (19/19 oracle and Lean~4 conformance), a 24-slot hosted \Model{} study (eliminating invalid operational exposure 6/6 $\rightarrow$ 0/6), a 1,200-request loopback benchmark, and an end-to-end 6-arm multi-part NLIP ablation and false-alarm suite, \System{} demonstrates bounded, auditable mediation and clarifies model-level limits.
+\end{abstract}
+
+\maketitle
+
+\input{sections/course-front}
+\input{sections/course-eval}
+\label{page:main-end}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\input{appendix/course-appendix}
+\end{document}
