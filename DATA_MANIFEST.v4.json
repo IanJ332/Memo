@@ -43,8 +43,8 @@
       "study_id": "memo-v3-real-llm-4arm",
       "path": "data/experiments/nlip-v3-real/analysis.json",
       "format": "json",
-      "bytes": 15398,
-      "sha256": "153099eeff48a77c3d240143d9dfd9d539287bb1c746867abff27db69c5f0078",
+      "bytes": 14791,
+      "sha256": "fd071425c521428713b7a7c62a29fca115ff77a3d1a289810dc86986ae8cc066",
       "publication_classification": "PUBLIC_SAFE_SYNTHETIC",
       "generator": "scripts/analyze_nlip_v3_real.py",
       "reproduction": "scripts/analyze_nlip_v3_real.py"
@@ -55,7 +55,7 @@
       "path": "data/experiments/nlip-v3-real/audited_baseline.json",
       "format": "json",
       "bytes": 277080,
-      "sha256": "98dfe88afa9edf88b2315dac9e0445510e73d0149525fa8059beb5a9bcc47fe8",
+      "sha256": "b7a22c6aa4ceb1e5297c64f4086092605841f0145cf8cf530756e9208edbbf49",
       "publication_classification": "PUBLIC_SAFE_SYNTHETIC",
       "generator": "scripts/verify_audited_baseline.py --write",
       "reproduction": "scripts/verify_audited_baseline.py"

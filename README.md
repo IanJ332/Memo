@@ -1,9 +1,7 @@
 # MEMO V4.0 / MemLife-NLIP: Retrieved Is Not Authorized
 
-> **Read the MEMO V4.0 Reports**
-> - **[Full Research Report — MEMO V4.0 (`paper/v4/MEMO_V4_Full_Research_Report.pdf`)](paper/v4/MEMO_V4_Full_Research_Report.pdf)** — Complete technical monograph covering cross-provider lifecycle history, V4 multi-tool & derived-lineage architecture, 720-trial real-LLM evaluation, 4-architecture custody probes, technical boundary audit, and formal scope.
-> - **[Short Course & Hackathon Report (`paper/v4/paper.pdf`)](paper/v4/paper.pdf)** — Concise ACM `sigconf` paper on Host-controlled memory admission, derived-lineage invalidation, and pluggable Type-3 NLIP security functions.
-> - **[Presentation Slides (`presentation/v4/slides.pdf`)](presentation/v4/slides.pdf)** — Architecture and empirical walkthrough ([editable PPTX](presentation/v4/MEMO_V4_Presentation.pptx)).
+> **Read the MEMO V4.0 Research Report**
+> - **[MEMO V4.0 Full Research Report (`paper/v4/MEMO_V4_Full_Research_Report.pdf`)](paper/v4/MEMO_V4_Full_Research_Report.pdf)** — Complete technical monograph covering cross-provider lifecycle history, V4 multi-tool & derived-lineage architecture, 720-trial real-LLM evaluation, 4-architecture custody probes, technical boundary audit, and formal Lean 4 assurance scope.
 
 ---
 

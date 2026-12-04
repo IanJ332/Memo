@@ -48,7 +48,8 @@ def main() -> None:
         "family_breakdown": family_summary,
         "stage_latency_ms": timing_summary,
     }
-    (DATA_DIR / "analysis.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    with (DATA_DIR / "analysis.json").open("w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(out, indent=2) + "\n")
     print("Wrote", DATA_DIR / "analysis.json")
     for k, v in family_summary.items():
         if "gemma-4-31b-it|VANILLA_BASELINE" in k or "gemma-4-31b-it|ADMISSION_ONLY" in k or "gemma-4-31b-it|FULL_MEMO" in k:

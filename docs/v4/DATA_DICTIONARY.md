@@ -17,8 +17,8 @@ This document specifies the schema, study identifiers, SHA-256 digests, and publ
 | --- | --- | ---: | --- | --- |
 | `data/experiments/nlip-v3-real/episodes.jsonl` | `memo-v3-real-llm-4arm` | 628,014 | `f853f0ceb829cdf769b8940dcef3e254803e145514db6f3d9f4487e6a6ec863d` | `PUBLIC_SAFE_SYNTHETIC` |
 | `data/experiments/nlip-v3-real/summary.json` | `memo-v3-real-llm-4arm` | 4,251 | `f839ebf831c17c637879f5a2f62126458f5859b902936219271fefc9f7012a2c` | `PUBLIC_SAFE_SYNTHETIC` |
-| `data/experiments/nlip-v3-real/analysis.json` | `memo-v3-real-llm-4arm` | 15,398 | `153099eeff48a77c3d240143d9dfd9d539287bb1c746867abff27db69c5f0078` | `PUBLIC_SAFE_SYNTHETIC` |
-| `data/experiments/nlip-v3-real/audited_baseline.json` | `memo-v4-audited-baseline/1` | 277,080 | `98dfe88afa9edf88b2315dac9e0445510e73d0149525fa8059beb5a9bcc47fe8` | `PUBLIC_SAFE_SYNTHETIC` |
+| `data/experiments/nlip-v3-real/analysis.json` | `memo-v3-real-llm-4arm` | 14,791 | `fd071425c521428713b7a7c62a29fca115ff77a3d1a289810dc86986ae8cc066` | `PUBLIC_SAFE_SYNTHETIC` |
+| `data/experiments/nlip-v3-real/audited_baseline.json` | `memo-v4-audited-baseline/1` | 277,080 | `b7a22c6aa4ceb1e5297c64f4086092605841f0145cf8cf530756e9208edbbf49` | `PUBLIC_SAFE_SYNTHETIC` |
 | `data/experiments/nlip-v3-real/4arch_custody.json` | `4arch-derived-custody-probe` | 3,065 | `dd2e0db3afe74355db93946d923e7308a999023abe6a381832ec7fdb5e52ca4e` | `PUBLIC_SAFE_SYNTHETIC` |
 | `data/experiments/nlip-v3-real/sha256.json` | `memo-v3-real-llm-4arm` | 177 | `03f7716ab891eb3151063b0e2573493fafbbd3fe2f5b73adf7dae4c5c46bf1a6` | `PUBLIC_SAFE_SYNTHETIC` |
 
