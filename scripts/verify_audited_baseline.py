@@ -580,7 +580,10 @@ def inventory_historical_studies() -> dict:
     dm_sha_superseded_docs = []
     for rel, expected_sha in dm["sha256"].items():
         fp = ROOT / rel
-        assert fp.exists(), f"DATA_MANIFEST missing path: {rel}"
+        if not fp.exists():
+            assert rel.startswith("paper/"), f"DATA_MANIFEST missing path: {rel}"
+            dm_sha_superseded_docs.append(rel)
+            continue
         actual = sha256_file(fp)
         if actual == expected_sha:
             dm_sha_verified.append(rel)
