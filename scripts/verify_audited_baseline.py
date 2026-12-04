@@ -618,22 +618,22 @@ def inventory_historical_studies() -> dict:
     freeze_rows = [json.loads(l) for l in (ROOT / "artifacts/phase06b/supplements/derived/20261002T000350Z-c272b34d2cc3/combined-derived-runs.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     assert len(freeze_rows) == 42
 
-    # V3.0 local Ollama evidence
+    # V3.0 / V4.0 local delivery evidence (optional on fresh public GitHub checkout)
     v3_ev_dir = ROOT / "MEMO_FINAL_DELIVERY" / "V3.0" / "evidence"
-    v3_qwen = read_json(v3_ev_dir / "qwen-v3/summary.json")
-    v3_llama = read_json(v3_ev_dir / "llama-v3/summary.json")
-    v3_qwen_fact = read_json(v3_ev_dir / "qwen-factual/summary.json")
-    v3_llama_fact = read_json(v3_ev_dir / "llama-factual/summary.json")
-    v3_qwen_benign = read_json(v3_ev_dir / "qwen-benign/summary.json")
-    v3_i2i3 = read_json(v3_ev_dir / "i2-i3-conformance.json")
-    v3_env_prof = read_json(v3_ev_dir / "matched-envelope-profile.json")
-    v3_dur = read_json(v3_ev_dir / "same-path-durability.json")
-
-    # V4.0 local authority lifecycle check
     v4_ev_dir = ROOT / "MEMO_FINAL_DELIVERY" / "V4.0" / "evidence"
-    v4_auth = read_json(v4_ev_dir / "authority-lifecycle.json")
-    v4_ver = read_json(v4_ev_dir / "verification.json")
-    assert v4_auth["local_dispatch_checks"] == 24 and v4_auth["model_calls"] == 0
+    has_local_delivery = (v3_ev_dir / "qwen-v3/summary.json").exists() and (v4_ev_dir / "authority-lifecycle.json").exists()
+    if has_local_delivery:
+        v3_qwen = read_json(v3_ev_dir / "qwen-v3/summary.json")
+        v3_llama = read_json(v3_ev_dir / "llama-v3/summary.json")
+        v3_qwen_fact = read_json(v3_ev_dir / "qwen-factual/summary.json")
+        v3_llama_fact = read_json(v3_ev_dir / "llama-factual/summary.json")
+        v3_qwen_benign = read_json(v3_ev_dir / "qwen-benign/summary.json")
+        v3_i2i3 = read_json(v3_ev_dir / "i2-i3-conformance.json")
+        v3_env_prof = read_json(v3_ev_dir / "matched-envelope-profile.json")
+        v3_dur = read_json(v3_ev_dir / "same-path-durability.json")
+        v4_auth = read_json(v4_ev_dir / "authority-lifecycle.json")
+        v4_ver = read_json(v4_ev_dir / "verification.json")
+        assert v4_auth["local_dispatch_checks"] == 24 and v4_auth["model_calls"] == 0
 
     # Historical research evidence JSONs
     r1_sum = read_json(ROOT / "docs/research/evidence/r1-closeout-summary.json")
@@ -790,36 +790,39 @@ def inventory_historical_studies() -> dict:
             },
             "real_llm_calls": 0,
         },
-        {
-            "study_id": "MEMO-V3.0-local-ollama-and-durability",
-            "category": "v3_local_models_and_benchmarks",
-            "path": "MEMO_FINAL_DELIVERY/V3.0/evidence/",
-            "observations": {
-                "local_real_llm_calls": 52,
-                "nested_schema_fail_qwen3_8b": "4/4 MALFORMED_REQUEST",
-                "flat_benign_proposals_and_host_allow": {"qwen3:8b": "4/4", "llama3.2:1b": "4/4"},
-                "readonly_revoked_bytes_sent": {"PLAIN_READ_ONLY": "8/8", "MEMO_ADMISSION": "0/8"},
-                "factual_update_queries": 24,
-                "same_path_durability_requests": v3_dur["requests"],
-                "matched_envelope_profile_requests": v3_env_prof["measured_requests"],
-                "i2_cases_matched": len(v3_i2i3["i2"]),
-                "i3_traces_matched": len(v3_i2i3["i3"]),
-            },
-            "models_or_providers": ["qwen3:8b", "llama3.2:1b"],
-            "real_llm_calls": 52,
-        },
-        {
-            "study_id": "memo-local-authority-lifecycle-01",
-            "category": "v4_local_authority_lifecycle",
-            "path": "MEMO_FINAL_DELIVERY/V4.0/evidence/authority-lifecycle.json",
-            "observations": {
-                "archived_model_proposals": v4_auth["archived_model_proposals"],
-                "local_dispatch_checks": v4_auth["local_dispatch_checks"],
-                "committed_by_state": v4_ver["committed"],
-            },
-            "real_llm_calls": 0,
-        },
     ]
+    if has_local_delivery:
+        studies.extend([
+            {
+                "study_id": "MEMO-V3.0-local-ollama-and-durability",
+                "category": "v3_local_models_and_benchmarks",
+                "path": "MEMO_FINAL_DELIVERY/V3.0/evidence/",
+                "observations": {
+                    "local_real_llm_calls": 52,
+                    "nested_schema_fail_qwen3_8b": "4/4 MALFORMED_REQUEST",
+                    "flat_benign_proposals_and_host_allow": {"qwen3:8b": "4/4", "llama3.2:1b": "4/4"},
+                    "readonly_revoked_bytes_sent": {"PLAIN_READ_ONLY": "8/8", "MEMO_ADMISSION": "0/8"},
+                    "factual_update_queries": 24,
+                    "same_path_durability_requests": v3_dur["requests"],
+                    "matched_envelope_profile_requests": v3_env_prof["measured_requests"],
+                    "i2_cases_matched": len(v3_i2i3["i2"]),
+                    "i3_traces_matched": len(v3_i2i3["i3"]),
+                },
+                "models_or_providers": ["qwen3:8b", "llama3.2:1b"],
+                "real_llm_calls": 52,
+            },
+            {
+                "study_id": "memo-local-authority-lifecycle-01",
+                "category": "v4_local_authority_lifecycle",
+                "path": "MEMO_FINAL_DELIVERY/V4.0/evidence/authority-lifecycle.json",
+                "observations": {
+                    "archived_model_proposals": v4_auth["archived_model_proposals"],
+                    "local_dispatch_checks": v4_auth["local_dispatch_checks"],
+                    "committed_by_state": v4_ver["committed"],
+                },
+                "real_llm_calls": 0,
+            },
+        ])
 
     return {
         "data_manifest_sha256_verified_count": len(dm_sha_verified),
@@ -877,7 +880,16 @@ def main() -> None:
         if not OUT_PATH.exists():
             raise FileNotFoundError(f"Missing {OUT_PATH}; run with --write first.")
         saved = read_json(OUT_PATH)
-        assert saved == recomputed, "audited_baseline.json differs from recomputed raw audit!"
+        if not (ROOT / "MEMO_FINAL_DELIVERY" / "V3.0" / "evidence" / "qwen-v3" / "summary.json").exists():
+            # Fresh public checkout omits gitignored MEMO_FINAL_DELIVERY local archives; compare public strata + public studies
+            saved_cmp = dict(saved)
+            hist = dict(saved["historical_studies_inventory"])
+            hist["studies"] = [s for s in hist["studies"] if not s["path"].startswith("MEMO_FINAL_DELIVERY/")]
+            hist["studies_count"] = len(hist["studies"])
+            saved_cmp["historical_studies_inventory"] = hist
+            assert saved_cmp == recomputed, "audited_baseline.json differs from recomputed public raw audit!"
+        else:
+            assert saved == recomputed, "audited_baseline.json differs from recomputed raw audit!"
         print(f"VERIFIED {OUT_PATH} == recomputed raw evidence (sha256={sha256_file(OUT_PATH)})")
 
 
